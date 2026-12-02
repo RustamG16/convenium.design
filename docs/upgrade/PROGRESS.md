@@ -51,8 +51,20 @@ Steps are those of `PLAN.md` section 6. Tick each one as it lands; write a block
       without evidence: 3. Commit 2 is the wiring (hand-written files), commit 3 the generated trees
 - [x] 10. Measure the two fixture pages in a browser (done early, before commit 1: both pages, four sizes, in the
       Claude Code browser pane; the expected-probe files hold the measured values; screenshots were not stored)
-- [ ] 11. Catalogue licence check (30 minutes)
-- [ ] 12. The repo's other checks (`scripts/*.ps1`, `apollo.py doctor` if it writes nothing)
-- [ ] 13. Phone-app proof run on its screenshots
-- [ ] 14. Opus review of the gate; fixes
-- [ ] 15. `PROOF.md`, final updates, commit, report
+- [x] 11. Catalogue licence check: 77 rows; 65 verified, 12 left `to verify` (pages blocked, empty or behind a sign-in). Three
+      Haiku readers opened the licence pages of the non-repository sources; GitHub's licence endpoint and the npm registry
+      were queried by script for every repository and package. Corrections the check forced are in the commit message
+      (React Bits Commons Clause, Quaternius not CC0, `@base-ui/react`, Material Web maintenance mode, Higgsfield and Kling
+      terms). The research drafts in the overnight folder never arrived (agents stopped); nothing was merged from them
+- [x] 12. The repo's other checks: `validate-system.ps1` exit 0 (CLEAN), `apollo.py doctor` exit 0 (it writes nothing; three
+      warnings: no Playwright, personal skills named like the repo's in the Codex folder, a machine path in `origins.json`),
+      `validate-project-context.ps1` on a synthetic project: 0 with six files, 1 with one removed
+- [x] 13. Phone-app proof run (read-only, 2 Dec 08:35): the hub worktree has 32 screenshots under `docs/mobile/evidence/m1`
+      (four screens, light and dark, all four gate widths, DPR 1); the gate exits 3 because there is no probe file; a live probe
+      was not run because that needs the app's server, which was off limits. Snapshot only: the phone-app session adds evidence
+- [x] 14. Opus review of the gate (62 probe cases, 19 plan cases): verdict "ship after the high and medium fixes". All six high,
+      eight medium and the cheap low findings fixed in `mobile_gate.py`, `probe.js` (re-measured on three fixture pages), the
+      `verify.py` hooks (H1 and H2 rewritten, guards H2g and H2h added), the README and the skill text. The reviewer's harness
+      re-run against the fixed checker shows no difference; the self-test grew to 49 cases; a 14-plan battery passes.
+      Table of outcomes in `PROOF.md` section 5
+- [x] 15. `PROOF.md`, `QUESTIONS.md` (Q13 to Q18), `NEEDS-OWNER.md` updated; review-fix commit; report to the orchestrator

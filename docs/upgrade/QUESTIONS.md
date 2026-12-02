@@ -94,3 +94,18 @@ field is never overwritten.
 
 **Q17. Softening the plan rule.** The single switch is `--skip H2` on `apply_wiring.py` (documented in
 `scripts/upgrade/README.md`). Default stays strict, as decided for Q6.
+
+**Q18. What the independent review changed, and the trade-offs taken.** An Opus reviewer attacked the gate with 62 probe
+cases and 19 plan cases (verdict: ship after the high and medium fixes); all high and medium findings and the cheap low
+ones are fixed (`PROOF.md` section 5). Choices that make the gate stricter, with the switch if the owner disagrees:
+- A missing `06-build-plan.md` is exit 3, not a warning, and a missing or empty `--src` folder cannot switch freshness off.
+  A project that keeps its plan elsewhere passes `--build-plan`.
+- A screenshot must match the viewport height times the pixel ratio (a full-page capture fails), must not be blank and must
+  not repeat another entry's file.
+- In a git checkout (a linked worktree too) `build_id` must be `git:<hash>` of the current HEAD, so evidence has to be
+  captured after the last commit. This is the one rule that can make a good run re-capture; to relax it, drop the
+  `build_id` block at the end of `check_files` in `mobile_gate.py`.
+- Iframes and closed shadow roots are not inspected: the probe reports iframes as a blind spot and the checker warns.
+- `--rules-only` is labelled "not a Gate M pass" and `verify.py --mobile` refuses it.
+- A link in running text must have a 24 px line; the skill now asks for body line height 1.5 to 1.6 (a 1.4 line at 16 px
+  is 22.4 px and fails).

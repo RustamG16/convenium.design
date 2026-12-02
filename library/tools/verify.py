@@ -402,9 +402,13 @@ def check_plan(path):
         plan = json.loads(m.group(1))
     except ValueError as e:
         bad.append(f"{path}: json block does not parse ({e})"); return path
+    if not isinstance(plan, dict) or not isinstance(plan.get("phases", []), list):
+        bad.append(f"{path}: the json block must be an object whose phases is a list"); return path
     by_id = {r["id"] for r in json.load(open(os.path.join(REGISTRY, "skills.registry.json"), encoding="utf-8"))}
     seen = set()
     for ph in plan.get("phases", []):
+        if not isinstance(ph, dict):
+            bad.append(f"{path}: a phase is not an object"); continue
         pid = ph.get("id", "?")
         if pid in seen:
             bad.append(f"plan {pid}: duplicate phase id")
@@ -425,17 +429,26 @@ def check_plan(path):
             bad.append(f"plan {pid}: the director never runs in parallel")
     # Gate M (phone evidence): inserted by scripts/upgrade/apply_wiring.py; rule in library/gates/mobile/README.md
     _ph = [p for p in (plan.get("phases") or []) if isinstance(p, dict)]
-    _probe = [i for i, p in enumerate(_ph) if "07-mobile-probe.json" in str(p.get("outputs") or "")]
+    _outs = lambda p: [str(o) for o in p.get("outputs")] if isinstance(p.get("outputs"), list) else []
+    _probe = [i for i, p in enumerate(_ph) if any(o.endswith("07-mobile-probe.json") for o in _outs(p))]
     _builds = any(p.get("agent") == "design-engineer" for p in _ph)
-    if _ph and not _probe and (_builds or plan.get("mobile_gate") != "not-applicable: concept-only"):
-        bad.append(f"{path}: no phase outputs .olympus/07-mobile-probe.json (Gate M applies to every trail)")
-    for _i, _p in enumerate(_ph):
-        if _probe and _i > _probe[-1] and _p.get("agent") == "independent-critic":
-            _in = _p.get("inputs") or []
-            _first = str(_in[0]) if isinstance(_in, list) and _in else str(_in)
-            if "07-mobile" not in _first:
-                bad.append(f"plan {_p.get('id', '?')}: the reviewer opens phone evidence first; "
-                           "inputs[0] must be .olympus/07-mobile-probe.json")
+    _code = any(re.search(r"(^|/)src/|\.(html|css|jsx?|tsx?|vue|svelte|astro)$", o) for p in _ph for o in _outs(p))
+    _flag = plan.get("mobile_gate")
+    if _flag not in (None, "not-applicable: concept-only"):
+        bad.append(f"{path}: mobile_gate is {_flag!r}; the only accepted value is 'not-applicable: concept-only'")
+    if _ph and not _probe and not (_flag == "not-applicable: concept-only" and not _builds and not _code):
+        bad.append(f"{path}: no phase outputs .olympus/07-mobile-probe.json (Gate M applies to every trail; "
+                   "a plan with no build may set mobile_gate to 'not-applicable: concept-only')")
+    if _probe and "mobile_gate" not in str(_ph[_probe[0]].get("stop") or "").lower():
+        bad.append(f"plan {_ph[_probe[0]].get('id', '?')}: the stop of the Gate M phase must say mobile_gate.py exits 0")
+    _critics = [i for i, p in enumerate(_ph) if _probe and i > _probe[0] and p.get("agent") == "independent-critic"]
+    if _probe and _builds and not _critics:
+        bad.append(f"{path}: no independent-critic phase after the Gate M phase (the finish review reads the phone evidence)")
+    for _i in _critics:
+        _in = _ph[_i].get("inputs")
+        if "07-mobile-probe.json" not in (str(_in[0]) if isinstance(_in, list) and _in else ""):
+            bad.append(f"plan {_ph[_i].get('id', '?')}: the reviewer opens phone evidence first; its inputs must be a list "
+                       "whose first entry is .olympus/07-mobile-probe.json")
     if not plan.get("phases"):
         bad.append(f"{path}: no phases")
     return path
@@ -455,6 +468,9 @@ def main(argv):
         gate = os.path.join(LIB, "gates", "mobile", "mobile_gate.py")
         if len(argv) < 2 or not os.path.isfile(gate):
             print("usage: verify.py --mobile <project>   (checker: " + gate + ")")
+            return 2
+        if "--rules-only" in argv:
+            print("verify.py --mobile checks a project; --rules-only is for fixtures, run mobile_gate.py directly")
             return 2
         return subprocess.call([sys.executable, gate] + argv[1:])
     if argv[:1] == ["--project"]:

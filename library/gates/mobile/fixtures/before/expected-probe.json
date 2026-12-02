@@ -5,7 +5,7 @@
   "build_id": "fixture",
   "tool": "browser-pane",
   "composed_first": 1440,
-  "captured_at": "2026-12-02T07:15:00Z",
+  "captured_at": "2026-12-02T08:20:00Z",
   "routes": [
     {
       "route": "/",
@@ -17,10 +17,13 @@
           "height": 568,
           "dpr": 2,
           "url": "http://localhost:4173/",
-          "captured_at": "2026-12-02T07:15:00Z",
+          "captured_at": "2026-12-02T08:20:00Z",
           "screenshot": "07-mobile/home--320.png",
           "screen_width": 320,
           "scroll_y": 0,
+          "blind_spots": {
+            "iframes": 0
+          },
           "inner_width": 600,
           "zoomed_out": true,
           "scroll_width": 600,
@@ -85,7 +88,8 @@
             "bottom": null,
             "fixed": false,
             "in_first_viewport": false,
-            "in_thumb_zone": false
+            "in_thumb_zone": false,
+            "covered_by": null
           },
           "media_queries": {
             "min_width": 0,
@@ -97,10 +101,13 @@
           "height": 667,
           "dpr": 2,
           "url": "http://localhost:4173/",
-          "captured_at": "2026-12-02T07:15:00Z",
+          "captured_at": "2026-12-02T08:20:00Z",
           "screenshot": "07-mobile/home--375.png",
           "screen_width": 375,
           "scroll_y": 0,
+          "blind_spots": {
+            "iframes": 0
+          },
           "inner_width": 600,
           "zoomed_out": true,
           "scroll_width": 600,
@@ -165,7 +172,8 @@
             "bottom": null,
             "fixed": false,
             "in_first_viewport": false,
-            "in_thumb_zone": false
+            "in_thumb_zone": false,
+            "covered_by": null
           },
           "media_queries": {
             "min_width": 0,
@@ -177,10 +185,13 @@
           "height": 844,
           "dpr": 2,
           "url": "http://localhost:4173/",
-          "captured_at": "2026-12-02T07:15:00Z",
+          "captured_at": "2026-12-02T08:20:00Z",
           "screenshot": "07-mobile/home--390.png",
           "screen_width": 390,
           "scroll_y": 0,
+          "blind_spots": {
+            "iframes": 0
+          },
           "inner_width": 600,
           "zoomed_out": true,
           "scroll_width": 600,
@@ -245,7 +256,8 @@
             "bottom": null,
             "fixed": false,
             "in_first_viewport": false,
-            "in_thumb_zone": false
+            "in_thumb_zone": false,
+            "covered_by": null
           },
           "media_queries": {
             "min_width": 0,
@@ -257,10 +269,13 @@
           "height": 932,
           "dpr": 2,
           "url": "http://localhost:4173/",
-          "captured_at": "2026-12-02T07:15:00Z",
+          "captured_at": "2026-12-02T08:20:00Z",
           "screenshot": "07-mobile/home--430.png",
           "screen_width": 430,
           "scroll_y": 0,
+          "blind_spots": {
+            "iframes": 0
+          },
           "inner_width": 601,
           "zoomed_out": true,
           "scroll_width": 601,
@@ -325,7 +340,8 @@
             "bottom": null,
             "fixed": false,
             "in_first_viewport": false,
-            "in_thumb_zone": false
+            "in_thumb_zone": false,
+            "covered_by": null
           },
           "media_queries": {
             "min_width": 0,

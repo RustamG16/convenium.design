@@ -43,7 +43,7 @@ schema the script does not know; `not-applicable` nothing to wire there; `skippe
 
 | Tier | Operations | Use |
 |---|---|---|
-| 1 | W-01 to W-05, H1 to H3, W-10 | enforcement: the two skill records, Gate M and Gate S in the ships, the asset-production stage, the `verify.py` hooks, the ignore rule for the inbox |
+| 1 | W-01 to W-05, H1 to H3 (with the guards H2g and H2h), W-10 | enforcement: the two skill records, Gate M and Gate S in the ships, the asset-production stage, the `verify.py` hooks, the ignore rule for the inbox |
 | 2 | H5 to H7, H9 to H16, W-06, W-07, W-11 to W-13 | doctrine, agents, templates and the three kickoff prompts |
 | 3 | H8, B-P1, B-P2, W-09, W-V | pointers between skills, the knowledge README rows, the licence record |
 
@@ -53,10 +53,11 @@ too, otherwise `--check` reports the skipped operation as missing.
 
 ## The one switch that softens the plan rule
 
-After wiring, `verify.py --plan` fails a run plan that has a build phase but no phase that outputs
-`.olympus/07-mobile-probe.json`, or whose reviewer does not list the phone evidence first. That includes the plans of
-runs that were written before the upgrade. This strict rule is what "Gate M on every trail" means. To soften it, skip
-the one operation that inserts it:
+After wiring, `verify.py --plan` fails a run plan that has no phase that outputs `.olympus/07-mobile-probe.json`
+(unless it is a plan with no build that sets `"mobile_gate": "not-applicable: concept-only"`), whose Gate M phase does not
+name `mobile_gate` in its stop condition, that has no independent-critic phase after it, or whose reviewer does not list
+the phone evidence first. That includes the plans of runs that were written before the upgrade. This strict rule is
+what "Gate M on every trail" means. To soften it, skip the one operation that inserts it:
 
 ```powershell
 & $py scripts\upgrade\apply_wiring.py --apply --skip H2
@@ -65,8 +66,9 @@ the one operation that inserts it:
 
 Then `verify.py --plan` goes back to checking only the shape of a plan. Gate M itself, `verify.py --mobile <project>`,
 the templates and the ships are unchanged, so the gate can still be run and recorded; it is just no longer required by
-the plan check. If H2 was applied earlier, delete the block that starts with the comment `Gate M (phone evidence)` in
-`check_plan` in `library/tools/verify.py`.
+the plan check. The two guards H2g and H2h stay: they only make `verify.py --plan` report a malformed plan (not a
+JSON object, `phases` not a list, a phase that is not an object) instead of raising. If H2 was applied earlier, delete
+the block that starts with the comment `Gate M (phone evidence)` in `check_plan` in `library/tools/verify.py`.
 
 ## When an anchor is missing
 

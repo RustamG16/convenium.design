@@ -43,6 +43,20 @@ their source page was not opened on 2 Dec 2026; Stage 2 updates this file.
 | `third-party/VERSIONS.md` lines 10 and 24 | cite a lock-file path that does not exist and a package version that is not recorded | correct during the cleanup |
 | `library/tools/origins.json` line 9 | a personal Windows path in a public file | remove during the cleanup |
 
+## Terms of the generation services (read on 2 Dec 2026)
+
+| Service | What the terms say | Decision for the owner |
+|---|---|---|
+| Higgsfield | Terms of Use s.4.4 (23 Oct 2026): it claims no ownership of Inputs or Outputs and does not restrict commercial use of Outputs; it may use Inputs and Outputs to train its own models except under an Enterprise Agreement; Outputs may not be used to train competing models; subscriptions auto-renew with overage fees | decide whether client material may be sent to it, and whether confidential work needs an enterprise agreement; Gate S covers the spend |
+| Kling | Terms of Service s.4.6: Kling's written permission is needed for commercial use of Output; s.4.5: distributed Output carries Kling's brand label; Kling may train on Input and Output. The paid-service terms and the credits policy were not read | confirm in the paid terms before any client use; until then treat generated video as not cleared for commercial use |
+
+## Catalogue rows still marked `to verify` (12)
+
+Their licence pages returned an error, an empty shell or a sign-in page to the reader on 2 Dec 2026, so they were not
+confirmed: Openverse, Haikei, Noun Project, Fontshare, Kling (assets); Tailwind Plus, SF Symbols (UI); Sketchfab,
+Mixamo, Blender, Shadertoy, Higgsfield generate_3d (3D). Open them in a browser, read the licence, and update the row
+(`library/catalog/README.md` says what `verified` means).
+
 ## Defects for the owner's cleanup (code edits outside this upgrade)
 
 | Item | Finding |

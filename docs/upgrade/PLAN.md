@@ -1,5 +1,8 @@
 # Upgrade plan: mobile gate, libraries, asset step
 
+**Status: applied on 2 Dec 2026.** Deviations from this plan, and what the independent review changed, are in
+`QUESTIONS.md` (Q13 to Q18) and `PROOF.md`; `PROGRESS.md` ticks every step.
+
 For the Stage 2 session. Apply in the order of section 6; no further decisions are needed. Exact texts that are
 long live in the three notes (`notes/A-...`, `notes/B-...`, `notes/C-...`); this plan names the section and states
 every change to it. **Where a note and this plan disagree, this plan wins.** Line numbers refer to `33e1635`.

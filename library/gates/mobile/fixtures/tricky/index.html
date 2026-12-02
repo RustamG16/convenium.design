@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" data-nav-pattern="top-bar-links">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gate M fixture, tricky DOM shapes</title>
+<style>
+  /* Not a page to copy. It holds the DOM shapes the probe has to get right: a visually hidden skip link, a nav link
+     that is inline with padding, running text with inline links at two line heights, a scroll rail wider than the
+     screen, a button inside an open shadow root, an iframe, and a cookie banner over the primary action. */
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; padding: 8px 16px 96px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  .tight { line-height: 1.2; }
+  .nav a { display: inline; padding: 12px 8px; }
+  .rail { display: flex; gap: 8px; overflow-x: auto; width: 100%; }
+  .rail div { flex: 0 0 200px; height: 60px; background: #cde; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; height: 56px; display: flex; background: #fff; padding-bottom: env(safe-area-inset-bottom); }
+  .bar a { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 48px; }
+  .cookie { position: fixed; left: 0; right: 0; bottom: 0; height: 60px; background: #333; color: #fff; z-index: 10; }
+</style>
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+  <ul class="nav"><li><a href="#menu">Menu</a></li></ul>
+  <p id="p1">Read our <a href="#terms">terms of service</a> before you continue with the booking.</p>
+  <p id="p2" class="tight">Read our <a href="#privacy">privacy notice</a> before you continue with the booking.</p>
+  <div class="rail"><div></div><div></div><div></div><div></div></div>
+  <div id="host"><template shadowrootmode="open"><button style="width:30px;height:30px">x</button></template></div>
+  <iframe title="map" src="about:blank" style="width:100px;height:50px"></iframe>
+  <nav class="bar"><a href="#a">Menu</a><a href="#book" data-primary-action>Book</a><a href="#b">Find us</a></nav>
+  <div class="cookie">We use cookies</div>
+</body>
+</html>
