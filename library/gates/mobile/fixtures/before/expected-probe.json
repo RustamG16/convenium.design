@@ -1,0 +1,338 @@
+{
+  "schema": "convenium.mobile-probe/1",
+  "project": "gate-m-fixture-before",
+  "base_url": "http://localhost:4173",
+  "build_id": "fixture",
+  "tool": "browser-pane",
+  "composed_first": 1440,
+  "captured_at": "2026-12-02T07:15:00Z",
+  "routes": [
+    {
+      "route": "/",
+      "slug": "home",
+      "navigation_pattern": "",
+      "viewports": [
+        {
+          "width": 320,
+          "height": 568,
+          "dpr": 2,
+          "url": "http://localhost:4173/",
+          "captured_at": "2026-12-02T07:15:00Z",
+          "screenshot": "07-mobile/home--320.png",
+          "screen_width": 320,
+          "scroll_y": 0,
+          "inner_width": 600,
+          "zoomed_out": true,
+          "scroll_width": 600,
+          "horizontal_overflow": true,
+          "overflow_culprits": [
+            {
+              "sel": "div.wide",
+              "right": 600
+            }
+          ],
+          "overflow_x_root": {
+            "html": "visible",
+            "body": "visible"
+          },
+          "tap_targets": {
+            "total": 4,
+            "min_px": 32,
+            "under_44": [
+              {
+                "sel": "a",
+                "w": 32,
+                "h": 32
+              },
+              {
+                "sel": "a",
+                "w": 32,
+                "h": 32
+              },
+              {
+                "sel": "input",
+                "w": 160,
+                "h": 32
+              },
+              {
+                "sel": "a.cta",
+                "w": 120,
+                "h": 32
+              }
+            ],
+            "inline_exempt": 0,
+            "inline_under_24": []
+          },
+          "form_controls": {
+            "total": 1,
+            "min_font_px": 14,
+            "under_16": [
+              {
+                "sel": "input",
+                "px": 14
+              }
+            ]
+          },
+          "safe_area": {
+            "viewport_fit_cover": false,
+            "env_sides": [],
+            "unreadable_sheets": 0
+          },
+          "primary_action": {
+            "found": false,
+            "selector": "[data-primary-action]",
+            "top": null,
+            "bottom": null,
+            "fixed": false,
+            "in_first_viewport": false,
+            "in_thumb_zone": false
+          },
+          "media_queries": {
+            "min_width": 0,
+            "max_width": 0
+          }
+        },
+        {
+          "width": 375,
+          "height": 667,
+          "dpr": 2,
+          "url": "http://localhost:4173/",
+          "captured_at": "2026-12-02T07:15:00Z",
+          "screenshot": "07-mobile/home--375.png",
+          "screen_width": 375,
+          "scroll_y": 0,
+          "inner_width": 600,
+          "zoomed_out": true,
+          "scroll_width": 600,
+          "horizontal_overflow": true,
+          "overflow_culprits": [
+            {
+              "sel": "div.wide",
+              "right": 600
+            }
+          ],
+          "overflow_x_root": {
+            "html": "visible",
+            "body": "visible"
+          },
+          "tap_targets": {
+            "total": 4,
+            "min_px": 32,
+            "under_44": [
+              {
+                "sel": "a",
+                "w": 32,
+                "h": 32
+              },
+              {
+                "sel": "a",
+                "w": 32,
+                "h": 32
+              },
+              {
+                "sel": "input",
+                "w": 160,
+                "h": 32
+              },
+              {
+                "sel": "a.cta",
+                "w": 120,
+                "h": 32
+              }
+            ],
+            "inline_exempt": 0,
+            "inline_under_24": []
+          },
+          "form_controls": {
+            "total": 1,
+            "min_font_px": 14,
+            "under_16": [
+              {
+                "sel": "input",
+                "px": 14
+              }
+            ]
+          },
+          "safe_area": {
+            "viewport_fit_cover": false,
+            "env_sides": [],
+            "unreadable_sheets": 0
+          },
+          "primary_action": {
+            "found": false,
+            "selector": "[data-primary-action]",
+            "top": null,
+            "bottom": null,
+            "fixed": false,
+            "in_first_viewport": false,
+            "in_thumb_zone": false
+          },
+          "media_queries": {
+            "min_width": 0,
+            "max_width": 0
+          }
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "dpr": 2,
+          "url": "http://localhost:4173/",
+          "captured_at": "2026-12-02T07:15:00Z",
+          "screenshot": "07-mobile/home--390.png",
+          "screen_width": 390,
+          "scroll_y": 0,
+          "inner_width": 600,
+          "zoomed_out": true,
+          "scroll_width": 600,
+          "horizontal_overflow": true,
+          "overflow_culprits": [
+            {
+              "sel": "div.wide",
+              "right": 600
+            }
+          ],
+          "overflow_x_root": {
+            "html": "visible",
+            "body": "visible"
+          },
+          "tap_targets": {
+            "total": 4,
+            "min_px": 32,
+            "under_44": [
+              {
+                "sel": "a",
+                "w": 32,
+                "h": 32
+              },
+              {
+                "sel": "a",
+                "w": 32,
+                "h": 32
+              },
+              {
+                "sel": "input",
+                "w": 160,
+                "h": 32
+              },
+              {
+                "sel": "a.cta",
+                "w": 120,
+                "h": 32
+              }
+            ],
+            "inline_exempt": 0,
+            "inline_under_24": []
+          },
+          "form_controls": {
+            "total": 1,
+            "min_font_px": 14,
+            "under_16": [
+              {
+                "sel": "input",
+                "px": 14
+              }
+            ]
+          },
+          "safe_area": {
+            "viewport_fit_cover": false,
+            "env_sides": [],
+            "unreadable_sheets": 0
+          },
+          "primary_action": {
+            "found": false,
+            "selector": "[data-primary-action]",
+            "top": null,
+            "bottom": null,
+            "fixed": false,
+            "in_first_viewport": false,
+            "in_thumb_zone": false
+          },
+          "media_queries": {
+            "min_width": 0,
+            "max_width": 0
+          }
+        },
+        {
+          "width": 430,
+          "height": 932,
+          "dpr": 2,
+          "url": "http://localhost:4173/",
+          "captured_at": "2026-12-02T07:15:00Z",
+          "screenshot": "07-mobile/home--430.png",
+          "screen_width": 430,
+          "scroll_y": 0,
+          "inner_width": 601,
+          "zoomed_out": true,
+          "scroll_width": 601,
+          "horizontal_overflow": true,
+          "overflow_culprits": [
+            {
+              "sel": "div.wide",
+              "right": 600
+            }
+          ],
+          "overflow_x_root": {
+            "html": "visible",
+            "body": "visible"
+          },
+          "tap_targets": {
+            "total": 4,
+            "min_px": 32,
+            "under_44": [
+              {
+                "sel": "a",
+                "w": 32,
+                "h": 32
+              },
+              {
+                "sel": "a",
+                "w": 32,
+                "h": 32
+              },
+              {
+                "sel": "input",
+                "w": 160,
+                "h": 32
+              },
+              {
+                "sel": "a.cta",
+                "w": 120,
+                "h": 32
+              }
+            ],
+            "inline_exempt": 0,
+            "inline_under_24": []
+          },
+          "form_controls": {
+            "total": 1,
+            "min_font_px": 14,
+            "under_16": [
+              {
+                "sel": "input",
+                "px": 14
+              }
+            ]
+          },
+          "safe_area": {
+            "viewport_fit_cover": false,
+            "env_sides": [],
+            "unreadable_sheets": 0
+          },
+          "primary_action": {
+            "found": false,
+            "selector": "[data-primary-action]",
+            "top": null,
+            "bottom": null,
+            "fixed": false,
+            "in_first_viewport": false,
+            "in_thumb_zone": false
+          },
+          "media_queries": {
+            "min_width": 0,
+            "max_width": 0
+          }
+        }
+      ]
+    }
+  ]
+}

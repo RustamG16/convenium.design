@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gate M fixture, before</title>
+<style>
+  /* Fails Gate M on purpose: a 600 px block (horizontal overflow), 32 px targets, a 14 px input,
+     no viewport-fit=cover and no env(safe-area-inset-*), a primary action that is unmarked and off screen. */
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; }
+  .bar { display: flex; gap: 8px; padding: 8px; }
+  .bar a { display: block; width: 32px; height: 32px; background: #ddd; }
+  .wide { width: 600px; height: 200px; background: #cde; }
+  input { font-size: 14px; height: 32px; width: 160px; box-sizing: border-box; }
+  .cta { display: block; width: 120px; height: 32px; margin-top: 1200px; background: #124; color: #fff; }
+</style>
+</head>
+<body>
+  <nav class="bar"><a href="#a" aria-label="A"></a><a href="#b" aria-label="B"></a></nav>
+  <div class="wide"></div>
+  <form><label>Email <input type="email" name="email"></label></form>
+  <a class="cta" href="#book">Book</a>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" data-nav-pattern="bottom-tab-bar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gate M fixture, after</title>
+<style>
+  /* Passes Gate M: nothing wider than the viewport, 44 px or larger targets, a 16 px input, safe areas on all
+     four sides, a marked primary action inside the thumb zone (fixed tab bar), a declared navigation pattern. */
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif;
+    padding: env(safe-area-inset-top) max(16px, env(safe-area-inset-right)) calc(72px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+  .wide { max-width: 100%; height: 200px; background: #cde; }
+  input { font-size: 16px; min-height: 44px; width: 100%; box-sizing: border-box; }
+  .tabs { position: fixed; left: 0; right: 0; bottom: 0; display: flex; padding-bottom: env(safe-area-inset-bottom); background: #fff; }
+  .tabs a { flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; }
+  @media (min-width: 768px) { .tabs { position: static; } }
+</style>
+</head>
+<body>
+  <div class="wide"></div>
+  <form><label>Email <input type="email" name="email"></label></form>
+  <nav class="tabs"><a href="#a">Menu</a><a href="#book" data-primary-action>Book</a><a href="#b">Find us</a></nav>
+</body>
+</html>

@@ -1,0 +1,234 @@
+{
+  "schema": "convenium.mobile-probe/1",
+  "project": "gate-m-fixture-after",
+  "base_url": "http://localhost:4173",
+  "build_id": "fixture",
+  "tool": "browser-pane",
+  "composed_first": 390,
+  "captured_at": "2026-12-02T07:15:00Z",
+  "routes": [
+    {
+      "route": "/",
+      "slug": "home",
+      "navigation_pattern": "bottom-tab-bar",
+      "viewports": [
+        {
+          "width": 320,
+          "height": 568,
+          "dpr": 2,
+          "url": "http://localhost:4173/",
+          "captured_at": "2026-12-02T07:15:00Z",
+          "screenshot": "07-mobile/home--320.png",
+          "screen_width": 320,
+          "scroll_y": 0,
+          "inner_width": 320,
+          "zoomed_out": false,
+          "scroll_width": 320,
+          "horizontal_overflow": false,
+          "overflow_culprits": [],
+          "overflow_x_root": {
+            "html": "visible",
+            "body": "visible"
+          },
+          "tap_targets": {
+            "total": 4,
+            "min_px": 44,
+            "under_44": [],
+            "inline_exempt": 0,
+            "inline_under_24": []
+          },
+          "form_controls": {
+            "total": 1,
+            "min_font_px": 16,
+            "under_16": []
+          },
+          "safe_area": {
+            "viewport_fit_cover": true,
+            "env_sides": [
+              "top",
+              "right",
+              "bottom",
+              "left"
+            ],
+            "unreadable_sheets": 0
+          },
+          "primary_action": {
+            "found": true,
+            "selector": "a",
+            "top": 520,
+            "bottom": 568,
+            "fixed": true,
+            "in_first_viewport": true,
+            "in_thumb_zone": true
+          },
+          "media_queries": {
+            "min_width": 1,
+            "max_width": 0
+          }
+        },
+        {
+          "width": 375,
+          "height": 667,
+          "dpr": 2,
+          "url": "http://localhost:4173/",
+          "captured_at": "2026-12-02T07:15:00Z",
+          "screenshot": "07-mobile/home--375.png",
+          "screen_width": 375,
+          "scroll_y": 0,
+          "inner_width": 375,
+          "zoomed_out": false,
+          "scroll_width": 375,
+          "horizontal_overflow": false,
+          "overflow_culprits": [],
+          "overflow_x_root": {
+            "html": "visible",
+            "body": "visible"
+          },
+          "tap_targets": {
+            "total": 4,
+            "min_px": 44,
+            "under_44": [],
+            "inline_exempt": 0,
+            "inline_under_24": []
+          },
+          "form_controls": {
+            "total": 1,
+            "min_font_px": 16,
+            "under_16": []
+          },
+          "safe_area": {
+            "viewport_fit_cover": true,
+            "env_sides": [
+              "top",
+              "right",
+              "bottom",
+              "left"
+            ],
+            "unreadable_sheets": 0
+          },
+          "primary_action": {
+            "found": true,
+            "selector": "a",
+            "top": 619,
+            "bottom": 667,
+            "fixed": true,
+            "in_first_viewport": true,
+            "in_thumb_zone": true
+          },
+          "media_queries": {
+            "min_width": 1,
+            "max_width": 0
+          }
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "dpr": 2,
+          "url": "http://localhost:4173/",
+          "captured_at": "2026-12-02T07:15:00Z",
+          "screenshot": "07-mobile/home--390.png",
+          "screen_width": 390,
+          "scroll_y": 0,
+          "inner_width": 390,
+          "zoomed_out": false,
+          "scroll_width": 390,
+          "horizontal_overflow": false,
+          "overflow_culprits": [],
+          "overflow_x_root": {
+            "html": "visible",
+            "body": "visible"
+          },
+          "tap_targets": {
+            "total": 4,
+            "min_px": 44,
+            "under_44": [],
+            "inline_exempt": 0,
+            "inline_under_24": []
+          },
+          "form_controls": {
+            "total": 1,
+            "min_font_px": 16,
+            "under_16": []
+          },
+          "safe_area": {
+            "viewport_fit_cover": true,
+            "env_sides": [
+              "top",
+              "right",
+              "bottom",
+              "left"
+            ],
+            "unreadable_sheets": 0
+          },
+          "primary_action": {
+            "found": true,
+            "selector": "a",
+            "top": 796,
+            "bottom": 844,
+            "fixed": true,
+            "in_first_viewport": true,
+            "in_thumb_zone": true
+          },
+          "media_queries": {
+            "min_width": 1,
+            "max_width": 0
+          }
+        },
+        {
+          "width": 430,
+          "height": 932,
+          "dpr": 2,
+          "url": "http://localhost:4173/",
+          "captured_at": "2026-12-02T07:15:00Z",
+          "screenshot": "07-mobile/home--430.png",
+          "screen_width": 430,
+          "scroll_y": 0,
+          "inner_width": 430,
+          "zoomed_out": false,
+          "scroll_width": 430,
+          "horizontal_overflow": false,
+          "overflow_culprits": [],
+          "overflow_x_root": {
+            "html": "visible",
+            "body": "visible"
+          },
+          "tap_targets": {
+            "total": 4,
+            "min_px": 44,
+            "under_44": [],
+            "inline_exempt": 0,
+            "inline_under_24": []
+          },
+          "form_controls": {
+            "total": 1,
+            "min_font_px": 16,
+            "under_16": []
+          },
+          "safe_area": {
+            "viewport_fit_cover": true,
+            "env_sides": [
+              "top",
+              "right",
+              "bottom",
+              "left"
+            ],
+            "unreadable_sheets": 0
+          },
+          "primary_action": {
+            "found": true,
+            "selector": "a",
+            "top": 884,
+            "bottom": 932,
+            "fixed": true,
+            "in_first_viewport": true,
+            "in_thumb_zone": true
+          },
+          "media_queries": {
+            "min_width": 1,
+            "max_width": 0
+          }
+        }
+      ]
+    }
+  ]
+}
