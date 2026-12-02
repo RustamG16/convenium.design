@@ -35,8 +35,9 @@ then build exactly that.
 - **What the first screen holds:** the page title or mark, one headline, one supporting line, one primary action,
   and the next section peeking by 24 to 48 px so the page visibly continues. Decoration may not take more than
   40% of the height.
-- **Numbers to commit:** headline 28 to 40 px (fluid with `clamp()`), body 16 to 18 px, body line height 1.4 to
-  1.6, side margin 16 to 24 px, tap targets 44 px or more, 8 to 12 px between neighbouring targets.
+- **Numbers to commit:** headline 28 to 40 px (fluid with `clamp()`), body 16 to 18 px, body line height 1.5 to
+  1.6 (a 16 px body at 1.5 gives the 24 px line that inline links need), side margin 16 to 24 px, tap targets 44 px
+  or more, 8 to 12 px between neighbouring targets.
 - **Primary action:** mark it `data-primary-action`. Put it in the lower 60% of the screen or in a fixed bottom bar
   padded by the bottom safe-area inset. That is the thumb zone Gate M tests.
 - **Navigation pattern:** choose one and set it as `data-nav-pattern` on `<html>`.
@@ -108,8 +109,9 @@ then build exactly that.
   `autocomplete="one-time-code"`.
 - The on-screen keyboard does not resize the layout viewport on iOS. Keep the focused field and its submit control
   visible with the `visualViewport` API or `scroll-margin-bottom`; never pin a bar under the keyboard.
-- Tap targets are CSS px on the web: primary 44 x 44 or more, hard floor 24 x 24 with 8 px clearance (the numbers
-  of `mobile-app-shell` section 5). The 44 pt and 48 dp figures belong to native iOS and Android.
+- Tap targets are CSS px on the web. Gate M asks 44 x 44 or more for every target; only a link inside running text
+  is exempt, and its line must be 24 px or more. The 24 x 24 floor with 8 px clearance in `mobile-app-shell`
+  section 5 is the repair-lane minimum. The 44 pt and 48 dp figures belong to native iOS and Android.
 
 ## 6. Touch, not hover
 
