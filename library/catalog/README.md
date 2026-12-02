@@ -40,6 +40,6 @@ per file; `trademark` brand marks have their own rules; `paid-tier-only` part of
 3. The chosen source goes into the project's asset manifest, Rights/provenance column: name, URL, licence, date.
 4. Binary files never go into this repository; they live in the website project (`public/media/`).
 5. Paid or metered sources, and every generated asset, need Gate S: `library/gates/assets/README.md`.
-6. Fonts are self-hosted. Some licences forbid handing the font files on; some jurisdictions treat a request to a
-   third-party font server as a data transfer.
+6. Fonts are self-hosted. A request to a third-party font server sends the visitor's address to that server, and some
+   licences forbid handing the font files on; self-hosting avoids the first and the licence column shows the second.
 7. A tip from `knowledge/inbox/` enters a catalogue only through the promotion steps in its README.

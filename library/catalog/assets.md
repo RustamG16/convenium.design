@@ -1,58 +1,58 @@
 # Asset catalogue
 
-Sources, not endorsements. Open the licence page again before client use. Columns, trap words and rules: [README.md](README.md).
+Sources, not endorsements. Open the licence page again before client use. Columns, trap words and rules: [README.md](README.md). A `verified` row means a reader opened the licence page named in its Licence column on that date and the row says what the page says; it is a check of that day, not a legal opinion.
 
-Covers photos and video, illustration and patterns, icons, fonts, motion files and generated media. Last full check: not yet: every row is `to verify`.
+Covers photos and video, illustration and patterns, icons, fonts, motion files and generated media. Last full check: 2026-12-02 (22 of 27 rows in this file verified; the other 5 stay `to verify`).
 
 ## Photos and video
 
 | Name | URL | Licence | For | Pull | Cost | Runs code | Verified |
 |---|---|---|---|---|---|---|---|
-| Unsplash | https://unsplash.com | Unsplash License. TRAP: no-redistribution as a competing collection; Unsplash+ is a separate paid licence; people, brands and places shown are not cleared | photos | manual download, or the API | free | no | to verify |
-| Pexels | https://www.pexels.com | Pexels License. TRAP: no-redistribution as stock; identifiable people and brands are not cleared | photos and video | manual download, or the API | free | no | to verify |
-| Pixabay | https://pixabay.com | Pixabay Content License. TRAP: no-redistribution as stock; some content is restricted | photos, video, vectors | manual download, or the API | free | no | to verify |
-| Openverse | https://openverse.org | aggregator, each item has its own licence. TRAP: per-item (CC BY, BY-SA, NC variants) | search across CC-licensed media | manual | free | no | to verify |
-| Wikimedia Commons | https://commons.wikimedia.org | each file states its licence. TRAP: per-item, often BY or BY-SA | documentary images | manual | free | no | to verify |
-| Mixkit | https://mixkit.co | Mixkit licences. TRAP: differs per item type | stock video, music, sound effects | manual | free | no | to verify |
-| Coverr | https://coverr.co | Coverr licence | background video | manual | free | no | to verify |
+| Unsplash | https://unsplash.com | Unsplash License ([page](https://unsplash.com/license)): commercial and non-commercial use, no credit needed. TRAP: no selling unaltered images (prints, goods) and no compiling them into a competing collection; recognisable people, trademarks, logos and brands are not licensed; the terms ([page](https://unsplash.com/terms)) forbid use of the images in ML or AI datasets; Unsplash+ has its own licence (not read) | photos | manual download, or the API | free | no | verified 2026-12-02 |
+| Pexels | https://www.pexels.com | Pexels License ([page](https://www.pexels.com/license/)): free for commercial and non-commercial use, no attribution needed. TRAP: do not sell or distribute unaltered copies (including on other stock sites); recognisable people and brands: no implied endorsement or commercial-goods use; the terms ([page](https://www.pexels.com/terms-of-service/)) ban scraping for machine learning | photos and video | manual download, or the API | free | no | verified 2026-12-02 |
+| Pixabay | https://pixabay.com | Pixabay Content License ([terms](https://pixabay.com/service/terms/), [summary](https://pixabay.com/service/license-summary/)): free for commercial use, no attribution; content published before 9 Jan 2019 is CC0. TRAP: no selling or distributing content standalone (stock sites, prints, merchandise); trademarks, logos and brands cannot be used commercially; recognisable people not in misleading uses; the terms ban scraping for ML; AI-generated uploads are allowed if labelled | photos, video, vectors | manual download, or the API | free | no | verified 2026-12-02 |
+| Openverse | https://openverse.org | aggregator, each item has its own licence. TRAP: per-item (CC BY, BY-SA, NC variants). Its pages returned 403 to the reader on 2 Dec 2026, so nothing was confirmed | search across CC-licensed media | manual | free | no | to verify |
+| Wikimedia Commons | https://commons.wikimedia.org | each file states its licence on its description page ([Commons:Licensing](https://commons.wikimedia.org/wiki/Commons:Licensing)); only freely licensed or public-domain works are accepted (CC0, CC BY, CC BY-SA and similar). TRAP: per-item; BY and BY-SA need attribution (BY-SA also share-alike); copyrighted logos are not allowed; trademark and personality rights are not covered by the licence | documentary images | manual | free | no | verified 2026-12-02 |
+| Mixkit | https://mixkit.co | Mixkit licences ([page](https://mixkit.co/license/)): a separate licence per item type (stock video Free and Restricted, music, sound effects, video templates, art); the Free licences allow commercial use without attribution or sign-up per its homepage. TRAP: per-item-type; the Stock Video Restricted licence is narrower, so read the licence of the type you download (the per-type texts were not read); the Envato subscription it promotes is separate | stock video, music, sound effects | manual | free | no | verified 2026-12-02 |
+| Coverr | https://coverr.co | Coverr licence ([page](https://coverr.co/license)): stock video, images and music free for personal and commercial use, no attribution for downloads. TRAP: no selling raw files or packs and no uploading to other stock sites; no AI training and no scraping or bulk download; premium watermarked previews are not licensed; sponsored partner items are excluded; releases are not held for brands, trademarks, landmarks or property | background video | manual | free for stock downloads; the AI Studio and the API are paid, credit-based | no | verified 2026-12-02 |
 
 ## Illustration and patterns
 
 | Name | URL | Licence | For | Pull | Cost | Runs code | Verified |
 |---|---|---|---|---|---|---|---|
-| unDraw | https://undraw.co | unDraw licence. TRAP: check the clauses on redistribution as a pack and on automated or AI use | recolourable SVG illustrations | manual | free | no | to verify |
-| Open Peeps | https://www.openpeeps.com | CC0, stated on the site | hand-drawn people | manual | free | no | to verify |
-| Open Doodles | https://www.opendoodles.com | CC0, stated on the site | doodle illustrations | manual | free | no | to verify |
-| Storyset | https://storyset.com | Freepik licence. TRAP: BY on the free plan | illustrations | manual | free with credit, or paid | no | to verify |
-| Haikei | https://haikei.app | generated output; read its terms page | SVG backgrounds, blobs, waves | manual export | free | no | to verify |
-| Hero Patterns | https://heropatterns.com | CC BY 4.0. TRAP: BY | SVG patterns | copy the CSS or SVG | free | no | to verify |
+| unDraw | https://undraw.co | unDraw licence ([page](https://undraw.co/license)): free for commercial and non-commercial use, no attribution. TRAP: no compiling or redistributing in packs and no building a competing service; the licence forbids training, fine-tuning or developing AI or ML models with it, and automated linking, embedding or scraping, without written permission; the brand logos it includes are trademarks | recolourable SVG illustrations | manual | free | no | verified 2026-12-02 |
+| Open Peeps | https://www.openpeeps.com | CC0, stated on [its site](https://www.openpeeps.com/): free for commercial and personal use, no attribution. The downloads go through a third-party store page (not read) | hand-drawn people | manual | free | no | verified 2026-12-02 |
+| Open Doodles | https://www.opendoodles.com | CC0, stated on [its site](https://www.opendoodles.com/): free for commercial and personal use, no credit | doodle illustrations | manual | free | no | verified 2026-12-02 |
+| Storyset | https://storyset.com | Freepik licence ([terms](https://storyset.com/terms), February 2022): free use needs credit to Storyset or Freepik unless you hold a Flaticon Premium subscription. TRAP: BY; no collective use, no putting content in a stock product, collection or template set, no sublicensing, no use as a logo or trademark; content marked editorial, or showing logos, recognisable products or people, is editorial-only | illustrations | manual | free with credit, or paid | no | verified 2026-12-02 |
+| Haikei | https://haikei.app | its terms page ([page](https://haikei.app/terms/), last updated 2022) states no licence for the generated output; the homepage says free with no signup, and the terms also cover paid subscriptions. Read its pricing page before relying on it | SVG backgrounds, blobs, waves | manual export | free | no | to verify |
+| Hero Patterns | https://heropatterns.com | CC BY 4.0, stated on [its site](https://heropatterns.com/). TRAP: BY (credit required); commercial use and modification allowed | SVG patterns | copy the CSS or SVG | free | no | verified 2026-12-02 |
 
 ## Icons
 
 | Name | URL | Licence | For | Pull | Cost | Runs code | Verified |
 |---|---|---|---|---|---|---|---|
-| Lucide | https://lucide.dev | ISC | UI icons | `npm i lucide-react` (other framework packages exist) | free | yes: npm package in the build | to verify |
-| Phosphor Icons | https://phosphoricons.com | MIT | UI icons in six weights | `npm i @phosphor-icons/react` | free | yes: npm package in the build | to verify |
-| Heroicons | https://heroicons.com | MIT | UI icons | `npm i @heroicons/react` | free | yes: npm package in the build | to verify |
-| Tabler Icons | https://tabler.io/icons | MIT | large UI icon set | `npm i @tabler/icons-react` | free | yes: npm package in the build | to verify |
-| Iconify | https://iconify.design | aggregator. TRAP: per-set licence (some sets are BY or GPL) | one API for many icon sets | `npm i @iconify/react` | free | yes: npm package; may fetch icon data at run time | to verify |
-| Simple Icons | https://simpleicons.org | CC0 for the files. TRAP: trademark, each brand has its own usage rules | brand logos | `npm i simple-icons` | free | yes: npm package in the build | to verify |
-| Noun Project | https://thenounproject.com | TRAP: BY unless a paid licence is bought | pictograms | manual | free with credit, or paid | no | to verify |
+| Lucide | https://lucide.dev | ISC ([LICENSE](https://github.com/lucide-icons/lucide/blob/main/LICENSE)). A listed subset of icons derived from the Feather project is under Feather's own licence (the file names them) | UI icons | `npm i lucide-react` (other framework packages exist) | free | yes: npm package in the build | verified 2026-12-02 |
+| Phosphor Icons | https://phosphoricons.com | MIT ([LICENSE](https://github.com/phosphor-icons/react/blob/master/LICENSE)) | UI icons in six weights | `npm i @phosphor-icons/react` | free | yes: npm package in the build | verified 2026-12-02 |
+| Heroicons | https://heroicons.com | MIT ([LICENSE](https://github.com/tailwindlabs/heroicons/blob/master/LICENSE)) | UI icons | `npm i @heroicons/react` | free | yes: npm package in the build | verified 2026-12-02 |
+| Tabler Icons | https://tabler.io/icons | MIT ([LICENSE](https://github.com/tabler/tabler-icons/blob/main/LICENSE)) | large UI icon set | `npm i @tabler/icons-react` | free | yes: npm package in the build | verified 2026-12-02 |
+| Iconify | https://iconify.design | MIT for the framework ([LICENSE](https://github.com/iconify/iconify/blob/main/license.txt)). Each icon set carries its own licence ([docs](https://iconify.design/docs/icons/icon-set-basics.html): licence per set, not per icon; the set's metadata names it). TRAP: per-set; check the set before use | one API for many icon sets | `npm i @iconify/react` | free | yes: npm package; may fetch icon data at run time | verified 2026-12-02 |
+| Simple Icons | https://simpleicons.org | CC0-1.0 for the files ([LICENSE](https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md)). TRAP: trademark; the logos remain their owners' marks | brand logos | `npm i simple-icons` | free | yes: npm package in the build | verified 2026-12-02 |
+| Noun Project | https://thenounproject.com | free downloads need an account and credit; paid plans carry royalty-free commercial licences without attribution ([pricing](https://thenounproject.com/pricing/)). TRAP: BY on the free tier. The licence text under its legal pages was not read | pictograms | manual | free with credit, or paid | no | to verify |
 
 ## Fonts
 
 | Name | URL | Licence | For | Pull | Cost | Runs code | Verified |
 |---|---|---|---|---|---|---|---|
-| Google Fonts | https://fonts.google.com | mostly SIL OFL 1.1, some Apache 2.0. TRAP: loading from Google's servers sends visitors' IP addresses to Google; self-host | fonts | download and self-host | free | no | to verify |
-| Fontsource | https://fontsource.org | per-font open licence | self-hosted open fonts as packages | `npm i @fontsource-variable/<font>` | free | yes: npm package in the build | to verify |
-| Fontshare | https://www.fontshare.com | ITF Free Font License. TRAP: no-redistribution of the font files | display and text faces | download and self-host | free | no | to verify |
-| Bunny Fonts | https://fonts.bunny.net | the same open fonts through a privacy-focused font server | fonts without a request to Google | a link tag, or download and self-host | free | no: a third-party stylesheet request | to verify |
+| Google Fonts | https://fonts.google.com | mostly SIL OFL 1.1, some Apache 2.0, the Ubuntu fonts under the Ubuntu Font Licence 1.0 ([README](https://github.com/google/fonts)); some OFL fonts reserve a font name. TRAP: per-family licence; check the family's licence file | fonts | download from the repository or the site, and self-host | free | no | verified 2026-12-02 |
+| Fontsource | https://fontsource.org | MIT for the tool ([LICENSE](https://github.com/fontsource/fontsource/blob/main/LICENSE)). Each font package declares its own licence in its npm record (`@fontsource-variable/open-sans`: OFL-1.1) | self-hosted open fonts as packages | `npm install @fontsource-variable/<font>` then import it; the static `@fontsource/<font>` packages are the fallback when no variable package exists | free | yes: npm package in the build | verified 2026-12-02 |
+| Fontshare | https://www.fontshare.com | ITF Free Font License (per the catalogue lead; its pages returned empty shells to the reader on 2 Dec 2026). TRAP: no-redistribution of the font files, unconfirmed | display and text faces | download and self-host | free | no | to verify |
+| Bunny Fonts | https://fonts.bunny.net | open-source fonts served without logs or personal data, per [its FAQ](https://fonts.bunny.net/faq); some families require attribution when redistributed, and the licence is on each font's page | fonts without a request to Google | a link tag, or download and self-host | free | no: a third-party stylesheet request | verified 2026-12-02 |
 
 ## Motion files and generated media
 
 | Name | URL | Licence | For | Pull | Cost | Runs code | Verified |
 |---|---|---|---|---|---|---|---|
-| LottieFiles | https://lottiefiles.com | TRAP: per-item | small vector animations | manual | free tier | yes if a player package is used | to verify |
-| Higgsfield | https://higgsfield.ai | rights depend on the plan. TRAP: Gate S before any spend | generated images and video | the Higgsfield MCP (`library/registry/tools.json`) | credits | yes: remote generation | to verify |
-| Kling | https://klingai.com | rights depend on the plan. TRAP: Gate S before any spend | generated video | the host's Kling connector | credits | yes: remote generation | to verify |
+| LottieFiles | https://lottiefiles.com | Lottie Simple License ([page](https://lottiefiles.com/page/license)): public animations are free to use commercially, modify and display; credit is encouraged, not required. TRAP: copies you redistribute must carry the same terms (share-alike); no compiling files into a competing service; premium items are not clearly covered, so check each | small vector animations | manual | free tier | yes if a player package is used | verified 2026-12-02 |
+| Higgsfield | https://higgsfield.ai | Terms of Use ([page](https://higgsfield.ai/terms), updated 23 Oct 2026), s.4.4: Higgsfield claims no ownership of Inputs or Outputs and does not restrict commercial use of Outputs; it may use Inputs and Outputs to train its own models except under an Enterprise Agreement; you may not use Outputs to train competing models; subscriptions auto-renew with overage fees. TRAP: Gate S before any spend; plan prices were not read | generated images and video | the Higgsfield MCP (`library/registry/tools.json`) | credits on an auto-renewing subscription | yes: remote generation | verified 2026-12-02 |
+| Kling | https://kling.ai | Kling AI Terms of Service ([page](https://kling.ai/docs/user-policy), 2026-04-21): you own your Content (s.4.4); s.4.6 asks for Kling's written permission for commercial use of Output; Kling may use Input and Output to train its own models; distributed Output must carry Kling's brand label (s.4.5). The paid-service terms and the credits policy were not read and may change this. TRAP: Gate S; confirm commercial rights in the paid terms before client use | generated video | the host's Kling connector | credits | yes: remote generation | to verify |
 
