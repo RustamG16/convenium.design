@@ -462,6 +462,21 @@ window.CONVENIUM_SHIP_DATA = {
             ]
           },
           {
+            "gate": "S",
+            "label": "Gate S — asset spend approved (service, quantity, cost cap)"
+          },
+          {
+            "id": "asset-production",
+            "label": "Produce media from the approved manifest",
+            "phase": "prepare",
+            "artifacts": [
+              "05-asset-manifest.md"
+            ],
+            "crew": [
+              "producer"
+            ]
+          },
+          {
             "id": "build",
             "label": "Implement from the plan, fresh session",
             "phase": "build",
@@ -483,6 +498,10 @@ window.CONVENIUM_SHIP_DATA = {
               "critic",
               "metrics"
             ]
+          },
+          {
+            "gate": "M",
+            "label": "Gate M — phone evidence: 320/375/390/430 px shots + probe, mobile_gate.py exits 0"
           },
           {
             "gate": "C",
@@ -554,6 +573,32 @@ window.CONVENIUM_SHIP_DATA = {
             ]
           },
           {
+            "id": "assets",
+            "label": "Asset manifest",
+            "phase": "prepare",
+            "artifacts": [
+              "05-asset-manifest.md"
+            ],
+            "crew": [
+              "producer"
+            ]
+          },
+          {
+            "gate": "S",
+            "label": "Gate S — asset spend approved (service, quantity, cost cap)"
+          },
+          {
+            "id": "asset-production",
+            "label": "Produce media from the approved manifest",
+            "phase": "prepare",
+            "artifacts": [
+              "05-asset-manifest.md"
+            ],
+            "crew": [
+              "producer"
+            ]
+          },
+          {
             "id": "build",
             "label": "Implement from the plan, fresh session",
             "phase": "build",
@@ -573,6 +618,10 @@ window.CONVENIUM_SHIP_DATA = {
             "crew": [
               "critic"
             ]
+          },
+          {
+            "gate": "M",
+            "label": "Gate M — phone evidence: 320/375/390/430 px shots + probe, mobile_gate.py exits 0"
           },
           {
             "gate": "C",
@@ -643,6 +692,10 @@ window.CONVENIUM_SHIP_DATA = {
             "crew": [
               "critic"
             ]
+          },
+          {
+            "gate": "M",
+            "label": "Gate M — phone evidence: 320/375/390/430 px shots + probe, mobile_gate.py exits 0"
           },
           {
             "gate": "C",
@@ -728,6 +781,10 @@ window.CONVENIUM_SHIP_DATA = {
             "crew": [
               "critic"
             ]
+          },
+          {
+            "gate": "M",
+            "label": "Gate M — phone evidence: 320/375/390/430 px shots + probe, mobile_gate.py exits 0"
           },
           {
             "gate": "C",
@@ -989,7 +1046,9 @@ window.CONVENIUM_SHIP_DATA = {
       "skills": [
         "impeccable",
         "emil-design-eng",
-        "gsap-core"
+        "gsap-core",
+        "mobile-web-app",
+        "threejs-build"
       ]
     },
     {
@@ -1020,6 +1079,24 @@ window.CONVENIUM_SHIP_DATA = {
     }
   ],
   "skills": [
+    {
+      "id": "threejs-build",
+      "name": "Three.js Build",
+      "phase": "build",
+      "group": "Production",
+      "defaultOn": false,
+      "routed": true,
+      "line": "Implement an approved Three.js scene with phone GPU budgets and fallbacks"
+    },
+    {
+      "id": "mobile-web-app",
+      "name": "Mobile Web App",
+      "phase": "build",
+      "group": "Web Build",
+      "defaultOn": false,
+      "routed": true,
+      "line": "Compose a page phone-first at 390 px and build it as a home-screen web app"
+    },
     {
       "id": "animate",
       "name": "animate",

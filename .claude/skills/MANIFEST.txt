@@ -248,6 +248,16 @@ mobile-app-shell/reference/shell/measure.mjs
 mobile-app-shell/reference/shell/mobile.css
 mobile-app-shell/reference/shell/mobile.js
 mobile-app-shell/reference/shell/tab-bar.html
+mobile-web-app/SKILL.md
+mobile-web-app/agents/openai.yaml
+mobile-web-app/reference/impeccable-4.9.2/NOTICE.md
+mobile-web-app/reference/impeccable-4.9.2/README.md
+mobile-web-app/reference/impeccable-4.9.2/adapt.md
+mobile-web-app/reference/impeccable-4.9.2/adapt.native.md
+mobile-web-app/reference/impeccable-4.9.2/android.md
+mobile-web-app/reference/impeccable-4.9.2/audit.native.md
+mobile-web-app/reference/impeccable-4.9.2/ios.md
+mobile-web-app/reference/sources.md
 olympus-design-director/SKILL.md
 olympus-design-director/agents/openai.yaml
 olympus-design-director/references/routing-contract.md
@@ -271,6 +281,10 @@ site-architecture/evals/evals.json
 site-architecture/references/mermaid-templates.md
 site-architecture/references/navigation-patterns.md
 site-architecture/references/site-type-templates.md
+threejs-build/SKILL.md
+threejs-build/agents/openai.yaml
+threejs-build/references/budgets.md
+threejs-build/references/sources.md
 ui-ux/SKILL.md
 ui-ux/evals/evals.json
 ui-ux/evals/trigger-evals.json

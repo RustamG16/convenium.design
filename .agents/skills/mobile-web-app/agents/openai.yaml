@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mobile Web App"
+  short_description: "Compose phone-first and build installable home-screen web apps"
+  default_prompt: "Use $mobile-web-app to compose this page phone-first at 390 px and make it work as a standalone home-screen app."

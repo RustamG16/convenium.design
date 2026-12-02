@@ -1,0 +1,4 @@
+interface:
+  display_name: "Three.js Build"
+  short_description: "Build an approved Three.js scene"
+  default_prompt: "Use $threejs-build to implement the approved WebGL contract with fallbacks and disposal."

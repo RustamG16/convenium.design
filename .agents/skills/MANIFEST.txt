@@ -695,6 +695,16 @@ mobile-ios-design/SKILL.md
 mobile-ios-design/references/hig-patterns.md
 mobile-ios-design/references/ios-navigation.md
 mobile-ios-design/references/swiftui-components.md
+mobile-web-app/SKILL.md
+mobile-web-app/agents/openai.yaml
+mobile-web-app/reference/impeccable-4.9.2/NOTICE.md
+mobile-web-app/reference/impeccable-4.9.2/README.md
+mobile-web-app/reference/impeccable-4.9.2/adapt.md
+mobile-web-app/reference/impeccable-4.9.2/adapt.native.md
+mobile-web-app/reference/impeccable-4.9.2/android.md
+mobile-web-app/reference/impeccable-4.9.2/audit.native.md
+mobile-web-app/reference/impeccable-4.9.2/ios.md
+mobile-web-app/reference/sources.md
 octalysis-gamification/SKILL.md
 octalysis-gamification/references/analysis_methodology.md
 octalysis-gamification/references/core_drives.md
@@ -1068,6 +1078,10 @@ superpowers-writing-skills/graphviz-conventions.dot
 superpowers-writing-skills/persuasion-principles.md
 superpowers-writing-skills/render-graphs.js
 superpowers-writing-skills/testing-skills-with-subagents.md
+threejs-build/SKILL.md
+threejs-build/agents/openai.yaml
+threejs-build/references/budgets.md
+threejs-build/references/sources.md
 ui-ux/SKILL.md
 ui-ux/evals/evals.json
 ui-ux/evals/trigger-evals.json

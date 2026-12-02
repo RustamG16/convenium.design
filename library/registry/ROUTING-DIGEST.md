@@ -32,7 +32,9 @@ Unrouted skills (68) are in `UNROUTED.md` — capabilities, invoked explicitly, 
 | `gsap-react` | build | Scopes React animation lifecycle and cleanup. |
 | `impeccable` | build | Own the finish: commit the design system as numbers before layout (PRODUCT.md, DESIGN.md, design.json), the… |
 | `mobile-app-shell` | build | Rebuild a site's phone experience when mobile pages are too long, unoptimized or below current standards |
+| `mobile-web-app` | build | Compose a page phone-first at 390 px and build it as a home-screen web app |
 | `scroll-scrubbed-visual-sequence` | build | Build reversible scroll-controlled visual transformations with a pinned or sticky stage, normalized progres… |
+| `threejs-build` | build | Implement an approved Three.js scene with phone GPU budgets and fallbacks |
 | `better-interface` | verify | Combines all of the `better-*` skills into a single review across accessibility, layout, writing, typograph… |
 | `copy-editing` | verify | Edit implemented interface copy in focused passes (clarity, concision, consistency, voice) without changing… |
 | `design-analytics` | verify | Connects design hypotheses to a minimal event contract. |

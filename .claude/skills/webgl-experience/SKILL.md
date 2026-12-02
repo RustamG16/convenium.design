@@ -44,3 +44,5 @@ Write:
 
 Return a go/no-go verdict and the WebGL contract for `06-build-plan.md`. Do not implement spectacle without approval.
 
+On a go verdict the build phase loads `threejs-build`, which implements this contract and does not reopen the verdict.
+
