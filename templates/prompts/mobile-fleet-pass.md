@@ -48,6 +48,8 @@ removed. The shell it produced is `library/skills/02-web-build/mobile-app-shell/
 > `.olympus/07-qa.md` into `02-results.md`; sites still over budget are listed with the
 > reason, never hidden. Stop at **Gate 2**.
 >
+> **Gate M, per site.** Each site's run folder gets `07-mobile/` screenshots at 320, 375, 390 and 430 px and `07-mobile-probe.json`; `library/gates/mobile/mobile_gate.py <site path>` exits 0 for every site before Phase 3 starts.
+>
 > **Phase 3 — finish review.** One fresh `independent-critic` (tier *planner*) that built
 > nothing scores every site against the reference with `visual-qa`; writes
 > `03-finish-review.md`. **Gate C**: I say `deploy <site>` per site; nothing is merged to

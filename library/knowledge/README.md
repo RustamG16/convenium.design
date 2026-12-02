@@ -28,6 +28,10 @@ moved to `unused/library/knowledge/` on 2026-10-08.
 | Know whether your installed skills are healthy | [06-health/installed-skills-check.md](06-health/installed-skills-check.md) |
 | Build the map of your own system | [04-ui-references/system-map-ui.md](04-ui-references/system-map-ui.md) |
 | Pick a design doctrine | [`library/doctrines/`](../doctrines/) |
+| Find a stock photo, illustration, icon set or font | [`library/catalog/assets.md`](../catalog/assets.md) |
+| Find a UI component library or registry | [`library/catalog/ui.md`](../catalog/ui.md) |
+| Find a 3D model, HDRI, material or loader | [`library/catalog/3d.md`](../catalog/3d.md) |
+| See what the video intake tool has filed, before promotion | [`knowledge/inbox/README.md`](../../knowledge/inbox/README.md) |
 | The rule that now applies to every new project | [00-rules/six-files-before-code.md](00-rules/six-files-before-code.md) |
 
 ## Conventions

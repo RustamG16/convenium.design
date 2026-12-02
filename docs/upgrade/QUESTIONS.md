@@ -69,4 +69,28 @@ history. The owner can amend the author of the local commits before the branch i
 
 ## Stage 2
 
-(none yet)
+**Q13. impeccable 4.9.2 has no `skill-v4.9.2` tag.** Upstream tags the skill up to `skill-v4.9.1` and has `cli-v4.9.2`
+(commit bba37e8f); the install that reports `metadata.version: 4.9.2` matches that commit. The five reference files are
+byte-identical to upstream's built copies under `.agents/skills/impeccable/reference/` at that commit (line endings
+normalised), and upstream's LICENSE and NOTICE equal the repo's.
+Default: vendor the five files unchanged into `mobile-web-app/reference/impeccable-4.9.2/` with NOTICE.md (tag, commit,
+source path) and a README that says `audit.native.md` ends with a launcher step that is not vendored and must be skipped.
+Alternative if the owner prefers no new vendored text: delete that folder and point `mobile-web-app` at the older copies
+in `01-design-direction/impeccable/reference/`; also drop operation W-V.
+
+**Q14. The probe measures against `screen.width`.** Measured in a real mobile emulation: a page wider than the screen
+makes the browser widen the layout viewport, so `innerWidth` becomes the content width (600) and a naive probe reports
+"no overflow". The probe now compares against `screen.width`, reports `zoomed_out`, and the checker fails it. It also
+allows 1 px when testing whether the primary action is inside the first viewport (measured 667.33 on a 667 px screen).
+Both came from the measurement of the two fixture pages, not from the plan.
+
+**Q15. The inbox ignore rule was applied early.** The intake tool copies cards into `knowledge/inbox/` once the folder
+exists, so the `.gitignore` operation (W-10) was run alone with `--apply --only W-10` right after the folder was created.
+The script's presence test treats it as already applied.
+
+**Q16. Verdict words in the inbox.** The intake tool's own card uses `verdict: keep | maybe | drop` and extra score and risk
+fields. The inbox README documents that shape and keeps the owner's choice in a separate `decision:` line, so the tool's
+field is never overwritten.
+
+**Q17. Softening the plan rule.** The single switch is `--skip H2` on `apply_wiring.py` (documented in
+`scripts/upgrade/README.md`). Default stays strict, as decided for Q6.

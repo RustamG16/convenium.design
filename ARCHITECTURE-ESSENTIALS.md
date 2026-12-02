@@ -18,8 +18,10 @@ Brand DNA (brand-strategist → .olympus/brand-dna.json + BRAND.md)
   → 02 direction (one, per the brief) → 03 critique → Gate B
   → 05 asset manifest + 06 build plan
   → PRODUCT.md + DESIGN.md committed as numbers   ← before any layout code
+  → Gate S (asset spend, only for paid or metered generation) → asset production
   → implement
   → 07 QA (author) + 10 finish review (independent, scored) + 08 metrics
+  → Gate M (phone evidence at 320, 375, 390, 430 px; mobile_gate.py exits 0)
   → Gate C → 09 handoff
 ```
 
@@ -68,6 +70,7 @@ Brand DNA (brand-strategist → .olympus/brand-dna.json + BRAND.md)
 | Registry | `library/registry/skills.registry.json` · `ROUTING-DIGEST.md` (route from this) |
 | Brand DNA (per client project) | `<project>/.olympus/brand-dna.json` · schema `library/schemas/brand-dna.schema.json` |
 | Doctrines | `library/doctrines/` — direction input to the questionnaire |
+| Catalogues (assets, UI, 3D) · gates · knowledge inbox | `library/catalog/` · `library/gates/` · `knowledge/inbox/README.md` |
 | **Generated, disposable** | `.claude/` · `.agents/skills/` · `.codex/agents/` · `.claude-plugin/` · `ship/data/` |
 | The ship console (crew = agents, ships = workflows) | `ship/index.html` — open in a browser, no build |
 | Rebuild the generated trees | `python library/tools/project.py all` |

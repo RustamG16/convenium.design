@@ -1,5 +1,39 @@
 [
   {
+    "id": "threejs-build",
+    "name": "Three.js Build",
+    "phase": "build",
+    "group": "Production",
+    "defaultOn": false,
+    "description": "Implement an approved Three.js scene with phone GPU budgets and fallbacks. Covers the GLB pipeline with meshopt or Draco and KTX2, renderer and lighting, raycast hover, DOM-projected controls, pixel-ratio tiers, render-loop pauses, full disposal, and reduced-motion, no-WebGL and context-loss fallbacks. Runs only after webgl-experience returned a go verdict.",
+    "runtimePrompt": "Build only the WebGL contract in 06-build-plan.md. Cap the pixel ratio by tier, keep every action as a DOM control, ship the poster fallback first, pause off screen, and dispose everything on unmount.",
+    "category": "03-motion-3d",
+    "hosts": [
+      "claude",
+      "codex",
+      "studio"
+    ],
+    "status": "active",
+    "enabled": true
+  },
+  {
+    "id": "mobile-web-app",
+    "name": "Mobile Web App",
+    "phase": "build",
+    "group": "Web Build",
+    "defaultOn": false,
+    "description": "Compose a page phone-first at 390 px and build it as a home-screen web app. Covers the 390 px first viewport, a primary action in thumb reach, one navigation pattern, manifest and Apple meta tags, separate storage and sign-in, safe areas, dvh units, 16 px inputs, touch-only interaction, standalone navigation, service worker scope and updates, and what only a real device can prove. To repair a site that is already built use mobile-app-shell.",
+    "runtimePrompt": "Compose the phone layout first at 390x844 and widen from there. Mark the primary action with data-primary-action, set data-nav-pattern on html, keep every tap target at 44 px or more and every input at 16 px, handle safe areas on four sides, and list every check that was not run on a real device. Gate M must exit 0 before the finish review.",
+    "category": "02-web-build",
+    "hosts": [
+      "claude",
+      "codex",
+      "studio"
+    ],
+    "status": "active",
+    "enabled": true
+  },
+  {
     "id": "animate",
     "name": "animate",
     "phase": "unrouted",

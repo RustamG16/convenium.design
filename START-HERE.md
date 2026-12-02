@@ -143,6 +143,8 @@ Implement only the selected concept in the website project. Preserve the project
 interaction states, and reduced-motion mode. Use `$design-analytics` to recommend or implement
 measurement only when analytics are in scope. Deliver `07-qa.md`.
 
+**Between the passes, Gate M.** Take first-viewport screenshots at 320, 375, 390 and 430 px into `.olympus/07-mobile/`, run `library/gates/mobile/probe.js` in the page at each width, write `.olympus/07-mobile-probe.json`, then run `python <Convenium.Design>/library/gates/mobile/mobile_gate.py <project>`. It must exit 0 before the finish review starts and again before Gate C, on every trail. The reviewer opens the phone screenshots before the desktop ones.
+
 **Pass two, independent.** Delegate a read-only finish review — the specialist that reviews is
 not the one that built. It scores the implementation against `DESIGN.md` rather than against
 taste, checks the built hero size against the committed ramp, and returns a verdict of PASS /

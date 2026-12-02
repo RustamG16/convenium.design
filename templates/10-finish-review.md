@@ -12,6 +12,7 @@ that number is the reason its remaining defects were known rather than discovere
 - Route(s) reviewed:
 - Viewport(s):
 - Evidence read:
+- Order read: phone screenshots first (390, 320, 375, 430 from `.olympus/07-mobile/`), then `.olympus/07-mobile-probe.json`, desktop last. Gate M exit code:
 - Reviewer: (specialist or skill used)
 - Date:
 

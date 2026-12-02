@@ -9,6 +9,8 @@ Verify the actual implementation, not screenshots alone. Use a running build and
 
 ## Build the matrix
 
+Phone first: capture and judge 390 px, then 320, 375 and 430 px, before any desktop width. Save first-viewport screenshots as `.olympus/07-mobile/<slug>--<width>.png`, run `library/gates/mobile/probe.js` in the page at each width and write `.olympus/07-mobile-probe.json`. Gate M (`library/gates/mobile/mobile_gate.py`) must exit 0 before `07-qa.md` claims a pass.
+
 Cover agreed routes and at least representative wide desktop and narrow mobile widths. Add critical intermediate widths when layout behavior changes. Test:
 
 - initial, loading, empty, error, and populated states where applicable;

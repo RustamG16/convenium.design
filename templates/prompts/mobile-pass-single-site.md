@@ -75,6 +75,7 @@ the site folder · `<URL>` = the live URL (or `http://localhost:…` after the s
 > loads `visual-qa` only and scores against the budgets, not against taste; it writes
 > `.olympus/10-finish-review.md` with PASS / PASS WITH NOTES / FAIL. Apply the loop bounds in
 > `<CD>/AGENTS.md`: at most two fix/review cycles, then the remaining defects come to me.
+> **Gate M** (before the finish review and again before Gate C): the run plan has a phase that outputs `.olympus/07-mobile-probe.json`; first-viewport screenshots at 320, 375, 390 and 430 px go to `.olympus/07-mobile/`, the probe (`<CD>/library/gates/mobile/probe.js`) to `.olympus/07-mobile-probe.json`, and `python <CD>/library/gates/mobile/mobile_gate.py <SITE>` exits 0.
 > **Gate C**: show me the before/after table and the screenshots; I test on a real phone and
 > say `deploy`. Only then merge `mobile-pass` into main. Anything you could not verify on a
 > device is reported as "not verified", never as done.

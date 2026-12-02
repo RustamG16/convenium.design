@@ -19,6 +19,7 @@ work — a website, a brand identity, or whatever the business's Brand DNA says 
 - State what media the user should provide before proposing generation.
 - Make new dependencies, WebGL, heavy scroll animation, and external generation opt-in decisions with explicit value and fallback.
 - Verify desktop, mobile, interaction states, reduced motion, console/runtime health, accessibility basics, and performance risks.
+- Compose the 390 px first viewport before any desktop layout. Gate M (`python library/gates/mobile/mobile_gate.py <project>`, exit 0) is required on every trail, abridged and fleet included, before the finish review and again before Gate C.
 - Keep an audit trail in `.olympus/` using the templates in this repository.
 - Do not begin a new project without the six root context files in
   `templates/project-context/`; run `python library/tools/verify.py --project <project>` before Gate A.

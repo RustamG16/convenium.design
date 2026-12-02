@@ -28,6 +28,19 @@ The part most build plans skip, and the part that decides whether the result is 
 - **Composition:** the grid, where type sits relative to media, what bleeds and what is
   contained, and the one rule that keeps it coherent.
 
+## First viewport at 390 px
+
+Compose this before any desktop layout; every section below derives from it. State it as numbers at 390 x 844:
+what is visible without scrolling, the headline size in px, the body size in px (16 or more), the side margin in
+px, the smallest tap target (44 px floor), the input font size (16 px floor), and how safe areas are handled
+(`viewport-fit=cover` plus `env(safe-area-inset-*)`). Then two lines that Gate M reads back from the built page:
+
+Navigation pattern: one of bottom-tab-bar, hamburger-drawer, top-bar-links, segmented-tabs, none-single-screen
+Primary action: its label and where it sits (lower 60% of the screen or a fixed bottom bar), or `none` with the reason
+
+The build sets the first as `data-nav-pattern` on `<html>` and marks the second with `data-primary-action`.
+Close with what changes at 320 px and at 430 px.
+
 ## Page sequence and media map
 
 One numbered entry per section, each naming **the exact source files it uses**. This is the

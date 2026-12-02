@@ -27,13 +27,14 @@ hands over. `parallel: true` is allowed only for agents whose file sets do not o
       "parallel": false
     }
   ],
-  "gates": ["A", "B", "C"]
+  "gates": ["A", "B", "M", "C"]
 }
 ```
 
 ## Notes
 
 - One phase, one agent, one skill body. A phase that needs two bodies is two phases.
+- Every trail has a phase whose outputs include `.olympus/07-mobile-probe.json` and whose stop is "mobile_gate.py exits 0" (Gate M); the reviewer phase after it lists `.olympus/07-mobile-probe.json` first in `inputs`. `verify.py --plan` fails without both. A concept-only plan with no build phase sets `"mobile_gate": "not-applicable: concept-only"` at the top level instead.
 - Every packet the director sends quotes this file's row for that phase and nothing from the
   conversation.
 - Record each phase's artifact hash in `run.json → artifact_hashes` when it completes; the

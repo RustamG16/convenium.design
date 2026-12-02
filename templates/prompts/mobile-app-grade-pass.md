@@ -55,6 +55,7 @@ before/after table.
 > 4. **QA** (`07-qa.md` + `07-qa.json` from `templates/`) with a before/after table, then hand the
 >    **finish review** to a different session that loads `visual-qa` only and scores against the
 >    budgets in step 2. The builder never writes `10-finish-review.md`.
+> 5. **Gate M**: the run plan has a phase that outputs `.olympus/07-mobile-probe.json`; screenshots at 320, 375, 390 and 430 px in `.olympus/07-mobile/`, `.olympus/07-mobile-probe.json`, and `library/gates/mobile/mobile_gate.py` exiting 0, before the finish review and again before Gate C.
 >
 > Respect the loop bounds in `AGENTS.md`. Report anything you could not verify on a real device
 > as not verified. Do not commit, push or deploy without the user's word.

@@ -91,6 +91,7 @@ Same story, shorter journey. Desktop runways do not transfer.
 - **Forms:** inputs at 16 px (no iOS focus-zoom), controls ≥ 44 px.
 - **Installable:** manifest with `start_url`/`scope` relative to the deployed base, 192/512/maskable
   icons, `apple-touch-icon`.
+  Standalone behaviour after install (storage, navigation, service worker) is `mobile-web-app`.
 
 ## 4. Keep phone motion cheap
 

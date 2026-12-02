@@ -101,6 +101,21 @@
           ]
         },
         {
+          "gate": "S",
+          "label": "Gate S — asset spend approved (service, quantity, cost cap)"
+        },
+        {
+          "id": "asset-production",
+          "label": "Produce media from the approved manifest",
+          "phase": "prepare",
+          "artifacts": [
+            "05-asset-manifest.md"
+          ],
+          "crew": [
+            "producer"
+          ]
+        },
+        {
           "id": "build",
           "label": "Implement from the plan, fresh session",
           "phase": "build",
@@ -122,6 +137,10 @@
             "critic",
             "metrics"
           ]
+        },
+        {
+          "gate": "M",
+          "label": "Gate M — phone evidence: 320/375/390/430 px shots + probe, mobile_gate.py exits 0"
         },
         {
           "gate": "C",
@@ -193,6 +212,32 @@
           ]
         },
         {
+          "id": "assets",
+          "label": "Asset manifest",
+          "phase": "prepare",
+          "artifacts": [
+            "05-asset-manifest.md"
+          ],
+          "crew": [
+            "producer"
+          ]
+        },
+        {
+          "gate": "S",
+          "label": "Gate S — asset spend approved (service, quantity, cost cap)"
+        },
+        {
+          "id": "asset-production",
+          "label": "Produce media from the approved manifest",
+          "phase": "prepare",
+          "artifacts": [
+            "05-asset-manifest.md"
+          ],
+          "crew": [
+            "producer"
+          ]
+        },
+        {
           "id": "build",
           "label": "Implement from the plan, fresh session",
           "phase": "build",
@@ -212,6 +257,10 @@
           "crew": [
             "critic"
           ]
+        },
+        {
+          "gate": "M",
+          "label": "Gate M — phone evidence: 320/375/390/430 px shots + probe, mobile_gate.py exits 0"
         },
         {
           "gate": "C",
@@ -282,6 +331,10 @@
           "crew": [
             "critic"
           ]
+        },
+        {
+          "gate": "M",
+          "label": "Gate M — phone evidence: 320/375/390/430 px shots + probe, mobile_gate.py exits 0"
         },
         {
           "gate": "C",
@@ -367,6 +420,10 @@
           "crew": [
             "critic"
           ]
+        },
+        {
+          "gate": "M",
+          "label": "Gate M — phone evidence: 320/375/390/430 px shots + probe, mobile_gate.py exits 0"
         },
         {
           "gate": "C",

@@ -3,6 +3,7 @@
 
     python library/tools/verify.py                    # library + system checks
     python library/tools/verify.py --project <path>   # a website project's six context files
+    python library/tools/verify.py --mobile <path>    # Gate M: phone evidence of a website project
 
 Library checks:
   1. every skill folder has SKILL.md whose frontmatter `name:` equals the folder name
@@ -68,6 +69,7 @@ REQUIRED_FILES = [
     "library/registry/crew.json", "library/registry/workflows.json",
     "ship/index.html", "ship/style.css", "ship/ship.js", "ship/data/ship-data.js",
     "library/registry/artifacts.json",
+    "library/gates/mobile/mobile_gate.py", "library/gates/mobile/probe.js",
 ]
 # shipyard/ was split into its own repo; its knowledge base is only required where the folder exists
 if os.path.isdir(os.path.join(ROOT, "shipyard")):
@@ -421,6 +423,19 @@ def check_plan(path):
             bad.append(f"plan {pid}: no stop condition")
         if agent == "director" and ph.get("parallel"):
             bad.append(f"plan {pid}: the director never runs in parallel")
+    # Gate M (phone evidence): inserted by scripts/upgrade/apply_wiring.py; rule in library/gates/mobile/README.md
+    _ph = [p for p in (plan.get("phases") or []) if isinstance(p, dict)]
+    _probe = [i for i, p in enumerate(_ph) if "07-mobile-probe.json" in str(p.get("outputs") or "")]
+    _builds = any(p.get("agent") == "design-engineer" for p in _ph)
+    if _ph and not _probe and (_builds or plan.get("mobile_gate") != "not-applicable: concept-only"):
+        bad.append(f"{path}: no phase outputs .olympus/07-mobile-probe.json (Gate M applies to every trail)")
+    for _i, _p in enumerate(_ph):
+        if _probe and _i > _probe[-1] and _p.get("agent") == "independent-critic":
+            _in = _p.get("inputs") or []
+            _first = str(_in[0]) if isinstance(_in, list) and _in else str(_in)
+            if "07-mobile" not in _first:
+                bad.append(f"plan {_p.get('id', '?')}: the reviewer opens phone evidence first; "
+                           "inputs[0] must be .olympus/07-mobile-probe.json")
     if not plan.get("phases"):
         bad.append(f"{path}: no phases")
     return path
@@ -436,6 +451,12 @@ def main(argv):
             print("FAIL ", b)
         print(f"\nCLEAN (run plan {path})" if not bad else f"\n{len(bad)} problem(s)")
         return 1 if bad else 0
+    if argv[:1] == ["--mobile"]:
+        gate = os.path.join(LIB, "gates", "mobile", "mobile_gate.py")
+        if len(argv) < 2 or not os.path.isfile(gate):
+            print("usage: verify.py --mobile <project>   (checker: " + gate + ")")
+            return 2
+        return subprocess.call([sys.executable, gate] + argv[1:])
     if argv[:1] == ["--project"]:
         if len(argv) < 2:
             print(__doc__)
