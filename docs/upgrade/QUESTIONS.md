@@ -109,3 +109,11 @@ ones are fixed (`PROOF.md` section 5). Choices that make the gate stricter, with
 - `--rules-only` is labelled "not a Gate M pass" and `verify.py --mobile` refuses it.
 - A link in running text must have a 24 px line; the skill now asks for body line height 1.5 to 1.6 (a 1.4 line at 16 px
   is 22.4 px and fails).
+
+**Q19. Two commit subjects start with an invisible byte-order mark.** The review-fix commit ("Gate M review fixes: ...")
+and the one after it ("Regenerate the mobile-web-app projections ...") were written through a PowerShell pipe that put the
+three bytes EF BB BF in front of the message. The files in both commits are correct; only the message text carries the
+extra character, which `git log --oneline` shows as nothing or as three odd characters.
+Default: left as it is, because rewriting commits was not part of the overnight brief and the history is local. Fix on the
+owner's side: `git rebase -i 634ab1f` and reword both, or squash the branch when it is combined. Commits written after
+this entry use `-m` and are clean.
