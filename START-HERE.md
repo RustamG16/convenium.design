@@ -71,6 +71,8 @@ writes the matching `CLAUDE.md`), and `PROGRESS-AND-DECISIONS.md`. Validate them
 `CODEX.md` is a read router, not a duplicate specification; load only the task-relevant
 documents after `ARCHITECTURE-ESSENTIALS.md`.
 
+Use the folder tree per workflow and task together with the six files: `workflows/<task>/{instructions.md,tools.md,data/}`. Team guides (mirrors of the backend knowledge base): `docs/team-knowledge/` (20 start a project, 21 architecture how-to, 22 agents as folders).
+
 ### 1. Diagnose
 
 Use `$ux-evidence-audit` on the existing page. Use `$reference-deconstruction` only for references actually supplied or approved. Inspect the live page at representative desktop and mobile widths. Separate observations from inferences.

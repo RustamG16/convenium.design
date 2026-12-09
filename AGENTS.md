@@ -23,6 +23,7 @@ work — a website, a brand identity, or whatever the business's Brand DNA says 
 - Keep an audit trail in `.olympus/` using the templates in this repository.
 - Do not begin a new project without the six root context files in
   `templates/project-context/`; run `python library/tools/verify.py --project <project>` before Gate A.
+- The folder tree per workflow and task (`workflows/<task>/{instructions.md,tools.md,data/}`) is used together with the six files. See `docs/team-knowledge/20-start-a-new-project.md`; architecture: `21-architecture-how-to.md`; background: `22-agents-as-folders.md`.
 - Use progressive disclosure: read Architecture Essentials first, then only the product,
   architecture, agent, or history file needed for the current decision.
 - Keep the user's console true: any change to agents, skills, routing, doctrines, crew or
