@@ -34,7 +34,7 @@ current decision needs them.
   one skill each. Route from `library/registry/ROUTING-DIGEST.md`; `AGENTS.md` § Token control —
   two-stage skill loading.
 - **Default loadout, six files first.** Unless the plan says otherwise: `ui-ux`, `taste-skill`,
-  `emil-design-eng`, `impeccable`, `mobile-web-app`, GSAP + Lenis motion, `visual-qa`; 3D assets and
+  `emil-design-eng`, `impeccable`, `mobile-web-app`, GSAP + Lenis motion, `visual-qa`; social reel via `video`; 3D assets and
   all media are produced in `../convenium-mediastudio` (Gate S). At most three subagents per run. Every
   new project gets its six context files before design work (`verify.py --project`).
   `AGENTS.md` § Default loadout.

@@ -174,6 +174,7 @@ Ids are in `library/registry/ROUTING-DIGEST.md` (marked **default**).
 | Smooth scroll | `cinematic-gsap-lenis-motion-system` (Lenis + GSAP) | the direction wants a cinematic scroll; `animate` for a single motion built from scratch; `scroll-scrubbed-visual-sequence` for pinned scrub; `cinematic-scroll-storytelling` by path from `UNROUTED.md` |
 | 3D on the web | `webgl-experience`, then `threejs-build` | only after a go verdict |
 | Assets and 3D assets | `asset-director` writes `05-asset-manifest.md` here; production runs in `../convenium-mediastudio` | after Gate S for paid or metered generation |
+| Social reel / brand film | `video` (entry); Remotion skills (`remotion-best-practices`, `remotion-create`, `remotion-markup`, `remotion-render`) for the screen film; `higgsfield-brandkit` / `higgsfield-product-photoshoot` for mockup stills (Gate S); `better-colors` / `better-typography` for palette and type slides | the brief asks for a video, reel or brand film. Production in `../convenium-mediastudio`: `studio-commercial` (shot plan), `studio-edit`, `studio-audio-captions`, `studio-qa`, `spot-writer`; by path, if installed, the user-level skills `motion-reel` and `ai-video-director`. Format: `library/knowledge/04-ui-references/brand-reveal-reel.md` |
 | QA | `visual-qa` | the author's pass, then the independent finish review |
 
 **Assets are produced in the sibling project**, not here. Open the skill by path from this folder:

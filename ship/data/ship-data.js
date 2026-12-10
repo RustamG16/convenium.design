@@ -1352,11 +1352,11 @@ window.CONVENIUM_SHIP_DATA = {
     {
       "id": "higgsfield-brandkit",
       "name": "higgsfield-brandkit",
-      "phase": "unrouted",
+      "phase": "prepare",
       "group": "Media",
       "defaultOn": false,
-      "routed": false,
-      "line": "Create and extend complete visual brand systems through the Higgsfield CLI and bundled deterministic local tooling: palettes, SVG logo marks, typography, mockup"
+      "routed": true,
+      "line": "Brand-kit mockups through Higgsfield: logo, packaging, signage, merch, social graphics"
     },
     {
       "id": "higgsfield-generate",
@@ -1379,11 +1379,11 @@ window.CONVENIUM_SHIP_DATA = {
     {
       "id": "higgsfield-product-photoshoot",
       "name": "higgsfield-product-photoshoot",
-      "phase": "unrouted",
+      "phase": "prepare",
       "group": "Media",
       "defaultOn": false,
-      "routed": false,
-      "line": "Generate brand-quality product images through Higgsfield product-photoshoot prompt enhancement on GPT Image 2 / gpt_image_2"
+      "routed": true,
+      "line": "Product and brand stills through Higgsfield (GPT Image 2)"
     },
     {
       "id": "higgsfield-soul-id",
@@ -1496,11 +1496,11 @@ window.CONVENIUM_SHIP_DATA = {
     {
       "id": "remotion-best-practices",
       "name": "remotion-best-practices",
-      "phase": "unrouted",
+      "phase": "build",
       "group": "Motion",
       "defaultOn": false,
-      "routed": false,
-      "line": "Router for all Remotion skills"
+      "routed": true,
+      "line": "Router for Remotion skills: pick create, markup or render."
     },
     {
       "id": "remotion-captions",
@@ -1514,11 +1514,11 @@ window.CONVENIUM_SHIP_DATA = {
     {
       "id": "remotion-create",
       "name": "remotion-create",
-      "phase": "unrouted",
+      "phase": "build",
       "group": "Motion",
       "defaultOn": false,
-      "routed": false,
-      "line": "Create a new Remotion video"
+      "routed": true,
+      "line": "Create a new Remotion video project."
     },
     {
       "id": "remotion-docs",
@@ -1550,11 +1550,11 @@ window.CONVENIUM_SHIP_DATA = {
     {
       "id": "remotion-markup",
       "name": "remotion-markup",
-      "phase": "unrouted",
+      "phase": "build",
       "group": "Motion",
       "defaultOn": false,
-      "routed": false,
-      "line": "Content, animation and effects best practices"
+      "routed": true,
+      "line": "Remotion content, animation and effects practices."
     },
     {
       "id": "remotion-multimedia",
@@ -1568,11 +1568,11 @@ window.CONVENIUM_SHIP_DATA = {
     {
       "id": "remotion-render",
       "name": "remotion-render",
-      "phase": "unrouted",
+      "phase": "build",
       "group": "Motion",
       "defaultOn": false,
-      "routed": false,
-      "line": "Export a Remotion video"
+      "routed": true,
+      "line": "Render and export a Remotion video."
     },
     {
       "id": "remotion-saas",
@@ -1766,11 +1766,11 @@ window.CONVENIUM_SHIP_DATA = {
     {
       "id": "video",
       "name": "video",
-      "phase": "unrouted",
+      "phase": "prepare",
       "group": "Motion",
       "defaultOn": false,
-      "routed": false,
-      "line": "When the user wants to create, generate, or produce video content using AI tools or programmatic frameworks"
+      "routed": true,
+      "line": "Entry point for any video, reel or brand-film request; routes production to ../convenium-mediastudio."
     },
     {
       "id": "visual-qa",
@@ -1964,20 +1964,20 @@ window.CONVENIUM_SHIP_DATA = {
     {
       "id": "better-typography",
       "name": "Better Typography",
-      "phase": "unrouted",
+      "phase": "build",
       "group": "Craft",
       "defaultOn": false,
-      "routed": false,
-      "line": "Sets and reviews how text renders in your product, from the type scale and spacing to font features, wrapping, truncation and punctuation."
+      "routed": true,
+      "line": "Set and review type: scale, spacing, wrapping, features."
     },
     {
       "id": "better-colors",
       "name": "Better Colors",
-      "phase": "unrouted",
+      "phase": "build",
       "group": "Craft",
       "defaultOn": false,
-      "routed": false,
-      "line": "Helps you build and check a color system for your project"
+      "routed": true,
+      "line": "Build and check a colour system: palettes, tokens, contrast."
     },
     {
       "id": "better-ui",

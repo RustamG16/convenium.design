@@ -526,11 +526,11 @@
   {
     "id": "higgsfield-brandkit",
     "name": "higgsfield-brandkit",
-    "phase": "unrouted",
+    "phase": "prepare",
     "group": "Media",
     "defaultOn": false,
-    "description": "Create and extend complete visual brand systems through the Higgsfield CLI and bundled deterministic local tooling: palettes, SVG logo marks, typography, mockups, social graphics, packaging, signage, merchandise, posters, presentation decks, and editable PPTX/PDF brandbooks. Preserves official supplied assets, persists approvals locally, and regenerates only dependent outputs. Use when: \"create a brand kit\", \"make a visual identity\", \"design a logo and brandbook\", \"apply this logo to branded assets\", \"make packaging or signage\", or \"extend our existing branding\". Chain with higgsfield-generate for general image production and Marketing Studio brand-kits when importing website metadata for ads. NOT for unbranded image generation (use higgsfield-generate), product catalog photography (use higgsfield-product-photoshoot), website implementation (use higgsfield-websites), or native Figma/Canva/PSD/AI delivery.",
-    "runtimePrompt": "",
+    "description": "Brand-kit mockups through Higgsfield: logo, packaging, signage, merch, social graphics. Paid.",
+    "runtimePrompt": "Paid/metered: Gate S approval before any generation. Use for brand mockup stills; supplied official assets stay unaltered; all content is the project's own.",
     "category": "04-media-generation",
     "hosts": [
       "claude",
@@ -538,7 +538,8 @@
       "studio"
     ],
     "status": "active",
-    "enabled": false
+    "enabled": true,
+    "loadout": true
   },
   {
     "id": "higgsfield-generate",
@@ -577,11 +578,11 @@
   {
     "id": "higgsfield-product-photoshoot",
     "name": "higgsfield-product-photoshoot",
-    "phase": "unrouted",
+    "phase": "prepare",
     "group": "Media",
     "defaultOn": false,
-    "description": "Generate brand-quality product images through Higgsfield product-photoshoot prompt enhancement on GPT Image 2 / gpt_image_2. Entry point for professional brand/product visuals. Use when: \"product photo\", \"studio shot\", \"lifestyle image\", \"Pinterest pin\", \"hero/banner\", \"carousel\", \"ad creative\", \"Meta ads\", \"virtual try-on\", \"model wearing\", \"person holding product\", \"closeup with hands\", \"levitating/floating/splash product\", \"CGI/surreal product\", \"restyle\", \"seasonal/aesthetic variation\", or any product, brand, or paid-social creative. Modes: product_shot, lifestyle_scene, closeup_product_with_person, moodboard_pin, hero_banner, social_carousel, ad_creative_pack, virtual_model_tryout, conceptual_product, restyle. Backend assembles the final prompt; never freehand it. NOT for: no-product text-to-image (use higgsfield-generate), branded avatar video (use higgsfield-generate Marketing Studio), marketplace listing cards (use higgsfield-marketplace-cards), Soul Character training (use higgsfield-soul-id).",
-    "runtimePrompt": "",
+    "description": "Product and brand stills through Higgsfield (GPT Image 2). Paid.",
+    "runtimePrompt": "Paid/metered: Gate S approval before any generation. Use for product or mockup stills; record provenance in 05-asset-manifest.md.",
     "category": "04-media-generation",
     "hosts": [
       "claude",
@@ -589,7 +590,8 @@
       "studio"
     ],
     "status": "active",
-    "enabled": false
+    "enabled": true,
+    "loadout": true
   },
   {
     "id": "higgsfield-soul-id",
@@ -801,11 +803,11 @@
   {
     "id": "remotion-best-practices",
     "name": "remotion-best-practices",
-    "phase": "unrouted",
+    "phase": "build",
     "group": "Motion",
     "defaultOn": false,
-    "description": "Router for all Remotion skills",
-    "runtimePrompt": "",
+    "description": "Router for Remotion skills: pick create, markup or render.",
+    "runtimePrompt": "Runtime is mediastudio's pinned Remotion template at ../convenium-mediastudio/templates/remotion (remotion and @remotion/cli 4.0.409); build and render the screen film there, never install Remotion in this repo. Output feeds studio-edit.",
     "category": "03-motion-3d",
     "hosts": [
       "claude",
@@ -813,7 +815,8 @@
       "studio"
     ],
     "status": "active",
-    "enabled": false
+    "enabled": true,
+    "loadout": true
   },
   {
     "id": "remotion-captions",
@@ -835,11 +838,11 @@
   {
     "id": "remotion-create",
     "name": "remotion-create",
-    "phase": "unrouted",
+    "phase": "build",
     "group": "Motion",
     "defaultOn": false,
-    "description": "Create a new Remotion video",
-    "runtimePrompt": "",
+    "description": "Create a new Remotion video project.",
+    "runtimePrompt": "Runtime is mediastudio's pinned Remotion template at ../convenium-mediastudio/templates/remotion (remotion and @remotion/cli 4.0.409); build and render the screen film there, never install Remotion in this repo. Output feeds studio-edit.",
     "category": "03-motion-3d",
     "hosts": [
       "claude",
@@ -847,7 +850,8 @@
       "studio"
     ],
     "status": "active",
-    "enabled": false
+    "enabled": true,
+    "loadout": true
   },
   {
     "id": "remotion-docs",
@@ -903,11 +907,11 @@
   {
     "id": "remotion-markup",
     "name": "remotion-markup",
-    "phase": "unrouted",
+    "phase": "build",
     "group": "Motion",
     "defaultOn": false,
-    "description": "Content, animation and effects best practices",
-    "runtimePrompt": "",
+    "description": "Remotion content, animation and effects practices.",
+    "runtimePrompt": "Runtime is mediastudio's pinned Remotion template at ../convenium-mediastudio/templates/remotion (remotion and @remotion/cli 4.0.409); build and render the screen film there, never install Remotion in this repo. Output feeds studio-edit.",
     "category": "03-motion-3d",
     "hosts": [
       "claude",
@@ -915,7 +919,8 @@
       "studio"
     ],
     "status": "active",
-    "enabled": false
+    "enabled": true,
+    "loadout": true
   },
   {
     "id": "remotion-multimedia",
@@ -937,11 +942,11 @@
   {
     "id": "remotion-render",
     "name": "remotion-render",
-    "phase": "unrouted",
+    "phase": "build",
     "group": "Motion",
     "defaultOn": false,
-    "description": "Export a Remotion video",
-    "runtimePrompt": "",
+    "description": "Render and export a Remotion video.",
+    "runtimePrompt": "Runtime is mediastudio's pinned Remotion template at ../convenium-mediastudio/templates/remotion (remotion and @remotion/cli 4.0.409); build and render the screen film there, never install Remotion in this repo. Output feeds studio-edit.",
     "category": "03-motion-3d",
     "hosts": [
       "claude",
@@ -949,7 +954,8 @@
       "studio"
     ],
     "status": "active",
-    "enabled": false
+    "enabled": true,
+    "loadout": true
   },
   {
     "id": "remotion-saas",
@@ -1313,11 +1319,11 @@
   {
     "id": "video",
     "name": "video",
-    "phase": "unrouted",
+    "phase": "prepare",
     "group": "Motion",
     "defaultOn": false,
-    "description": "When the user wants to create, generate, or produce video content using AI tools or programmatic frameworks. Also use when the user mentions 'video production,' 'AI video,' 'Remotion,' 'Hyperframes,' 'HeyGen,' 'Synthesia,' 'Veo,' 'Sora,' 'Runway,' 'Kling,' 'Seedance,' 'Hailuo,' 'MiniMax,' 'Pika,' 'Hunyuan,' 'Wan,' 'video generation,' 'AI avatar,' 'talking head video,' 'programmatic video,' 'video template,' 'explainer video,' 'product demo video,' 'video pipeline,' 'copy this edit,' 'match this video style,' 'reverse-engineer this video,' 'edit like this reference,' or 'make me a video.' Use this for video creation, generation, and production workflows. For video content strategy and what to post, see social. For paid video ad creative, see ad-creative.",
-    "runtimePrompt": "",
+    "description": "Entry point for any video, reel or brand-film request; routes production to ../convenium-mediastudio.",
+    "runtimePrompt": "Open when the brief asks for a video, reel or brand film. Hand production to ../convenium-mediastudio (studio-commercial, studio-edit, studio-audio-captions, studio-qa). AI generation is paid: Gate S first.",
     "category": "03-motion-3d",
     "hosts": [
       "claude",
@@ -1325,7 +1331,8 @@
       "studio"
     ],
     "status": "active",
-    "enabled": false
+    "enabled": true,
+    "loadout": true
   },
   {
     "id": "visual-qa",
@@ -1691,11 +1698,11 @@
   {
     "id": "better-typography",
     "name": "Better Typography",
-    "phase": "unrouted",
+    "phase": "build",
     "group": "Craft",
     "defaultOn": false,
-    "description": "Sets and reviews how text renders in your product, from the type scale and spacing to font features, wrapping, truncation and punctuation.",
-    "runtimePrompt": "",
+    "description": "Set and review type: scale, spacing, wrapping, features.",
+    "runtimePrompt": "Use for the type scale and specimen: scale, spacing, wrapping.",
     "category": "01-design-direction",
     "hosts": [
       "claude",
@@ -1703,16 +1710,17 @@
       "studio"
     ],
     "status": "active",
-    "enabled": false
+    "enabled": true,
+    "loadout": true
   },
   {
     "id": "better-colors",
     "name": "Better Colors",
-    "phase": "unrouted",
+    "phase": "build",
     "group": "Craft",
     "defaultOn": false,
-    "description": "Helps you build and check a color system for your project. It generates palettes, names semantic tokens, converts between formats and measures contrast.",
-    "runtimePrompt": "",
+    "description": "Build and check a colour system: palettes, tokens, contrast.",
+    "runtimePrompt": "Use for the palette: named colours, semantic tokens, contrast check.",
     "category": "01-design-direction",
     "hosts": [
       "claude",
@@ -1720,7 +1728,8 @@
       "studio"
     ],
     "status": "active",
-    "enabled": false
+    "enabled": true,
+    "loadout": true
   },
   {
     "id": "better-ui",

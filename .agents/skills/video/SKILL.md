@@ -41,9 +41,9 @@ Pick the right tool for the job:
 | Approach | Best For | Tools | When to Use |
 |----------|----------|-------|-------------|
 | **Programmatic** | Templated, data-driven, batch video | Remotion, Hyperframes | Product updates, personalized videos, recurring content |
-| **AI Generation** | Original footage from text/image prompts | Veo 3, Sora 2, Runway, Kling, Seedance | B-roll, hero shots, creative visuals you can't film |
+| **AI Generation** | Original footage from text/image prompts (default: Higgsfield image-to-video via the owner's connected Higgsfield/Kling services, behind Gate S) | Higgsfield, Kling, Veo 3, Sora 2, Runway, Seedance | B-roll, hero shots, creative visuals you can't film |
 | **AI Avatars** | Talking-head presenter without filming | HeyGen, Synthesia | Explainers, tutorials, multilingual content |
-| **Editing/Repurposing** | Cutting long-form into short clips | Descript, Opus Clip, CapCut | Podcast/webinar → social clips |
+| **Editing/Repurposing** | Cutting long-form into short clips | Descript, Opus Clip, mediastudio `studio-edit` (FFmpeg, default), CapCut (optional) | Podcast/webinar → social clips |
 
 ---
 
@@ -227,7 +227,7 @@ Turn existing content into multiple video formats.
 |------|-------------|----------|
 | **Descript** | Transcript-based editing — edit video by editing text | Cleaning up interviews, podcasts, webinars |
 | **Opus Clip** | Auto-clips long videos, scores virality potential | Long-form → short-form at scale |
-| **CapCut** | Visual effects, captions, platform-native styling | TikTok/Reels polish |
+| **CapCut** | Visual effects, captions, platform-native styling (optional, not required; default edit step is mediastudio `studio-edit`, FFmpeg) | TikTok/Reels polish |
 | **Captions.ai** | Auto-captions, eye contact correction, AI dubbing | Solo talking-head content |
 
 ### Repurposing Workflow
@@ -239,7 +239,7 @@ Descript: Clean up, remove filler, polish
     ↓
 Opus Clip: Auto-extract 5-10 best moments
     ↓
-CapCut: Add captions, effects, platform styling
+studio-edit (or CapCut, optional): Add captions, effects, platform styling
     ↓
 Distribute: TikTok, Reels, Shorts, LinkedIn
 ```
@@ -274,7 +274,7 @@ To replicate the *style* of a video edit you admire — the cut rhythm, caption 
 1. **Create master template** in Hyperframes/Remotion
 2. **Feed data** — product features, testimonials, stats
 3. **Render batch** — one template, many variations
-4. **Add platform-specific captions** via CapCut or Captions.ai
+4. **Add platform-specific captions** via studio-edit / `studio-audio-captions` (CapCut or Captions.ai optional)
 5. **Schedule** across platforms
 
 ---

@@ -1,7 +1,7 @@
 # Routing digest
 
 One line per pipeline-active skill. Route from this table, then follow the two-stage skill-loading rule in `AGENTS.md`.
-Unrouted skills (66) are in `UNROUTED.md` — capabilities, invoked explicitly, not part of the pipeline.
+Unrouted skills (57) are in `UNROUTED.md` — capabilities, invoked explicitly, not part of the pipeline.
 
 **default** marks the default loadout (`AGENTS.md` § Default loadout).
 
@@ -26,9 +26,14 @@ Unrouted skills (66) are in `UNROUTED.md` — capabilities, invoked explicitly, 
 | `gsap-scrolltrigger` **default** | prepare | Controls justified scroll-linked narratives and pinning. |
 | `gsap-timeline` **default** | prepare | Sequences dependent animation beats. |
 | `gsap-utils` **default** | prepare | Official GSAP skill for gsap.utils — clamp, mapRange, normalize, interpolate, random, snap, toArray, wrap, … |
+| `higgsfield-brandkit` **default** | prepare | Brand-kit mockups through Higgsfield: logo, packaging, signage, merch, social graphics |
+| `higgsfield-product-photoshoot` **default** | prepare | Product and brand stills through Higgsfield (GPT Image 2) |
+| `video` **default** | prepare | Entry point for any video, reel or brand-film request; routes production to ../convenium-mediastudio. |
 | `webgl-experience` **default** | prepare | Tests whether 3D has communication value and specifies a bounded fallback. |
 | `animate` **default** | build | Build an animation from scratch, making the decisions in the order that determines whether it feels right —… |
 | `awwwards-web-design` | build | Adds premium editorial craft after hierarchy is stable. |
+| `better-colors` **default** | build | Build and check a colour system: palettes, tokens, contrast. |
+| `better-typography` **default** | build | Set and review type: scale, spacing, wrapping, features. |
 | `cinematic-gsap-lenis-motion-system` **default** | build | Create premium cinematic web motion with GSAP, ScrollTrigger and Lenis smooth scroll |
 | `copywriting` | build | Write the interface's copy against the approved direction and primary action - headline, subheads, body, CT… |
 | `emil-design-eng` **default** | build | Polishes component feel, interaction feedback, animation decisions, easing, performance, and invisible inte… |
@@ -37,6 +42,10 @@ Unrouted skills (66) are in `UNROUTED.md` — capabilities, invoked explicitly, 
 | `impeccable` **default** | build | Own the finish: commit the design system as numbers before layout (PRODUCT.md, DESIGN.md, design.json), the… |
 | `mobile-app-shell` | build | Rebuild a site's phone experience when mobile pages are too long, unoptimized or below current standards |
 | `mobile-web-app` **default** | build | Compose a page phone-first at 390 px and build it as a home-screen web app |
+| `remotion-best-practices` **default** | build | Router for Remotion skills: pick create, markup or render. |
+| `remotion-create` **default** | build | Create a new Remotion video project. |
+| `remotion-markup` **default** | build | Remotion content, animation and effects practices. |
+| `remotion-render` **default** | build | Render and export a Remotion video. |
 | `scroll-scrubbed-visual-sequence` **default** | build | Build reversible scroll-controlled visual transformations with a pinned or sticky stage, normalized progres… |
 | `taste-skill` **default** | build | Anti-slop frontend build for company, product, shop, SaaS and game sites: plain copy, one system, one secti… |
 | `threejs-build` **default** | build | Implement an approved Three.js scene with phone GPU budgets and fallbacks |
