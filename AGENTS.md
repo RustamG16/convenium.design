@@ -5,7 +5,7 @@ work — a website, a brand identity, or whatever the business's Brand DNA says 
 
 ## Source of truth
 
-- Start with `START-HERE.md`; it defines the gated workflow.
+- `START-HERE.md` defines the gated workflow. Open the section that `ARCHITECTURE-ESSENTIALS.md` names for the current step when that step starts.
 - Treat this repository as reusable and read-only during project work.
 - Write project evidence and decisions only under `<website-project>/.olympus/`.
 - Existing user work is not disposable. Preserve unrelated changes and the project’s established framework, conventions, and component system.
@@ -31,7 +31,7 @@ work — a website, a brand identity, or whatever the business's Brand DNA says 
   (`library/registry/crew.json` — one crew member per agent; `library/registry/workflows.json`
   — one ship per workflow) and rebuilds the generated trees, which include the console data
   (`ship/data/ship-data.js`). `verify.py` fails while the console is stale or a new agent has
-  no crew entry.
+  no crew entry. See `ship/README.md`.
 
 ## Reading the brief
 
@@ -203,6 +203,30 @@ in `AGENTS.md`" rather than restating a number.
 Record per-run phase counts in `<website-project>/.olympus/run.json` under `phase_counts`
 (increment the phase key each time a phase runs, including repeats). This is the only place
 Convenium.Design measures its own loop cost, so the bounds above can be tuned against real data.
+
+## Claude Code host mechanics (detail)
+
+Host-specific detail that `CLAUDE.md` points to. It adds no doctrine.
+
+- **`impeccable` is projected to Claude as a full body**, including its `scripts/` and
+  `reference/` playbooks. Run `node .claude/skills/impeccable/scripts/context.mjs` at the
+  start of a finish pass. It carries `init` (PRODUCT.md), `document` (DESIGN.md) and the
+  design detector, so it owns the design-system stage. Until 2026-09-04 it was projected only
+  to `.agents/` (Codex) and this host fell back to a plugin copy that ships no scripts, which
+  meant Claude ran a materially weaker loadout than Codex on the same repository.
+- **Bundled skills include** `gsap-*`, `apple-design` and `emil-design-eng`.
+- **Agent frontmatter.** `.claude/agents/*.md` carry `tools:` (including `Skill`) and `model:`
+  but never `skills:`. The packet names the one `SKILL.md` path; the agent opens it with the
+  Skill tool or reads the file.
+- **Models.** `library/agents/<name>.md` carries `model: opus|sonnet|haiku`; `project.py` writes
+  it into `.claude/agents/*.md`, where Claude Code honours it for subagents. `claude --model`
+  changes the main session only (see the model rule).
+- **Mobile retrofit prompts.** One site, paste-ready: `templates/prompts/mobile-pass-single-site.md`
+  — fill `<CD>`, `<SITE>`, `<URL>`, paste; it carries the run plan, budgets, the shell kit port
+  and the two-pass verification. Several sites: `templates/prompts/mobile-fleet-pass.md`
+  (`ss-mobile-fleet`). The director writes `00-run-plan.md` first, one read-only agent measures
+  with `mobile-app-shell/reference/shell/measure.mjs`, the shell is built once on the reference
+  site, then one agent per site in parallel worktrees, each with the `mobile-app-shell` body only.
 
 ## Safety and quality
 

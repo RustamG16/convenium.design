@@ -1,6 +1,6 @@
 # Start Olympus
 
-Read this file completely before taking action. It comes third in the read order defined in `ARCHITECTURE-ESSENTIALS.md` (essentials → `AGENTS.md` → this file); open `ARCHITECTURE.md` only when a decision needs the full routing table. Treat this folder as read-only reusable operating context. Put every project-specific artifact in `<website-project>/.olympus/`.
+Do not read this file up front. `ARCHITECTURE-ESSENTIALS.md` lists the run step by step and names the heading here for each one; open that section when the step starts. Open `ARCHITECTURE.md` only when a decision needs the full routing table. Treat this folder as read-only reusable operating context. Put every project-specific artifact in `<website-project>/.olympus/`.
 
 ## Your role
 
@@ -11,9 +11,9 @@ Act as the Olympus Design Director. Own the sequence, keep the context small, an
 **Read the brief first, and check it against the brief-reading rules in `AGENTS.md`.**
 
 If it grants explicit creative freedom, refuses alternatives, or tells you not to ask — do
-not run the intake round. Resolve these fields from the brief and the supplied material,
-record them in `00-brief.md` as *director-resolved*, state in one line what you resolved and
-what you assumed, and continue to the plan.
+not run the intake round (`AGENTS.md` § Reading the brief, rule 1). Resolve these fields from
+the brief and the supplied material, record them in `00-brief.md` as *director-resolved*,
+state in one line what you resolved and what you assumed, and continue to the plan.
 
 Otherwise, start with the business, not the page. If the project has no
 `.olympus/brand-dna.json`, delegate the Brand DNA to the `brand-strategist` specialist: it
@@ -37,11 +37,10 @@ DNA, which decides what this run makes — and explicitly ask for Gate A approva
 
 Create `<website-project>/.olympus/` from the files in `templates/`. Record the target route, constraints, reference locations, and approval state in `run.json`.
 
-**Write `00-run-plan.md` first** (from `templates/00-run-plan.md`): every phase, its agent, its one
-skill body as an absolute path, outputs, stop condition. Check it with
-`python <Convenium.Design>/library/tools/verify.py --plan .olympus/00-run-plan.md`. Nothing is
-spawned that the plan does not name (activation protocol in `AGENTS.md`). The Brand DNA phase is
-its first row.
+**Write `00-run-plan.md` first** (from `templates/00-run-plan.md`) and check it with
+`python <Convenium.Design>/library/tools/verify.py --plan .olympus/00-run-plan.md`. What it
+holds, and why nothing runs that it does not name: `AGENTS.md` § Activation protocol — plan
+first, agents on demand, one skill each. The Brand DNA phase is its first row.
 
 **Choose the trail and record it in `run.json` as `trail`.**
 
@@ -61,7 +60,9 @@ mobile resolution", "the phone pages are too long", "optimize mobile" means: kic
 `templates/prompts/mobile-app-grade-pass.md`, one body per phase — audit: `mobile-app-shell` (§0/§6
 as the measurement list); build: `mobile-app-shell`; finish review: `visual-qa` — and leave
 direction, palette and the committed type ramp untouched. No intake round, no new concepts, no
-other skill bodies. Several sites at once: `templates/prompts/mobile-fleet-pass.md`.
+other skill bodies. One site, paste-ready: `templates/prompts/mobile-pass-single-site.md`; several sites at once is the
+fleet pass, `templates/prompts/mobile-fleet-pass.md`. The detail of both is in `AGENTS.md` §
+Claude Code host mechanics (detail).
 
 Before project work, also create the six concise root context files from
 `templates/project-context/` when they do not exist: `PRD.md`, `ARCHITECTURE.md`,
@@ -71,7 +72,7 @@ writes the matching `CLAUDE.md`), and `PROGRESS-AND-DECISIONS.md`. Validate them
 `CODEX.md` is a read router, not a duplicate specification; load only the task-relevant
 documents after `ARCHITECTURE-ESSENTIALS.md`.
 
-Use the folder tree per workflow and task together with the six files: `workflows/<task>/{instructions.md,tools.md,data/}`. Team guides (mirrors of the backend knowledge base): `docs/team-knowledge/` (20 start a project, 21 architecture how-to, 22 agents as folders).
+The folder tree per workflow and task is used together with the six files; the rule and the team guides are in `AGENTS.md` § Required behavior.
 
 ### 1. Diagnose
 
@@ -93,6 +94,8 @@ mobile behavior, asset requirements, implementation risk, and one representative
 wireframe. Produce alternatives only when the user asked for them (see the direction rule in
 `AGENTS.md`), and state how many and why.
 
+#### Critique the direction
+
 Use `$award-rubric` as an independent read-only critique of that frozen direction. It may
 score, challenge, and reject it against the brief; it must not author a replacement.
 
@@ -104,7 +107,7 @@ Recommend one direction with evidence, but wait for the user to choose. Record t
 
 ### 3. Plan assets and experience
 
-Use `$asset-director` only if the chosen concept needs new or transformed media. Produce `05-asset-manifest.md` before calling an image/video service. Ask for approval of expensive, external, or irreversible generation.
+Use `$asset-director` only if the chosen concept needs new or transformed media. Produce `05-asset-manifest.md` before calling an image/video service. Spend approval: see Gate S below.
 
 Use `$webgl-experience` only if WebGL passes its activation test. Use `$awwwards-web-design` for premium interaction and implementation polish after the static hierarchy is accepted. Use GSAP skills only when there is a timed sequence or scroll narrative that CSS cannot express cleanly.
 
@@ -121,31 +124,35 @@ the machine-readable `design.json` beside them. Use `$impeccable` (`init`, then 
 write them by hand from the templates only where that skill's scripts are unavailable.
 
 **`DESIGN.md`'s token block is filled in with numbers before a line of layout code is
-written.** This is the highest-leverage step in the run and it is not optional. A type ramp
-decided here comes out decisive; a type ramp left to emerge while writing CSS comes out timid,
-and every later decision bends to make the small type look deliberate.
-
-Before continuing, check the committed hero size against the chosen doctrine's `--display-max`
-and record both in `run.json` under `design_system`. If they disagree, the doctrine wins or
-the disagreement is argued in writing.
+written.** This is the highest-leverage step in the run and it is not optional. Why, and the
+hero-size check against the doctrine's `--display-max`: `AGENTS.md` § The design-system rule.
 
 Nothing in `DESIGN.md` may read "TBD" when implementation starts.
 
+### Gate S — asset spend
+
+Ask for approval of expensive, external, or irreversible generation. Paid or metered generation needs Gate S: `library/gates/assets/README.md`. Asset production starts only after it.
+
 ### 4. Implement — from the plan, in a fresh session
 
-**Start a new session and build from `06-build-plan.md` and `DESIGN.md`.** Do not carry the
-conversation that produced the plan into the build; it is dead weight, and a build that starts
-from a complete design document beats one that discovers the design while typing.
+**Start a new session and build from `06-build-plan.md` and `DESIGN.md`.** Why:
+`AGENTS.md` § The build plan is the design.
 
 Implement only the selected concept in the website project. Preserve the project stack and conventions unless the approved plan says otherwise. Reuse existing components before adding dependencies. Keep the first working slice small enough to verify early.
 
 ### 5. Verify — twice, and the second time by someone else
 
-**Pass one, the author's own.** Use `$visual-qa` across the agreed routes, breakpoints,
+#### Pass one — the author's own
+
+Use `$visual-qa` across the agreed routes, breakpoints,
 interaction states, and reduced-motion mode. Use `$design-analytics` to recommend or implement
 measurement only when analytics are in scope. Deliver `07-qa.md`.
 
+#### Gate M — phone evidence
+
 **Between the passes, Gate M.** Take first-viewport screenshots at 320, 375, 390 and 430 px into `.olympus/07-mobile/`, run `library/gates/mobile/probe.js` in the page at each width, write `.olympus/07-mobile-probe.json`, then run `python <Convenium.Design>/library/gates/mobile/mobile_gate.py <project>`. It must exit 0 before the finish review starts and again before Gate C, on every trail. The reviewer opens the phone screenshots before the desktop ones.
+
+#### Pass two — independent finish review
 
 **Pass two, independent.** Delegate a read-only finish review — the specialist that reviews is
 not the one that built. It scores the implementation against `DESIGN.md` rather than against
@@ -157,6 +164,8 @@ The author fixes what the review names, then the review runs once more. That is 
 loop — apply the loop bounds in `AGENTS.md`; remaining defects are presented to the user with
 their trade-offs, never carried silently.
 
+#### Handoff
+
 Deliver `07-qa.md`, `10-finish-review.md`, `08-metrics.md`, and `09-handoff.md`.
 
 ### Gate C — client review
@@ -166,9 +175,7 @@ Show what changed, before/after evidence, known limitations, asset provenance, p
 ## Context budget rules
 
 - One director owns the full brief. Specialists receive only the contract and files needed for their phase.
-- Maximum one specialist at a time by default; two only for independent read-only analysis; on a fleet run, one writing engineer per site per wave in its own worktree (activation protocol in `AGENTS.md`).
-- No nested delegation. A specialist returns to the director instead of spawning another specialist.
-- Never ask every skill for an opinion. Route from `library/registry/ROUTING-DIGEST.md`, one skill body per phase.
+- Maximum one specialist at a time by default. Parallel limits, nested delegation and one skill body per phase: `AGENTS.md` § Delegation policy and § Token control — two-stage skill loading.
 - Store durable findings in `.olympus/`; pass file paths and short summaries instead of repeating the full history.
 - Obey the loop bounds in `AGENTS.md` (QA cycles, intake, audit cache, anti-loop) and record phase counts in `run.json`.
 

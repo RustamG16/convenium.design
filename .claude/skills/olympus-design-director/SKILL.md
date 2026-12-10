@@ -9,7 +9,7 @@ Own one interpretation of the brief and route work through explicit gates. Never
 
 ## Start
 
-1. Read the attached system's `ARCHITECTURE-ESSENTIALS.md`, then `AGENTS.md`, then `START-HERE.md`; open `ARCHITECTURE.md` only when a decision needs the full routing table.
+1. Read the attached system's `ARCHITECTURE-ESSENTIALS.md`; open the `AGENTS.md` or `START-HERE.md` section it names when each step starts; open `ARCHITECTURE.md` only when a decision needs the full routing table.
 2. Identify the project and what the user wants made.
 3. If `.olympus/brand-dna.json` does not exist, delegate the Brand DNA to the
    `brand-strategist` specialist before anything else; it owns the business intake.

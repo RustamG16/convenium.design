@@ -485,7 +485,7 @@ def build_plugin(dry):
     plugin = {
         "name": "convenium-design",
         "version": PLUGIN_VERSION,
-        "description": ("Gated design agency: a Brand DNA strategist, one Design Director and five "
+        "description": ("Gated design agency: a Brand DNA strategist, one Design Director and six "
                         "specialists that take a business from intake to a verified, built design."),
         "author": {"name": "Rustam Gurbanov"},
         "repository": "https://github.com/RustamG16/convenium.design",

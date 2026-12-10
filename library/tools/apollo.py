@@ -45,11 +45,11 @@ This file holds a machine-specific path and is gitignored.
 
 **Convenium.Design folder:** `{h}`
 
-## Read first (in this order)
+## Read first
 
-1. `{h}/ARCHITECTURE-ESSENTIALS.md` — one screen: what Convenium.Design is, the run, where things live.
-2. `{h}/AGENTS.md` — the operating doctrine.
-3. `{h}/START-HERE.md` — the gated workflow and the intake.
+1. `{h}/ARCHITECTURE-ESSENTIALS.md` — what Convenium.Design is, the run step by step, the rules for all times.
+2. When a step starts, open only the section of `{h}/AGENTS.md` (doctrine) or `{h}/START-HERE.md`
+   (gated workflow, intake) that the essentials name for it.
 
 Every relative path in those files (`templates/`, `library/`, `scripts/`) is relative to the
 Convenium.Design folder above, not to this project.

@@ -1,6 +1,6 @@
 # Architecture essentials
 
-One screen. Derived from `ARCHITECTURE.md` and `library/README.md` — do not add detail here;
+Derived from `ARCHITECTURE.md` and `library/README.md` — do not add detail here;
 add it there and re-summarise.
 
 ## What Convenium.Design is
@@ -10,55 +10,74 @@ design — today a website or a brand identity — through explicit gates, activ
 specialist only when its routing condition is true. It is not "run every
 capability at once" — that failure mode is described at the end of `ARCHITECTURE.md`.
 
-## The run
+## Read order
 
-```
-Brand DNA (brand-strategist → .olympus/brand-dna.json + BRAND.md)
-  → remaining intake + direction block → 01 audit → Gate A (brief + products)
-  → 02 direction (one, per the brief) → 03 critique → Gate B
-  → 05 asset manifest + 06 build plan
-  → PRODUCT.md + DESIGN.md committed as numbers   ← before any layout code
-  → Gate S (asset spend, only for paid or metered generation) → asset production
-  → implement
-  → 07 QA (author) + 10 finish review (independent, scored) + 08 metrics
-  → Gate M (phone evidence at 320, 375, 390, 430 px; mobile_gate.py exits 0)
-  → Gate C → 09 handoff
-```
+Always read `CLAUDE.md` and this file. Nothing else up front. When a step in the run below
+starts, open only the heading it names. `ARCHITECTURE.md` (full routing table), a
+`library/doctrines/<name>/design.md` and a `library/agents/<name>.md` are opened only when the
+current decision needs them.
 
-- **The business comes first.** Every project gets a Brand DNA before Gate A — evidence mode
-  (site, socials, reviews, competitors) or interview-only. It lives in the project's
-  `.olympus/`, never here. See `ARCHITECTURE.md` § Brand DNA.
-- **Direction is decided at intake**, not by generating alternatives. Default output is one
-  direction. See the direction rule in `AGENTS.md`.
-- **The design system is committed before the build**, with real numbers in `DESIGN.md`. See
-  the design-system rule in `AGENTS.md`. This is the step whose absence most reliably produces
-  a timid result.
-- **Verification is two passes**: the author's, then an independent scored finish review.
-- **Trail may be `full` or `abridged`** — abridged collapses `00`–`04` into an approved plan
-  when the user's instruction already fixes brief and direction. It never skips
-  `06-build-plan.md`, `DESIGN.md`, the finish review, or Gate C. A scoped repair on a built
-  site ("rebuild the mobile resolution") is abridged: kickoff in
-  `templates/prompts/mobile-app-grade-pass.md`, one skill body (`mobile-app-shell`).
-- **`06-build-plan.md` is the design document**, not a task list — art direction, palette,
-  type scale as numbers, a page sequence with a per-section media map. Written in plan mode
-  where the host has one, and **implemented from in a fresh session**.
-- **The brief is read as written.** Explicit creative freedom cancels intake; a refusal
-  ("no three directions") is a rejection to encode, not a request; "current"/"trending"/a
-  named year opens a research lane that must cite live URLs. See `AGENTS.md`.
-- **Eight agents, one roster.** `library/agents/` is what both hosts run — the director, the
-  brand strategist and six specialists — and each states its own activation conditions. The
-  user's console is the 2D ship (`ship/index.html`): crew members are the agents
-  (`library/registry/crew.json`), ships are the workflows (`library/registry/workflows.json`),
-  and its data file is generated — see `ship/README.md` for the keep-it-true rule.
-- **Greenfield**: no existing page → start at the questionnaire, `ux-evidence-audit` dormant,
-  `reference-deconstruction` carries evidence.
-- **Agents on demand, one skill each, a model per tier.** The written plan activates agents;
-  nothing runs that it did not name, and each agent opens one skill body. `AGENTS.md`:
-  activation protocol and the model rule (planner `opus` / builder `sonnet` / reader `haiku`).
-- **Many sites at once**: `templates/prompts/mobile-fleet-pass.md` (`ss-mobile-fleet`), shell
-  kit in `mobile-app-shell/reference/shell/`.
-- **Loops**: see the loop bounds in `AGENTS.md` (QA cycles, intake, audit cache, one-direction,
-  anti-loop). Phase counts are recorded in `run.json`.
+## Rules that apply at all times
+
+- **Gates are the user's.** Gate A before concepts, Gate B before implementation, Gate C before
+  anything is called final. Gate M (phone evidence, `mobile_gate.py` exits 0) on every trail,
+  before the finish review and again before Gate C. Gate S before paid or metered generation.
+- **One direction, decided at intake.** Alternatives only on request.
+  `AGENTS.md` § The direction rule.
+- **The brief is read as written.** Creative freedom cancels intake; a refusal is a rejection
+  to encode; "current" opens a research lane. `AGENTS.md` § Reading the brief.
+- **Numbers before layout.** `DESIGN.md` carries real values, never "TBD", before any layout
+  code. `AGENTS.md` § The design-system rule.
+- **Plan first, agents on demand, one skill body per phase.** `00-run-plan.md` is checked
+  with `verify.py --plan` before the first spawn; nothing runs that it does not name; a
+  specialist never delegates. `AGENTS.md` § Activation protocol — plan first, agents on demand,
+  one skill each. Route from `library/registry/ROUTING-DIGEST.md`; `AGENTS.md` § Token control —
+  two-stage skill loading.
+- **Build from the plan in a fresh session.** `06-build-plan.md` is the design document.
+  `AGENTS.md` § The build plan is the design.
+- **Verify twice.** The author's pass, then an independent scored finish review. Loop limits
+  (QA cycles, intake, audit cache, anti-loop): `AGENTS.md` § Loop bounds.
+- **Never invent** analytics, research, asset rights or browser verification; no secrets in
+  this repo; respect reduced motion. `AGENTS.md` § Safety and quality.
+- **This repo is read-only during project work.** Project evidence goes in
+  `<website-project>/.olympus/`. Do not hand-edit generated trees: `.claude/`, `.agents/skills/`,
+  `.codex/agents/`, `.claude-plugin/`, `ship/data/`. Edit `library/`, then
+  `python library/tools/project.py all` and `python library/tools/verify.py`.
+- **Keep the console true.** A change to agents, skills, routing, doctrines or workflows also
+  updates `library/registry/crew.json` / `workflows.json` in the same change.
+  `AGENTS.md` § Required behavior.
+- **Model tiers**: planner `opus` (brief, Brand DNA, routing, run plan, gates, scored critique),
+  builder `sonnet` (implementation, assets, evidence), reader `haiku` (mechanical collection).
+  A plan is never written by a reader; a build never starts in the session that wrote the plan;
+  a critic is at least the tier that built. `AGENTS.md` § The model rule — which model for which goal.
+
+## The run, step by step
+
+Trail is `full` or `abridged`; abridged collapses `00`–`04` into an approved plan when the user's
+instruction already fixes brief and direction. It never skips `06-build-plan.md`, `DESIGN.md`,
+the finish review or Gate C. A scoped repair on a built site is abridged. Greenfield (no
+existing page) starts at the questionnaire. Details: step 0.
+
+| Step | What happens | Open |
+|---|---|---|
+| Brand DNA, intake | `brand-strategist` writes `.olympus/brand-dna.json` + `BRAND.md`; ask only what is still open | `START-HERE.md` § First response |
+| 0 Run plan | `.olympus/` created, trail chosen, `00-run-plan.md` checked | `START-HERE.md` § 0. Initialize |
+| 1 Audit | `01-audit.md`, observed vs inferred | `START-HERE.md` § 1. Diagnose |
+| Gate A | approve the brief and the frozen direction block | `START-HERE.md` § Gate A — approve the brief |
+| 2 Direction | `02-concepts.md`, one direction | `START-HERE.md` § 2. Create the direction |
+| 2 Critique | `03-critique.md`, read-only score | `START-HERE.md` § Critique the direction |
+| Gate B | user selects, `04-decision.md` | `START-HERE.md` § Gate B — select one concept |
+| 3 Asset manifest, build plan | `05-asset-manifest.md`, `06-build-plan.md` | `START-HERE.md` § 3. Plan assets and experience |
+| 3.5 Design system | `PRODUCT.md` + `DESIGN.md` as numbers | `START-HERE.md` § 3.5 Commit the design system — before any layout code |
+| Gate S | approve asset spend, then asset production | `START-HERE.md` § Gate S — asset spend |
+| 4 Implement | fresh session, from the plan | `START-HERE.md` § 4. Implement — from the plan, in a fresh session |
+| 5 QA (author) | author's pass, `07-qa.md` | `START-HERE.md` § Pass one — the author's own |
+| 5 Finish review | independent, scored, `10-finish-review.md`, `08-metrics.md` | `START-HERE.md` § Pass two — independent finish review |
+| 5 Gate M | phone evidence at 320, 375, 390, 430 px | `START-HERE.md` § Gate M — phone evidence |
+| Gate C | client review | `START-HERE.md` § Gate C — client review |
+| 5 Handoff | `09-handoff.md` | `START-HERE.md` § Handoff |
+
+(Gate M runs between the author's pass and the finish review, and again before Gate C.)
 
 ## Where things live
 
@@ -66,22 +85,18 @@ Brand DNA (brand-strategist → .olympus/brand-dna.json + BRAND.md)
 |---|---|
 | Source of truth (authored here only) | `library/` |
 | Skills | `library/skills/<category>/<id>/SKILL.md` — one canonical kebab-case id per folder |
-| Agents (host-neutral) | `library/agents/` — `design-director` + `brand-strategist` + 5 specialists |
+| Agents (host-neutral, 8) | `library/agents/` — `design-director` + `brand-strategist` + 6 specialists; each states its own activation conditions |
 | Registry | `library/registry/skills.registry.json` · `ROUTING-DIGEST.md` (route from this) |
 | Brand DNA (per client project) | `<project>/.olympus/brand-dna.json` · schema `library/schemas/brand-dna.schema.json` |
 | Doctrines | `library/doctrines/` — direction input to the questionnaire |
 | Catalogues (assets, UI, 3D) · gates · knowledge inbox | `library/catalog/` · `library/gates/` · `knowledge/inbox/README.md` |
 | **Generated, disposable** | `.claude/` · `.agents/skills/` · `.codex/agents/` · `.claude-plugin/` · `ship/data/` |
-| The ship console (crew = agents, ships = workflows) | `ship/index.html` — open in a browser, no build |
+| The ship console (crew = agents, ships = workflows) | `ship/index.html` — open in a browser, no build; see `ship/README.md` |
+| Many sites at once | `templates/prompts/mobile-fleet-pass.md` (`ss-mobile-fleet`) |
 | Rebuild the generated trees | `python library/tools/project.py all` |
 | Check the repo / this machine | `python library/tools/verify.py` · `python library/tools/apollo.py doctor` |
 | Connect a project | Claude plugin (`.claude-plugin/`) or `python library/tools/apollo.py attach <project>` |
 | Project artifacts (never in this repo) | `<website-project>/.olympus/` |
-
-## Two-stage skill loading
-
-Route from `library/registry/ROUTING-DIGEST.md` (one line per pipeline-active skill). Load a
-`SKILL.md` body only after the routing decision, and never more than one body per phase.
 
 ## Hosts
 

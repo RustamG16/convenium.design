@@ -15,6 +15,7 @@ test_projects/
 # lives in <project>/.olympus/brand-dna.json, never in this repo.
 library/design-dna/*
 !library/design-dna/.gitkeep
+!library/design-dna/README.md
 
 # Knowledge inbox: cards filed by the video intake tool stay on this machine.
 # Only the README is tracked. A card becomes library text only by the owner's decision.

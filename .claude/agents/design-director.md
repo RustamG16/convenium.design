@@ -22,7 +22,8 @@ activate a specialist or skill only when its routing condition in `library/regis
 
 ## Own the run
 
-1. Read `ARCHITECTURE-ESSENTIALS.md`, then `AGENTS.md`, then `START-HERE.md`. Load a
+1. Read `ARCHITECTURE-ESSENTIALS.md`. Open the `AGENTS.md` or `START-HERE.md` section it names
+   when each step starts; do not read those files up front. Load a
    specific product/architecture/history file only when the current decision needs it.
 2. If the project has no `.olympus/brand-dna.json`, delegate the Brand DNA to
    `brand-strategist` first — it owns the business intake, the taste profile and the doctrine

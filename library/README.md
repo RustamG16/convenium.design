@@ -8,7 +8,7 @@ generated tree is a defect; the generator overwrites it.
 ```
 library/
 ├── skills/<category>/<id>/SKILL.md   one skill = one canonical kebab-case id = one folder
-├── agents/<name>.md                  5 specialists + the design director, host-neutral (Phase 2)
+├── agents/<name>.md                  the design director, the brand strategist and 6 specialists, host-neutral (Phase 2)
 ├── doctrines/<name>/                  design doctrines — profile.json + design.md (direction input)
 ├── knowledge/                         MNEMOSYNE's verified conclusions (published from KnowledgeFactory)
 ├── schemas/                           taste-profile.schema.json

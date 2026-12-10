@@ -13,14 +13,14 @@ project-specific decisions or evidence; those belong in `<website-project>/.olym
 
 New to this repo (human or agent)? Read in this order:
 
-1. [`ARCHITECTURE-ESSENTIALS.md`](ARCHITECTURE-ESSENTIALS.md) — one screen: what Convenium.Design is, the
-   run, where things live.
-2. [`AGENTS.md`](AGENTS.md) — the full operating doctrine. This is the single source of truth
-   for both hosts; `CLAUDE.md` and `PROMPT.md` only add host-specific mechanics on top.
-3. [`START-HERE.md`](START-HERE.md) — the gated workflow and the intake questions.
-4. [`USAGE.md`](USAGE.md) — the human runbook: kickoff prompts for Claude Code and Codex, the
+1. [`ARCHITECTURE-ESSENTIALS.md`](ARCHITECTURE-ESSENTIALS.md) — what Convenium.Design is, the run step
+   by step, the rules for all times. An agent reads this and `CLAUDE.md`, nothing more up front.
+2. When a step starts, open the section the essentials name for it: [`AGENTS.md`](AGENTS.md) (the full
+   operating doctrine, the single source of truth for both hosts; `CLAUDE.md` and `PROMPT.md` only add
+   host-specific mechanics) or [`START-HERE.md`](START-HERE.md) (the gated workflow and the intake questions).
+3. [`USAGE.md`](USAGE.md) — the human runbook: kickoff prompts for Claude Code and Codex, the
    gates explained in three sentences, follow-up commands.
-5. Then only what the current decision needs: [`ARCHITECTURE.md`](ARCHITECTURE.md) for the full
+4. Then only what the current decision needs: [`ARCHITECTURE.md`](ARCHITECTURE.md) for the full
    routing table, a `library/doctrines/<name>/design.md` for a chosen doctrine, a specific
    `library/agents/<name>.md` before delegating.
 
