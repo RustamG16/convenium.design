@@ -1078,6 +1078,7 @@ superpowers-writing-skills/graphviz-conventions.dot
 superpowers-writing-skills/persuasion-principles.md
 superpowers-writing-skills/render-graphs.js
 superpowers-writing-skills/testing-skills-with-subagents.md
+taste-skill/SKILL.md
 threejs-build/SKILL.md
 threejs-build/agents/openai.yaml
 threejs-build/references/budgets.md

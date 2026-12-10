@@ -33,6 +33,11 @@ current decision needs them.
   specialist never delegates. `AGENTS.md` § Activation protocol — plan first, agents on demand,
   one skill each. Route from `library/registry/ROUTING-DIGEST.md`; `AGENTS.md` § Token control —
   two-stage skill loading.
+- **Default loadout, six files first.** Unless the plan says otherwise: `ui-ux`, `taste-skill`,
+  `emil-design-eng`, `impeccable`, `mobile-web-app`, GSAP + Lenis motion, `visual-qa`; 3D assets and
+  all media are produced in `../convenium-mediastudio` (Gate S). At most three subagents per run. Every
+  new project gets its six context files before design work (`verify.py --project`).
+  `AGENTS.md` § Default loadout.
 - **Build from the plan in a fresh session.** `06-build-plan.md` is the design document.
   `AGENTS.md` § The build plan is the design.
 - **Verify twice.** The author's pass, then an independent scored finish review. Loop limits

@@ -14,7 +14,8 @@
       "studio"
     ],
     "status": "active",
-    "enabled": true
+    "enabled": true,
+    "loadout": true
   },
   {
     "id": "mobile-web-app",
@@ -31,16 +32,17 @@
       "studio"
     ],
     "status": "active",
-    "enabled": true
+    "enabled": true,
+    "loadout": true
   },
   {
     "id": "animate",
     "name": "animate",
-    "phase": "unrouted",
+    "phase": "build",
     "group": "Motion",
     "defaultOn": false,
     "description": "Build an animation from scratch, making the decisions in the order that determines whether it feels right — should it animate at all, what purpose, which tool, which properties, which curve and duration, how it interrupts, how it exits. Writes the implementation. Use when asked to animate something, add motion, make a component feel alive, or build a transition. For critiquing existing motion use review-animations; for auditing a whole codebase use improve-animations.",
-    "runtimePrompt": "",
+    "runtimePrompt": "Build motion from scratch in this order: whether to animate at all, its purpose, the tool, the properties, the curve and duration, interruption, the exit. Honor prefers-reduced-motion; content stays visible without the animation.",
     "category": "03-motion-3d",
     "hosts": [
       "claude",
@@ -48,7 +50,8 @@
       "studio"
     ],
     "status": "active",
-    "enabled": false
+    "enabled": true,
+    "loadout": true
   },
   {
     "id": "animation-vocabulary",
@@ -133,7 +136,8 @@
       "studio"
     ],
     "status": "active",
-    "enabled": true
+    "enabled": true,
+    "loadout": true
   },
   {
     "id": "award-rubric",
@@ -269,7 +273,26 @@
       "studio"
     ],
     "status": "active",
-    "enabled": true
+    "enabled": true,
+    "loadout": true
+  },
+  {
+    "id": "taste-skill",
+    "name": "Taste Skill",
+    "phase": "build",
+    "group": "Craft",
+    "defaultOn": false,
+    "description": "Anti-slop frontend build for company, product, shop, SaaS and game sites: plain copy, one system, one section per screen, real photographs and product UI, a dealt hero entrance and one or two moments. Use when building, redesigning, restyling or reviewing a landing page, or when a page looks generic or AI-made.",
+    "runtimePrompt": "Apply after hierarchy and flows are stable: write the copy first, plan the page as screens, deal palette, hero and moments rather than choosing by taste, and keep one system of buttons, cards, radius and heading scale. Its checker scripts are not bundled here; verify through visual-qa.",
+    "category": "01-design-direction",
+    "hosts": [
+      "claude",
+      "codex",
+      "studio"
+    ],
+    "status": "active",
+    "enabled": true,
+    "loadout": true
   },
   {
     "id": "find-animation-opportunities",
@@ -371,7 +394,8 @@
       "studio"
     ],
     "status": "active",
-    "enabled": true
+    "enabled": true,
+    "loadout": true
   },
   {
     "id": "gsap-frameworks",
@@ -388,7 +412,8 @@
       "studio"
     ],
     "status": "active",
-    "enabled": true
+    "enabled": true,
+    "loadout": true
   },
   {
     "id": "gsap-performance",
@@ -405,7 +430,8 @@
       "studio"
     ],
     "status": "active",
-    "enabled": true
+    "enabled": true,
+    "loadout": true
   },
   {
     "id": "gsap-plugins",
@@ -422,7 +448,8 @@
       "studio"
     ],
     "status": "active",
-    "enabled": true
+    "enabled": true,
+    "loadout": true
   },
   {
     "id": "gsap-react",
@@ -439,7 +466,8 @@
       "studio"
     ],
     "status": "active",
-    "enabled": true
+    "enabled": true,
+    "loadout": true
   },
   {
     "id": "gsap-scrolltrigger",
@@ -456,7 +484,8 @@
       "studio"
     ],
     "status": "active",
-    "enabled": true
+    "enabled": true,
+    "loadout": true
   },
   {
     "id": "gsap-timeline",
@@ -473,7 +502,8 @@
       "studio"
     ],
     "status": "active",
-    "enabled": true
+    "enabled": true,
+    "loadout": true
   },
   {
     "id": "gsap-utils",
@@ -490,7 +520,8 @@
       "studio"
     ],
     "status": "active",
-    "enabled": true
+    "enabled": true,
+    "loadout": true
   },
   {
     "id": "higgsfield-brandkit",
@@ -660,7 +691,8 @@
       "studio"
     ],
     "status": "active",
-    "enabled": true
+    "enabled": true,
+    "loadout": true
   },
   {
     "id": "improve-animations",
@@ -1258,7 +1290,8 @@
       "studio"
     ],
     "status": "active",
-    "enabled": true
+    "enabled": true,
+    "loadout": true
   },
   {
     "id": "ux-evidence-audit",
@@ -1309,7 +1342,8 @@
       "studio"
     ],
     "status": "active",
-    "enabled": true
+    "enabled": true,
+    "loadout": true
   },
   {
     "id": "webgl-experience",
@@ -1326,7 +1360,8 @@
       "studio"
     ],
     "status": "active",
-    "enabled": true
+    "enabled": true,
+    "loadout": true
   },
   {
     "phase": "diagnose",
@@ -1530,7 +1565,8 @@
       "studio"
     ],
     "status": "active",
-    "enabled": true
+    "enabled": true,
+    "loadout": true
   },
   {
     "id": "better-interface",
@@ -1569,11 +1605,11 @@
   {
     "id": "cinematic-gsap-lenis-motion-system",
     "name": "Cinematic GSAP Lenis Motion System",
-    "phase": "unrouted",
+    "phase": "build",
     "group": "Motion",
     "defaultOn": false,
-    "description": "Create premium cinematic web motion systems with GSAP, ScrollTrigger, and Lenis. Use for luxury editorial websites, creative studio portfolios, Awwwards-style interactions, smooth scroll reveals, staggered text, parallax, pinned sections, magnetic hover states, custom cursors, and mouse-reactive layered movement.",
-    "runtimePrompt": "",
+    "description": "Create premium cinematic web motion with GSAP, ScrollTrigger and Lenis smooth scroll. Use for luxury editorial websites, studio portfolios, Awwwards-style interactions, smooth scroll reveals, staggered text, parallax, pinned sections, magnetic hover states, custom cursors, and mouse-reactive layered movement.",
+    "runtimePrompt": "Add Lenis smooth scroll driving GSAP ScrollTrigger only where the approved direction wants a cinematic scroll. One Lenis instance, one ticker; disable it and keep native scroll under prefers-reduced-motion and on touch where the plan says so; content stays visible without it.",
     "category": "03-motion-3d",
     "hosts": [
       "claude",
@@ -1581,7 +1617,8 @@
       "studio"
     ],
     "status": "active",
-    "enabled": false
+    "enabled": true,
+    "loadout": true
   },
   {
     "id": "mobile-ios-design",

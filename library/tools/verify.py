@@ -84,6 +84,9 @@ TODO_SKIP = {".git", "node_modules", "third-party", "test_projects", "unused", "
 CITED_PATH = re.compile(r"`((?:library|templates|scripts|profiles|dashboard|config|"
                         r"references|\.claude/agents|\.claude/skills|\.agents/skills)/[^`\s]+)`")
 
+# taste-skill was copied as a single SKILL.md; the scripts/ and references/ it names are not bundled
+NOT_BUNDLED = {"taste-skill"}
+
 bad = []
 
 
@@ -124,7 +127,7 @@ def check_library():
             body = read(p)
             if fm_field(frontmatter(body), "name") != sid:
                 bad.append(f"{cat}/{sid}: frontmatter name != folder")
-            for m in CITED_PATH.finditer(body):
+            for m in ([] if sid in NOT_BUNDLED else CITED_PATH.finditer(body)):
                 ref = m.group(1).rstrip(".,;:)")
                 if any(c in ref for c in "<>*{}$"):
                     continue

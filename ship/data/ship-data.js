@@ -1100,10 +1100,10 @@ window.CONVENIUM_SHIP_DATA = {
     {
       "id": "animate",
       "name": "animate",
-      "phase": "unrouted",
+      "phase": "build",
       "group": "Motion",
       "defaultOn": false,
-      "routed": false,
+      "routed": true,
       "line": "Build an animation from scratch, making the decisions in the order that determines whether it feels right — should it animate at all, what purpose, which tool, "
     },
     {
@@ -1222,6 +1222,15 @@ window.CONVENIUM_SHIP_DATA = {
       "defaultOn": true,
       "routed": true,
       "line": "Polishes component feel, interaction feedback, animation decisions, easing, performance, and invisible interface details."
+    },
+    {
+      "id": "taste-skill",
+      "name": "Taste Skill",
+      "phase": "build",
+      "group": "Craft",
+      "defaultOn": false,
+      "routed": true,
+      "line": "Anti-slop frontend build for company, product, shop, SaaS and game sites: plain copy, one system, one section per screen, real photographs and product UI, a dea"
     },
     {
       "id": "find-animation-opportunities",
@@ -1910,11 +1919,11 @@ window.CONVENIUM_SHIP_DATA = {
     {
       "id": "cinematic-gsap-lenis-motion-system",
       "name": "Cinematic GSAP Lenis Motion System",
-      "phase": "unrouted",
+      "phase": "build",
       "group": "Motion",
       "defaultOn": false,
-      "routed": false,
-      "line": "Create premium cinematic web motion systems with GSAP, ScrollTrigger, and Lenis"
+      "routed": true,
+      "line": "Create premium cinematic web motion with GSAP, ScrollTrigger and Lenis smooth scroll"
     },
     {
       "id": "mobile-ios-design",

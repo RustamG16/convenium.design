@@ -157,7 +157,40 @@ Three consequences: a plan is never written by a reader; a build never starts in
 that wrote the plan (fresh session, builder tier, per the build-plan rule); a critic is always
 at least the tier that built the thing it scores. The `visual-analyst` collects evidence at
 builder tier and the director, at planner tier, ranks it — the audit's "five highest-leverage
-problems" are the director's judgement on the analyst's table.
+problems" are the director's judgement on the analyst's table. The default run keeps to the main session and at most three named subagents: `## Default loadout`.
+
+## Default loadout
+
+Applies to every new project unless the brief or `00-run-plan.md` says otherwise. It names the
+default skill for a phase; the plan still opens **one body per phase**, never all of them.
+Ids are in `library/registry/ROUTING-DIGEST.md` (marked **default**).
+
+| Stage | Default skill | Open when |
+|---|---|---|
+| Product or app surface | `ui-ux` | the surface is an app, dashboard or tool: the quality gate before visual work |
+| Frontend / UI | `taste-skill`, `emil-design-eng`, `impeccable` | taste-skill builds a company or marketing page; emil-design-eng polishes component feel; impeccable commits `DESIGN.md` numbers and runs the finish pass |
+| Phone-first composition | `mobile-web-app` | every trail: compose the 390 px first viewport before desktop (Gate M) |
+| Animation | `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-plugins`, `gsap-utils`; `gsap-react` or `gsap-frameworks` by stack; `gsap-performance` in verify | the plan names motion that earns its place |
+| Smooth scroll | `cinematic-gsap-lenis-motion-system` (Lenis + GSAP) | the direction wants a cinematic scroll; `animate` for a single motion built from scratch; `scroll-scrubbed-visual-sequence` for pinned scrub; `cinematic-scroll-storytelling` by path from `UNROUTED.md` |
+| 3D on the web | `webgl-experience`, then `threejs-build` | only after a go verdict |
+| Assets and 3D assets | `asset-director` writes `05-asset-manifest.md` here; production runs in `../convenium-mediastudio` | after Gate S for paid or metered generation |
+| QA | `visual-qa` | the author's pass, then the independent finish review |
+
+**Assets are produced in the sibling project**, not here. Open the skill by path from this folder:
+Blender scenes and renders `../convenium-mediastudio/.agents/skills/studio-blender/SKILL.md`;
+edit `studio-edit`, commercial `studio-commercial`, audio and captions `studio-audio-captions`,
+export checks `studio-qa` (same folder); spot scripts
+`../convenium-mediastudio/.claude/skills/spot-writer/SKILL.md`. The `video-studio-*` folders
+there are empty: do not route to them. Do not copy these skills into this repo.
+
+**Few agents, simple runs.** A default run is the main session plus subagents only where the run
+plan names them: at most three per run unless the owner asks for more. The top model (Fable when the
+session runs on it, otherwise the planner tier above) is used only for planning and complex
+decisions; building goes to `sonnet` subagents, mechanical collection to `haiku`. No agent is
+added for the loadout. This sits inside the model rule and the activation protocol, not beside them.
+
+**Six files first.** Every new project gets the six root context files before any design work,
+checked with `python library/tools/verify.py --project <project>`.
 
 ## Delegation policy
 

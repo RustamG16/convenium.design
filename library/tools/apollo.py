@@ -64,6 +64,10 @@ Convenium.Design folder above, not to this project.
   from `{h}/library/registry/ROUTING-DIGEST.md`; specialists are described in
   `{h}/library/agents/<name>.md`.
 
+## Defaults for this project
+
+The default loadout (skills, three-subagent cap, six context files first) is `{h}/AGENTS.md` § Default loadout.
+
 ## Where this project's work goes
 
 `.olympus/` in this project: `brand-dna.json` + `BRAND.md` (the client's Design DNA),

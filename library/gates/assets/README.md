@@ -33,6 +33,10 @@ In `run.json` set `"gate_s"` to `not-required`, `pending` or `approved`. In `00-
 the manifest as its input and carries the stop condition "Gate S approved; every produced file recorded in the
 manifest". One cap per service: a run that uses two services has two cap lines, and each is spent exactly.
 
+## Where production runs
+
+Approved media is produced in the sibling project `../convenium-mediastudio`, using its own skills (`.agents/skills/studio-blender`, `studio-edit`, `studio-commercial`, `studio-audio-captions`, `studio-qa`; `.claude/skills/spot-writer`). This repo writes the manifest and records Gate S; it does not copy those skills.
+
 ## Rules for the production phase
 
 1. Nothing external runs before `gate_s` is `approved` and the cost cap is written down. If a service has no cost

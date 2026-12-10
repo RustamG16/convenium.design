@@ -14,6 +14,15 @@ hands over. `parallel: true` is allowed only for agents whose file sets do not o
   "run": "<project or fleet name>",
   "trail": "full | abridged | fleet",
   "convenium_design": "<absolute path of the Convenium.Design folder on this machine>",
+  "loadout": {
+    "ui": ["ui-ux", "taste-skill", "emil-design-eng", "impeccable"],
+    "phone": "mobile-web-app",
+    "motion": ["gsap-core", "gsap-timeline", "gsap-scrolltrigger", "cinematic-gsap-lenis-motion-system", "animate"],
+    "web_3d": ["webgl-experience", "threejs-build"],
+    "assets": "asset-director; production in ../convenium-mediastudio (studio-blender and the other studio-* skills) after Gate S",
+    "qa": "visual-qa",
+    "subagents_max": 3
+  },
   "phases": [
     {
       "id": "brand-dna",
@@ -32,6 +41,9 @@ hands over. `parallel: true` is allowed only for agents whose file sets do not o
 ```
 
 ## Notes
+
+- `loadout` is the default from `AGENTS.md` § Default loadout. Keep what the brief uses, delete the rest, and give
+  each kept skill its own phase row below: the loadout names defaults, it opens nothing. At most three subagents.
 
 - One phase, one agent, one skill body. A phase that needs two bodies is two phases.
 - Every trail has a phase whose outputs include `.olympus/07-mobile-probe.json` and whose stop is "mobile_gate.py exits 0" (Gate M); the reviewer phase after it lists `.olympus/07-mobile-probe.json` first in `inputs`. `verify.py --plan` fails without both. A concept-only plan with no build phase sets `"mobile_gate": "not-applicable: concept-only"` at the top level instead.

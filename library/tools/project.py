@@ -436,12 +436,14 @@ def build_digest(dry):
              "two-stage skill-loading rule in `AGENTS.md`.",
              f"Unrouted skills ({sum(1 for r in REG if r['phase']=='unrouted')}) are in "
              "`UNROUTED.md` — capabilities, invoked explicitly, not part of the pipeline.", "",
+             "**default** marks the default loadout (`AGENTS.md` § Default loadout).", "",
              "| Skill | Phase | Line |", "|---|---|---|"]
     for r in active:
         d = r["description"].split(". ")[0].replace("|", "\\|")
         if len(d) > 110:
             d = d[:107] + "…"
-        lines.append(f"| `{r['id']}` | {r['phase']} | {d} |")
+        mark = " **default**" if r.get("loadout") else ""
+        lines.append(f"| `{r['id']}`{mark} | {r['phase']} | {d} |")
     content = "\n".join(lines) + "\n"
     write_if_changed(target, content, dry, f"{len(active)} active skills")
 
