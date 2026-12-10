@@ -283,7 +283,7 @@
     "group": "Craft",
     "defaultOn": false,
     "description": "Anti-slop frontend build for company, product, shop, SaaS and game sites: plain copy, one system, one section per screen, real photographs and product UI, a dealt hero entrance and one or two moments. Use when building, redesigning, restyling or reviewing a landing page, or when a page looks generic or AI-made.",
-    "runtimePrompt": "Apply after hierarchy and flows are stable: write the copy first, plan the page as screens, deal palette, hero and moments rather than choosing by taste, and keep one system of buttons, cards, radius and heading scale. Its checker scripts are not bundled here; verify through visual-qa.",
+    "runtimePrompt": "Apply after hierarchy and flows are stable: write the copy first, plan the page as screens, deal palette, hero and moments rather than choosing by taste, and keep one system of buttons, cards, radius and heading scale. Its checker scripts are bundled but run only on request, never as an auto hook; finish with visual-qa. The assets/ library is not bundled.",
     "category": "01-design-direction",
     "hosts": [
       "claude",
