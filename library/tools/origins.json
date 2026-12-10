@@ -25,7 +25,7 @@
       "rejected": "mulosbron/gamification-skills (no licence); JimmyTranDev/dotfiles ui-gamification (unverifiable, flagged secret); jarrodmedrano game-feel/game-design-theory (parked)"
     },
     "vendored_2026_12_11": {
-      "taste-skill": "Leonxlnx/taste-skill@952435f63acece7d2fcb4b4d3c1786c1c43603e0 skills/taste-skill (tasteskill 2.5.1, upstream name design-taste-frontend) - MIT (c) 2026 Leonxlnx, LICENSE kept in the skill folder; scripts/, references/ and library/ bundled, assets/ (34.6 MB, 1594 files) not bundled; upstream Stop hook not restored; Convenium.Design keeps its own name and short description"
+      "taste-skill": "Leonxlnx/taste-skill@952435f63acece7d2fcb4b4d3c1786c1c43603e0 skills/taste-skill (tasteskill 2.5.1, upstream name design-taste-frontend) - MIT (c) 2026 Leonxlnx, LICENSE kept in the skill folder; scripts/, references/, library/ and assets/ (34.6 MB, 1594 files) bundled; upstream Stop hook not restored; Convenium.Design keeps its own name and short description"
     }
   }
 }
