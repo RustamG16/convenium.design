@@ -9,7 +9,9 @@ are not an interface direction. `verify.py --project` fails when a section below
 
 The approved UI reference this follows, by library id, and what is taken from it. House default for cinematic sites:
 `visapanda-hero-preview` (dark stage, glass panels, large light capitals, hairline structure, one accent), unless the
-owner approved another (quote it). Name the screenshots the build is compared with.
+owner approved another (quote it). Cite the approved style file by name, for example `cinematic-house-style.md`
+(`library/references/styles/`, exact glass, type and structure values); `verify.py --project` fails without it.
+Name the screenshots the build is compared with.
 
 ## Ground and colours
 

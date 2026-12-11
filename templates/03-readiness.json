@@ -12,6 +12,10 @@
         {
           "agent": "design-director",
           "role_file": null,
+          "model": "<model, e.g. opus>",
+          "memory_file": "<convenium-design>/library/agents/memory/design-director.md",
+          "memory_last_entry": "<date of the newest lesson>",
+          "identity": "<the who-I-am block this agent printed, verbatim>",
           "skills": [
             {
               "skill": "frontend-design:frontend-design",
@@ -36,6 +40,10 @@
         {
           "agent": "design-engineer",
           "role_file": "<convenium-design>/library/agents/design-engineer.md",
+          "model": "<model, e.g. sonnet>",
+          "memory_file": "<convenium-design>/library/agents/memory/design-engineer.md",
+          "memory_last_entry": "<date of the newest lesson>",
+          "identity": "<the who-I-am block this agent printed, verbatim>",
           "skills": [
             {
               "skill": "frontend-design:frontend-design",
@@ -123,6 +131,10 @@
         {
           "agent": "independent-critic",
           "role_file": "<convenium-design>/library/agents/independent-critic.md",
+          "model": "<model, e.g. opus>",
+          "memory_file": "<convenium-design>/library/agents/memory/independent-critic.md",
+          "memory_last_entry": "<date of the newest lesson>",
+          "identity": "<the who-I-am block this agent printed, verbatim>",
           "skills": [
             {
               "skill": "web-design-pro:web-design-pro",
@@ -244,6 +256,7 @@
         "entries": [
           "visapanda-hero-preview"
         ],
+        "style": "library/references/styles/cinematic-house-style.md",
         "interface_direction": ".olympus/03-interface-direction.md"
       },
       "starter_changes": [

@@ -23,6 +23,13 @@ Project checks (`--project`), when the project has `.olympus/` (run discipline, 
       default skill of the work-types row per role has a skills-applied record (plugin skills via the Skill tool);
       every completed build or preview has an independent-critic comparison (`08-critic-comparison.json`); Gate E
       pending blocks builds except owner-ordered previews (`preview_before_gate_e`)
+  P9. each readiness agent entry carries its identity (model, memory file); the UI reference names an owner-approved
+      style in `library/references/styles/` and the interface direction's Reference section cites it; a recorded
+      owner verdict (`## <date> - verdict` in owner words) without a later agent-memory lesson is a warning
+
+System checks added 2026-12-12: every role file has `library/agents/memory/<role>.md` with the six sections; every
+registry and external plugin skill has an entry in `registry/skill-map.json` (SKILL-MAP.md is regenerated and
+stale-checked by the project.py dry run); the readiness hook passes its own built-in cases (`readiness_hook.py`).
 
 Library checks:
   1. every skill folder has SKILL.md whose frontmatter `name:` equals the folder name
@@ -102,6 +109,9 @@ REQUIRED_FILES = [
     "library/schemas/critic-comparison.schema.json", "templates/03-readiness.json",
     "templates/03-interface-direction.md", "templates/08-critic-comparison.json",
     "library/knowledge/00-rules/incident-2026-12-12-convenium-az-preview.md",
+    "library/tools/readiness_hook.py", "library/tools/init_project.py", "templates/claude-settings.json",
+    "library/registry/skill-map.json", "library/registry/SKILL-MAP.md", "library/agents/memory/README.md",
+    "library/references/styles/cinematic-house-style.md",
 ]
 # shipyard/ was split into its own repo; its knowledge base is only required where the folder exists
 if os.path.isdir(os.path.join(ROOT, "shipyard")):
@@ -1316,7 +1326,25 @@ def check_readiness(project, plan, ph, done, ow, row, sa_records):
         if not good:
             bad.append(f"{where}: ui_reference.entries needs a library entry marked interface_reference that serves "
                        f"{sorted(rtypes)} (house default for cinematic sites: visapanda-hero-preview); got {ids}")
+        style = str(ui.get("style") or "").replace("\\", "/")
+        sp = os.path.join(ROOT, style) if style.startswith("library/references/styles/") else ""
+        if not sp or not os.path.isfile(sp):
+            bad.append(f"{where}: ui_reference.style must name an owner-approved style file in "
+                       f"library/references/styles/ (house default: {HOUSE_STYLE}); got {style!r}")
+        elif not re.search(r"^Approved by the owner: \d{4}-\d{2}-\d{2}", read(sp), re.M):
+            bad.append(f"{where}: {style} has no 'Approved by the owner: <date>' line; only owner-approved styles "
+                       "can direct an interface")
+        for role, a in sorted(agents.items()):
+            mf = str(a.get("memory_file") or "").replace("\\", "/")
+            if not str(a.get("model") or "").strip() or not mf.endswith(f"library/agents/memory/{role}.md"):
+                bad.append(f"{where}: {role}: identity needs model and memory_file library/agents/memory/{role}.md "
+                           "(the 'who I am' block, AGENTS.md § Identity)")
         ip = _resolve(project, ui.get("interface_direction") or "")
+        if ip and sp and os.path.isfile(sp):
+            ref = _section(read(ip), "Reference") or ""
+            if os.path.basename(sp) not in ref and style not in ref:
+                bad.append(f"{os.path.relpath(ip, project)}: '## Reference' must cite the approved style "
+                           f"{os.path.basename(sp)}")
         if not ip:
             bad.append(f"{where}: ui_reference.interface_direction {ui.get('interface_direction')!r} does not exist "
                        "(templates/03-interface-direction.md)")
@@ -1340,6 +1368,72 @@ def check_readiness(project, plan, ph, done, ow, row, sa_records):
             if not q or _norm(q) not in _norm(ow):
                 bad.append(f"{where}: shown_to_owner.quote must be the owner's acknowledgement, verbatim in "
                            "00-owner-words.md (collaborative run)")
+
+
+MEMORY_HEADINGS = ["What I am for", "My skills and what each is good for", "Lessons", "Owner approved",
+                   "Owner rejected", "Change log"]
+HOUSE_STYLE = "library/references/styles/cinematic-house-style.md"
+
+
+def check_memory_and_map(reg, lib=None, run_hook=True):
+    """System: one memory file per role file; one skill-map entry per registry and plugin skill."""
+    lib = lib or LIB
+    md = os.path.join(lib, "agents", "memory")
+    roles = {f[:-3] for f in os.listdir(os.path.join(lib, "agents")) if f.endswith(".md") and f != "README.md"}
+    for a in sorted(roles):
+        mp = os.path.join(md, f"{a}.md")
+        if not os.path.isfile(mp):
+            bad.append(f"library/agents/{a}.md has no memory file library/agents/memory/{a}.md")
+            continue
+        txt = read(mp)
+        for h in MEMORY_HEADINGS:
+            if _section(txt, h) is None:
+                bad.append(f"library/agents/memory/{a}.md: section '## {h}' is missing")
+        for line in (_section(txt, "Lessons") or "").splitlines():
+            if line.startswith("- ") and "none yet" not in line and not re.match(r"- \d{4}-\d{2}-\d{2}", line):
+                bad.append(f"library/agents/memory/{a}.md: lesson without a date: {line[:60]!r}")
+    for f in os.listdir(md) if os.path.isdir(md) else []:
+        if f.endswith(".md") and f != "README.md" and f[:-3] not in roles:
+            bad.append(f"library/agents/memory/{f} has no role file library/agents/{f}")
+    sm = _load_json(os.path.join(lib, "registry", "skill-map.json"), "registry/skill-map.json") or {}
+    kinds = set(sm.get("kinds") or [])
+    have = {}
+    for e in sm.get("skills") or []:
+        if not isinstance(e, dict):
+            continue
+        have[e.get("skill")] = e
+        if not str(e.get("produces") or "").strip() or not isinstance(e.get("good_for"), list):
+            bad.append(f"skill-map.json: {e.get('skill')}: produces and good_for are required")
+        for k in e.get("good_for") or []:
+            if k not in kinds:
+                bad.append(f"skill-map.json: {e.get('skill')}: unknown kind {k!r}")
+    ext = json.load(open(os.path.join(lib, "registry", "external-skills.json"), encoding="utf-8"))
+    want = {r["id"] for r in reg} | set(ext.get("plugin", []))
+    for sk in sorted(want - set(have)):
+        bad.append(f"skill-map.json: no entry for {sk} (what it makes, good for, not for, agents)")
+    for sk in sorted(set(have) - want):
+        bad.append(f"skill-map.json: {sk} is neither a registry skill nor an external plugin skill")
+    hook = os.path.join(LIB, "tools", "readiness_hook.py")
+    if run_hook and os.path.isfile(hook):
+        r = subprocess.run([sys.executable, hook, "--selftest"], capture_output=True, text=True)
+        if r.returncode != 0:
+            bad.append("readiness_hook.py --selftest failed: " + (r.stdout + r.stderr).strip()[-300:])
+
+
+def check_memory_after_verdict(ow):
+    """--project: a recorded owner verdict should be followed by a dated lesson in agent memory (warning)."""
+    vd = re.findall(r"^## (\d{4}-\d{2}-\d{2})[^\n]*verdict", ow, re.M | re.I)
+    if not vd:
+        return
+    latest = max(vd)
+    md = os.path.join(LIB, "agents", "memory")
+    dates = []
+    for f in os.listdir(md) if os.path.isdir(md) else []:
+        if f.endswith(".md") and f != "README.md":
+            dates += re.findall(r"^- (\d{4}-\d{2}-\d{2})", _section(read(os.path.join(md, f)), "Lessons") or "", re.M)
+    if not dates or max(dates) < latest:
+        warn.append(f"owner verdict of {latest} has no agent-memory lesson dated on or after it; the director appends "
+                    "one with the owner's quote (library/agents/memory/README.md)")
 
 
 def check_default_skills(project, ph, done, row, sa_records):
@@ -1439,6 +1533,7 @@ def check_run(project):
         return p.get("id") in hashes or bool(outs) and all(os.path.exists(os.path.join(project, o)) for o in outs)
 
     check_skills_applied(project, plan, done)
+    check_memory_after_verdict(ow)
     sap = os.path.join(ol, "skills-applied.json")
     sa = (_load_json(sap, ".olympus/skills-applied.json") if os.path.isfile(sap) else None) or {}
     sa_records = sa.get("records") if isinstance(sa.get("records"), list) else []
@@ -1525,6 +1620,7 @@ def main(argv):
         check_shipyard(reg)
         check_work_types(reg, check_references())
         check_starters()
+        check_memory_and_map(reg)
         print(f"skills {len(folders)} | registry records {len(reg)}")
         label = "library + system"
     for w_ in warn:

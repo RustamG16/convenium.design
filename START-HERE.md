@@ -44,6 +44,14 @@ DNA, which decides what this run makes — and explicitly ask for Gate A approva
 
 ### 0. Initialize
 
+**Install the readiness hook first:** `python <Convenium.Design>/library/tools/init_project.py <project>`. It merges a
+PreToolUse hook into `<project>/.claude/settings.json` (other keys kept) that blocks a build subagent or a write under
+`preview*/`, `app/` or `src/` until `.olympus/03-readiness.json` is complete and newer than the run plan
+(`library/gates/readiness/README.md` § The hook). It holds in a fresh chat that only names the task.
+
+**Say who you are** (the identity block, `AGENTS.md` § Identity) and read your memory file
+`library/agents/memory/design-director.md`; every agent you start does the same as its first output.
+
 Create `<website-project>/.olympus/` from the files in `templates/`. Record the target route, constraints, reference locations, and approval state in `run.json`.
 
 **Write `00-run-plan.md` first** (from `templates/00-run-plan.md`) and check it with
@@ -165,9 +173,11 @@ Ask for approval of expensive, external, or irreversible generation. Paid or met
 ### Gate R — readiness, before every build
 
 Before the first build and before every later build (previews included): write `.olympus/03-readiness.json` and
-**print the readiness table to the owner**: agents, role files, skill sets (row defaults plus phase skills) with how
+**print the readiness table to the owner**, headed by each agent's identity block: agents, role files, model, memory
+file, skill sets (row defaults plus phase skills) with how
 each is loaded and the proof, tool and package checks, the UI reference and `03-interface-direction.md`, starter parts
-removed and what replaces them. Plugin skills are loaded with the Skill tool; pasting only for library skills not
+removed and what replaces them. The UI reference names an owner-approved style (`ui_reference.style`; house default
+`library/references/styles/cinematic-house-style.md`) and the interface direction cites it. Plugin skills are loaded with the Skill tool; pasting only for library skills not
 installed as plugins. Collaborative run: the owner acknowledges it. Fix anything not working first.
 `library/gates/readiness/README.md`. After each build, the independent critic compares it with the reference
 (`08-critic-comparison.json`) before the owner sees it.

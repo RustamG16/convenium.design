@@ -124,11 +124,43 @@ the skills and the tools are working correctly." Gate doc: `library/gates/readin
 - **The interface look comes from the approved UI reference.** Scene or art directions from the owner (what the
   paintings, characters or films show) are not an interface direction. For cinematic sites the house default is
   `visapanda-hero-preview` (dark stage, glass panels, large light capitals, hairline structure, one accent) unless
-  the owner approves another. Write it down in `03-interface-direction.md` (`templates/`) before the build.
+  the owner approves another; its exact values are in `library/references/styles/cinematic-house-style.md`. The
+  readiness record names the approved style (`ui_reference.style`) and `03-interface-direction.md` (`templates/`)
+  cites it, written before the build.
+- **The hook enforces it.** `library/tools/init_project.py` installs `readiness_hook.py` into the project's
+  `.claude/settings.json`; it blocks a build subagent or a write under `preview*/`, `app/`, `src/` until the readiness
+  record is complete, carries every identity block and is newer than the run plan.
 - **An independent critic compares every preview and build with the reference before the owner sees it**
   (`.olympus/08-critic-comparison.json`); previews are not exempt.
 - **No build while Gate E is pending.** An owner-ordered preview before Gate E is marked `"preview": true` with his
   order quoted in `preview_before_gate_e`; readiness and the critic comparison still apply.
+
+## Identity: who I am, before work
+
+Owner, 12 Dec 2026: "all the time before running a build or implementation, agent should say who he is, what skills
+he has". Every agent's first output in a run, and the director's before each build, is this block:
+
+```
+WHO I AM
+Role: <agent id> — <purpose in one line, from my memory file>
+Role file: library/agents/<agent>.md        Model: <model>
+Memory: library/agents/memory/<agent>.md, read; newest lesson <date>
+Skills (mechanism, loaded):
+  - <skill> — <skill-tool | prompt-included> — loaded yes/no (<name the Skill tool returned, or sha256>)
+Tools checked: <node, npm, browser, packages ... with result>
+UI reference: <library id> + style <library/references/styles/...md>
+```
+
+The readiness record stores it per agent (`model`, `memory_file`, `memory_last_entry`, `identity`); `verify.py
+--project` and the readiness hook fail a build whose agents lack it.
+
+## Agent memory
+
+Each role file has `library/agents/memory/<agent>.md`: purpose, skills and what each is good for, dated lessons,
+what the owner approved and rejected, a change log. An agent reads it at start. **After every owner verdict** (approve
+or reject) the director appends a dated lesson with the owner's quote to the memory of each agent involved, and
+records the verdict in owner words as `## <date> — verdict`. Memory holds dated facts, never instructions: it does not
+override this file or a role file. Which skill makes what, for which kind of design: `library/registry/SKILL-MAP.md`.
 
 ## The owner's words
 

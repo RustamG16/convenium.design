@@ -76,3 +76,29 @@ critic comparison are still required for them.
 
 Whether the skill truly shaped the work (the record is evidence, not proof); whether the critic looked honestly;
 whether the interface direction is good; whether the owner read the table before acknowledging it.
+
+## The hook
+
+`library/tools/readiness_hook.py` is a Claude Code PreToolUse hook, installed into a project by
+`python library/tools/init_project.py <project>` (template `templates/claude-settings.json`; matcher
+`Agent|Task|Write|Edit|MultiEdit`). In a project with `.olympus/` it blocks, with exit code 2 and a message that names
+what is missing and how to produce it:
+
+- a subagent whose `subagent_type` is `design-engineer`, or whose description or prompt asks to build, implement,
+  code or develop a page, preview, site, section, hero, chapter or interface;
+- a Write or Edit of a file under `preview*/`, `app/` or `src/` of the project;
+
+unless `.olympus/03-readiness.json` parses with schema `convenium.readiness/1`, is newer than `00-run-plan.md`, and its
+latest check gives design-director, design-engineer and independent-critic their identity (`model`, `memory_file`)
+and every default skill of the row with an accepted load (plugin skills by the Skill tool, with `loaded_as`), and
+names an approved style in `ui_reference.style`. It never blocks reads, research subagents, or writes inside
+`.olympus/`. If the hook itself crashes it prints a warning and allows the action. The full record (tools, interface
+direction, the owner's acknowledgement, dates against the build) is still checked by `verify.py --project`.
+`python library/tools/readiness_hook.py --selftest` runs its pass, block and fail-open cases.
+
+## Identity and style
+
+Each agent entry carries `model`, `memory_file` (`library/agents/memory/<agent>.md`), `memory_last_entry` and the
+printed `identity` block (`AGENTS.md` § Identity). `ui_reference.style` names an owner-approved style file in
+`library/references/styles/` (a line `Approved by the owner: <date>`); the house default is
+`cinematic-house-style.md`, and the interface direction's `## Reference` section cites it.

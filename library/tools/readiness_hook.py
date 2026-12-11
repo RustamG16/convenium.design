@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+"""Gate R enforcement as a Claude Code PreToolUse hook. stdlib only.
+
+Registered by `library/tools/init_project.py` from `templates/claude-settings.json` into a project's
+`.claude/settings.json` (matcher `Agent|Task|Write|Edit|MultiEdit`). Reads the hook JSON on stdin:
+`cwd`, `tool_name`, `tool_input` (Agent/Task: `prompt`, `description`, `subagent_type`; Write/Edit: `file_path`).
+
+In a project with `.olympus/` it blocks (exit 2, reason on stderr, which Claude Code shows to the model):
+  - starting a subagent whose type is design-engineer, or whose prompt asks to build or implement a page,
+    preview, site, section or hero;
+  - writing or editing a file under a build folder of the project (`preview*/`, `app/`, `src/`);
+unless `.olympus/03-readiness.json` exists, parses, has schema convenium.readiness/1 with checks, is newer than
+the last change to `.olympus/00-run-plan.md`, and its latest check lists, for design-director, design-engineer and
+independent-critic, the identity (model, memory_file) and every default skill of the run's work-types row with an
+accepted mechanism (plugin skills only by the Skill tool), and names an approved style in ui_reference.style. The full
+record (tools, interface direction, owner acknowledgement) is checked by `verify.py --project`.
+`python readiness_hook.py --selftest` pipes sample events through the hook (pass, block and fail-open cases). Never blocks reads, research subagents, the readiness file or any `.olympus/` write. If the hook itself
+fails, it prints a warning and allows (fail open, exit 0).
+
+    echo '{"cwd": "...", "tool_name": "Write", "tool_input": {"file_path": ".../src/App.tsx"}}' | python readiness_hook.py
+"""
+import json, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+BUILD_DIRS = re.compile(r"^(preview[^/]*|app|src)(/|$)", re.I)
+BUILD_PROMPT = re.compile(r"\b(build|implement|code|develop)\w*\b[^.\n]{0,60}\b(page|preview|site|website|section|hero|"
+                          r"homepage|landing|chapter|ui|interface)\b", re.I)
+HOW_TO = ("How to fix: write .olympus/03-readiness.json from templates/03-readiness.json in convenium-design "
+          "(library/gates/readiness/README.md): load every default skill of the work-types row with the Skill tool "
+          "(paste only library skills not installed as plugins), check node, npm, the browser and the stack "
+          "packages, name the UI reference and 03-interface-direction.md, print the readiness table and the identity "
+          "blocks to the owner, record his acknowledgement, then retry.")
+
+
+def project_root(start):
+    d = os.path.abspath(start)
+    while True:
+        if os.path.isdir(os.path.join(d, ".olympus")):
+            return d
+        parent = os.path.dirname(d)
+        if parent == d:
+            return None
+        d = parent
+
+
+def is_build_agent(ti):
+    if str(ti.get("subagent_type", "")).strip().lower() == "design-engineer":
+        return True
+    text = " ".join(str(ti.get(k, "")) for k in ("description", "prompt"))
+    return "design-engineer" in text.lower() or bool(BUILD_PROMPT.search(text))
+
+
+def plan_json(path):
+    if not os.path.isfile(path):
+        return {}
+    m = re.search(r"```json\s*\n(.*?)\n```", open(path, encoding="utf-8", errors="replace").read(), re.S)
+    try:
+        return json.loads(m.group(1)) if m else {}
+    except ValueError:
+        return {}
+
+
+def problems(root):
+    sys.path.insert(0, HERE)
+    import verify                                     # shared rules: rows, plugin detection
+    ol = os.path.join(root, ".olympus")
+    rp, pp = os.path.join(ol, "03-readiness.json"), os.path.join(ol, "00-run-plan.md")
+    if not os.path.isfile(rp):
+        return ["there is no .olympus/03-readiness.json (Gate R has not run)"]
+    try:
+        rd = json.load(open(rp, encoding="utf-8-sig"))
+    except ValueError as e:
+        return [f".olympus/03-readiness.json is not valid JSON ({e})"]
+    if not isinstance(rd, dict) or rd.get("schema") != "convenium.readiness/1" or not rd.get("checks"):
+        return [".olympus/03-readiness.json needs schema convenium.readiness/1 and at least one check"]
+    out = []
+    if os.path.isfile(pp) and os.path.getmtime(rp) < os.path.getmtime(pp):
+        out.append(".olympus/03-readiness.json is older than the last change to .olympus/00-run-plan.md; "
+                   "re-run the readiness check for the changed plan")
+    row = verify._row(plan_json(pp))
+    c = rd["checks"][-1] if isinstance(rd["checks"][-1], dict) else {}
+    agents = {a.get("agent"): a for a in (c.get("agents") or []) if isinstance(a, dict)}
+    for role, sks in ((row or {}).get("default_skills") or {}).items():
+        if role not in ("design-director", "design-engineer", "independent-critic"):
+            continue
+        a = agents.get(role, {})
+        if not str(a.get("model") or "").strip() or not str(a.get("memory_file") or "").replace("\\", "/").endswith(
+                f"library/agents/memory/{role}.md"):
+            out.append(f"{role}: identity block missing (model and memory_file library/agents/memory/{role}.md)")
+        have = {s.get("skill"): s for s in (a.get("skills") or []) if isinstance(s, dict)}
+        for sk in sks:
+            s = have.get(sk)
+            if not s:
+                out.append(f"{role}: default skill {sk} is not in the latest readiness check")
+            elif s.get("mechanism") == "skill-tool":
+                if not str((s.get("proof") or {}).get("loaded_as") or "").strip():
+                    out.append(f"{role}: {sk} has no proof.loaded_as (the name the Skill tool returned)")
+            elif s.get("mechanism") == "prompt-included" and not verify._is_plugin_skill(sk):
+                if not re.fullmatch(r"[0-9a-f]{64}", str((s.get("proof") or {}).get("sha256") or "")):
+                    out.append(f"{role}: {sk} was pasted without the sha256 of the SKILL.md")
+            else:
+                out.append(f"{role}: {sk} must be loaded with the Skill tool (mechanism {s.get('mechanism')!r} "
+                           "is not accepted for a plugin skill)")
+    style = str((c.get("ui_reference") or {}).get("style") or "")
+    if not style.replace("\\", "/").startswith("library/references/styles/"):
+        out.append("ui_reference.style must name an owner-approved style (library/references/styles/"
+                   "cinematic-house-style.md is the house default)")
+    return out
+
+
+def main():
+    data = json.loads(sys.stdin.read() or "{}")
+    tool, ti = data.get("tool_name", ""), data.get("tool_input") or {}
+    cwd = data.get("cwd") or os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
+    if tool in ("Agent", "Task"):
+        if not is_build_agent(ti):
+            return 0
+        root, what = project_root(cwd), f"starting a build subagent ({ti.get('subagent_type') or 'build prompt'})"
+    elif tool in ("Write", "Edit", "MultiEdit"):
+        fp = str(ti.get("file_path") or "")
+        if not fp:
+            return 0
+        fp = os.path.abspath(fp if os.path.isabs(fp) else os.path.join(cwd, fp))
+        root = project_root(os.path.dirname(fp))
+        if not root:
+            return 0
+        rel = os.path.relpath(fp, root).replace("\\", "/")
+        if rel.startswith(".olympus/") or not BUILD_DIRS.match(rel):
+            return 0
+        what = f"writing {rel}"
+    else:
+        return 0
+    if not root:
+        return 0
+    found = problems(root)
+    if not found:
+        return 0
+    sys.stderr.write(f"Gate R blocked {what} in {root}:\n" + "\n".join(f"- {p}" for p in found) + "\n" + HOW_TO + "\n")
+    return 2
+
+
+def selftest():
+    """Pipe sample hook JSON into this script for pass, block and fail-open cases. Exit 0 when all match."""
+    import shutil, subprocess, tempfile, time
+    tmp = tempfile.mkdtemp(prefix="gate-r-hook-")
+    proj, bare = os.path.join(tmp, "proj"), os.path.join(tmp, "bare")
+    for d in (os.path.join(proj, ".olympus"), os.path.join(proj, "src"), bare):
+        os.makedirs(d, exist_ok=True)
+    plan = {"work_type": "new-site", "ambition": "high", "work_type_row": "cinematic-site", "phases": []}
+    pp, rp = os.path.join(proj, ".olympus", "00-run-plan.md"), os.path.join(proj, ".olympus", "03-readiness.json")
+    open(pp, "w", encoding="utf-8").write("# Run plan\n\n```json\n" + json.dumps(plan) + "\n```\n")
+    sys.path.insert(0, HERE)
+    import verify
+    row = verify._row(plan)
+
+    def readiness(drop=None, mech=None):
+        agents = []
+        for role, sks in row["default_skills"].items():
+            if role not in ("design-director", "design-engineer", "independent-critic"):
+                continue
+            skills = [{"skill": sk, "mechanism": mech if (mech == "prompt-included" and sk == "frontend-design:frontend-design")
+                       else "skill-tool", "proof": {"loaded_as": sk}} for sk in sks if sk != drop]
+            agents.append({"agent": role, "model": "" if mech == "noid" else "opus",
+                           "memory_file": f"library/agents/memory/{role}.md", "skills": skills})
+        ui = {"style": "library/references/styles/cinematic-house-style.md"}
+        open(rp, "w", encoding="utf-8").write(json.dumps({"schema": "convenium.readiness/1",
+                                                          "checks": [{"agents": agents, "ui_reference": ui}]}))
+        t = time.time()
+        os.utime(pp, (t - 60, t - 60))
+        os.utime(rp, (t, t))
+
+    def run(event, raw=None):
+        r = subprocess.run([sys.executable, os.path.abspath(__file__)], input=raw if raw is not None
+                           else json.dumps(event), capture_output=True, text=True)
+        return r.returncode, r.stderr
+
+    W = lambda path, cwd=proj: {"cwd": cwd, "tool_name": "Write", "tool_input": {"file_path": path, "content": "x"}}
+    A = lambda **ti: {"cwd": proj, "tool_name": "Agent", "tool_input": ti}
+    cases = [
+        ("block: write src/ with no readiness record", None, W(os.path.join(proj, "src", "App.tsx")), 2),
+        ("block: design-engineer subagent with no readiness record", None,
+         A(subagent_type="design-engineer", description="hero", prompt="Make the hero"), 2),
+        ("block: generic subagent asked to build the preview", None,
+         A(description="preview", prompt="Build the hero preview with GSAP"), 2),
+        ("pass: research subagent", None, A(subagent_type="Explore", prompt="Find the colour tokens"), 0),
+        ("pass: write into .olympus/", None, W(os.path.join(proj, ".olympus", "03-readiness.json")), 0),
+        ("pass: write outside build folders", None, W(os.path.join(proj, "README.md")), 0),
+        ("pass: write in a folder without .olympus", None, W(os.path.join(bare, "src", "a.ts"), bare), 0),
+        ("pass: read tool", None, {"cwd": proj, "tool_name": "Read", "tool_input": {"file_path": "src/App.tsx"}}, 0),
+        ("pass: complete readiness record, write src/", "ok", W("src/App.tsx"), 0),
+        ("pass: complete readiness record, design-engineer", "ok", A(subagent_type="design-engineer", prompt="x"), 0),
+        ("block: readiness older than the run plan", "stale", W("src/App.tsx"), 2),
+        ("block: a default skill is missing", "drop", W("src/App.tsx"), 2),
+        ("block: plugin skill pasted instead of loaded", "paste", W("src/App.tsx"), 2),
+        ("block: identity block (model) missing", "noid", W("src/App.tsx"), 2),
+        ("fail open: malformed hook input", None, "{not json", 0),
+    ]
+    fails = 0
+    for name, state, event, want in cases:
+        if os.path.exists(rp):
+            os.remove(rp)
+        if state == "ok":
+            readiness()
+        elif state == "stale":
+            readiness()
+            t = time.time()
+            os.utime(rp, (t - 120, t - 120))
+        elif state == "drop":
+            readiness(drop="gsap-scrolltrigger")
+        elif state == "paste":
+            readiness(mech="prompt-included")
+        elif state == "noid":
+            readiness(mech="noid")
+        code, err = run(None, event) if isinstance(event, str) else run(event)
+        ok = code == want and (want != 2 or "Gate R blocked" in err) and (name[:9] != "fail open" or "warning" in err)
+        fails += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} {name}: exit {code}" + ("" if ok else f" (want {want}) {err.strip()[:200]}"))
+    shutil.rmtree(tmp, ignore_errors=True)
+    print(f"{len(cases) - fails}/{len(cases)} hook cases as expected")
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["--selftest"]:
+        sys.exit(selftest())
+    try:
+        sys.exit(main())
+    except Exception as e:  # noqa: BLE001 - fail open: a broken hook must never stop the owner's work
+        sys.stderr.write(f"readiness_hook warning: the Gate R hook failed and allowed the action ({e!r})\n")
+        sys.exit(0)

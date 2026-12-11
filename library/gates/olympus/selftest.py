@@ -102,7 +102,8 @@ def drec(rl, sk, mech="skill-tool", n_rules=3):
 
 
 def readiness():
-    agents = [{"agent": r, "role_file": None if r == "design-director" else role(r),
+    agents = [{"agent": r, "role_file": None if r == "design-director" else role(r), "model": "opus",
+               "memory_file": f"library/agents/memory/{r}.md",
                "skills": [{"skill": sk, "source": "row-default", "mechanism": "skill-tool",
                            "proof": {"loaded_as": sk if ":" in sk else f"{sk}:{sk}"}} for sk in sks]}
               for r, sks in DEFAULTS.items()]
@@ -117,14 +118,15 @@ def readiness():
     return {"schema": "convenium.readiness/1", "run": "selftest", "checks": [{
         "before_phases": ["build", "qa"], "date": "2026-12-11T09:30:00Z", "row": "cinematic-site",
         "agents": agents, "tools": tools,
-        "ui_reference": {"entries": ["visapanda-hero-preview"], "interface_direction": IFD},
+        "ui_reference": {"entries": ["visapanda-hero-preview"], "style": STYLE, "interface_direction": IFD},
         "starter_changes": [{"part": "field shader", "replaced_by": "depth-map parallax canvas with one grade pass"}],
         "shown_to_owner": {"quote": "Ready, go ahead.", "date": "2026-12-11T09:40:00Z"}}]}
 
 
-INTERFACE = "# 03 Interface direction\n\n" + "".join(
+STYLE = "library/references/styles/cinematic-house-style.md"
+INTERFACE = "# 03 Interface direction\n\n## Reference\n\nvisapanda-hero-preview, values from cinematic-house-style.md.\n\n" + "".join(
     f"## {h}\n\n{h}: concrete values for the selftest, long enough to count as written.\n\n" for h in
-    ("Reference", "Ground and colours", "Type scale", "Structure", "Art framing", "Components", "Banned template tells"))
+    ("Ground and colours", "Type scale", "Structure", "Art framing", "Components", "Banned template tells"))
 
 
 def record(phase, agent, sk=None, cat=None):
@@ -406,6 +408,22 @@ GATE_R_CASES = [
      lambda p, f: preview_before_e(p, f, "Make it impressive, like ref-a."), 0, None),
     ("Gate R: preview before Gate E without the owner's order", "project",
      lambda p, f: preview_before_e(p, f, "make a quick preview first"), 1, "preview_before_gate_e must quote"),
+    ("Gate R: an agent without its identity block (no model)", "project",
+     lambda p, f: ragent(f, "design-engineer").pop("model"), 1, "identity needs model and memory_file"),
+    ("Gate R: identity names the wrong memory file", "project",
+     lambda p, f: ragent(f, "independent-critic").update(memory_file="notes.md"), 1,
+     "memory_file library/agents/memory/independent-critic.md"),
+    ("Gate R: no owner-approved style named", "project",
+     lambda p, f: rcheck(f)["ui_reference"].pop("style"), 1, "ui_reference.style must name an owner-approved style"),
+    ("Gate R: a style file that is not in the library", "project",
+     lambda p, f: rcheck(f)["ui_reference"].update(style="library/references/styles/my-guess.md"), 1,
+     "ui_reference.style must name an owner-approved style"),
+    ("Gate R: interface direction does not cite the style", "project",
+     lambda p, f: f.update({IFD: INTERFACE.replace("cinematic-house-style.md", "the preview")}), 1,
+     "must cite the approved style cinematic-house-style.md"),
+    ("memory: owner verdict after the newest memory lesson warns, does not fail", "project",
+     lambda p, f: f.update({OW: f[OW] + "\n## 2099-01-01 10:00 — verdict\n\n> Approved, ship it.\n"}), 0,
+     "WARN  owner verdict of 2099-01-01 has no agent-memory lesson"),
     ("Gate R plan: build without a readiness phase", "plan",
      lambda p, f: p.update(phases=[x for x in p["phases"] if x["id"] != "readiness"]), 1,
      "needs a director readiness phase"),
@@ -544,6 +562,58 @@ def lib_mutations():
     ]
 
 
+def mem_mutations():
+    def mm(d, name):
+        return os.path.join(d, "agents", "memory", name)
+
+    def edit(path, old, new):
+        t = open(path, encoding="utf-8").read()
+        open(path, "w", encoding="utf-8").write(t.replace(old, new, 1))
+
+    def smap(d, fn):
+        p = os.path.join(d, "registry", "skill-map.json")
+        m = json.load(open(p, encoding="utf-8"))
+        fn(m)
+        json.dump(m, open(p, "w", encoding="utf-8"))
+    return [
+        ("memory: the real agent memory and skill map are valid", lambda d: None, None),
+        ("memory: a role file without a memory file", lambda d: os.remove(mm(d, "visual-analyst.md")),
+         "library/agents/visual-analyst.md has no memory file"),
+        ("memory: a memory file without lessons", lambda d: edit(mm(d, "design-engineer.md"), "## Lessons", "## Notes"),
+         "section '## Lessons' is missing"),
+        ("memory: an undated lesson", lambda d: edit(mm(d, "design-director.md"), "## Lessons\n\n",
+                                                     "## Lessons\n\n- Always use more glass.\n"),
+         "lesson without a date"),
+        ("memory: a memory file for a role that does not exist", lambda d: open(mm(d, "ghost.md"), "w").write("x"),
+         "memory/ghost.md has no role file"),
+        ("skill map: a registry skill has no entry",
+         lambda d: smap(d, lambda m: m.update(skills=[s for s in m["skills"] if s["skill"] != "gsap-core"])),
+         "skill-map.json: no entry for gsap-core"),
+        ("skill map: a plugin skill has no entry",
+         lambda d: smap(d, lambda m: m.update(skills=[s for s in m["skills"] if s["skill"] != "design:design-critique"])),
+         "skill-map.json: no entry for design:design-critique"),
+        ("skill map: an unknown kind of design", lambda d: smap(d, lambda m: m["skills"][0]["good_for"].append("poster")),
+         "unknown kind 'poster'"),
+    ]
+
+
+def run_mem_case(mutate):
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, os.path.dirname(VERIFY))
+    import verify
+    tmp = tempfile.mkdtemp(prefix="olympus-mem-")
+    try:
+        for sub in ("agents", "registry"):
+            shutil.copytree(os.path.join(ROOT, "library", sub), os.path.join(tmp, sub))
+        mutate(tmp)
+        reg = json.load(open(os.path.join(tmp, "registry", "skills.registry.json"), encoding="utf-8"))
+        verify.bad.clear()
+        verify.check_memory_and_map(reg, lib=tmp, run_hook=False)
+        return list(verify.bad)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def run_lib_case(mutate):
     sys.dont_write_bytecode = True
     sys.path.insert(0, os.path.dirname(VERIFY))
@@ -680,7 +750,23 @@ def main(argv):
         if verbose or not ok:
             for b in found:
                 print("        FAIL  " + b)
-    total = len(CASES) + len(libs) + len(wts) + len(starters)
+    mems = mem_mutations()
+    for name, mutate, needle in mems:
+        found = run_mem_case(mutate)
+        ok = (not found) if needle is None else any(needle in b for b in found)
+        failed += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} {'clean' if not found else str(len(found)) + ' finding(s)'}  {name}")
+        if verbose or not ok:
+            for b in found:
+                print("        FAIL  " + b)
+    hook = subprocess.run([sys.executable, os.path.join(ROOT, "library", "tools", "readiness_hook.py"), "--selftest"],
+                          capture_output=True, text=True, encoding="utf-8", errors="replace")
+    ok = hook.returncode == 0
+    failed += not ok
+    print(f"{'ok  ' if ok else 'FAIL'} readiness hook: {hook.stdout.strip().splitlines()[-1] if hook.stdout.strip() else 'no output'}")
+    if verbose or not ok:
+        print("        " + (hook.stdout + hook.stderr).strip().replace("\n", "\n        "))
+    total = len(CASES) + len(libs) + len(wts) + len(starters) + len(mems) + 1
     print(f"\n{total - failed}/{total} cases as expected")
     return 1 if failed else 0
 

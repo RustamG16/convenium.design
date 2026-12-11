@@ -1,0 +1,1654 @@
+{
+ "schema": "convenium.skill-map/1",
+ "note": "Source of library/registry/SKILL-MAP.md (python library/tools/project.py digest). One entry per registry skill and per external plugin skill; verify.py fails when one is missing. Edit here, then regenerate.",
+ "kinds": [
+  "cinematic-site",
+  "offer-page",
+  "app-ui",
+  "dashboard",
+  "brand",
+  "mascot",
+  "video",
+  "motion"
+ ],
+ "skills": [
+  {
+   "skill": "apple-design",
+   "source": "library",
+   "category": "01-design-direction",
+   "phase": "direct",
+   "produces": "Applies Apple-inspired purpose, agency, familiarity, simplicity, typography, material restraint, and fluid interaction principles to the cross-platform desktop ",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "app-ui",
+    "dashboard"
+   ],
+   "not_for": "pure implementation or media generation",
+   "agents": []
+  },
+  {
+   "skill": "awwwards-web-design",
+   "source": "library",
+   "category": "01-design-direction",
+   "phase": "build",
+   "produces": "Adds premium editorial craft after hierarchy is stable",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "app-ui",
+    "dashboard"
+   ],
+   "not_for": "pure implementation or media generation",
+   "agents": [
+    "design-director"
+   ]
+  },
+  {
+   "skill": "better-colors",
+   "source": "library",
+   "category": "01-design-direction",
+   "phase": "build",
+   "produces": "Build and check a colour system: palettes, tokens, contrast",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "app-ui",
+    "dashboard"
+   ],
+   "not_for": "pure implementation or media generation",
+   "agents": []
+  },
+  {
+   "skill": "better-interface",
+   "source": "library",
+   "category": "01-design-direction",
+   "phase": "verify",
+   "produces": "Combines all of the `better-*` skills into a single review across accessibility, layout, writing, typography, color and UI polish",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "app-ui",
+    "dashboard"
+   ],
+   "not_for": "pure implementation or media generation",
+   "agents": []
+  },
+  {
+   "skill": "better-layout",
+   "source": "library",
+   "category": "01-design-direction",
+   "phase": "unrouted",
+   "produces": "Helps with grouping, alignment, reading order, responsive structure and room for translated text, so a layout holds up when it is resized, translated or mirrore",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "app-ui",
+    "dashboard"
+   ],
+   "not_for": "pure implementation or media generation",
+   "agents": []
+  },
+  {
+   "skill": "better-typography",
+   "source": "library",
+   "category": "01-design-direction",
+   "phase": "build",
+   "produces": "Set and review type: scale, spacing, wrapping, features",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "app-ui",
+    "dashboard"
+   ],
+   "not_for": "pure implementation or media generation",
+   "agents": []
+  },
+  {
+   "skill": "better-ui",
+   "source": "library",
+   "category": "01-design-direction",
+   "phase": "unrouted",
+   "produces": "Polishes the surfaces, icons and motion in your project with exact values for border radius, optical alignment, shadows, icon states and animation",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "app-ui",
+    "dashboard"
+   ],
+   "not_for": "pure implementation or media generation",
+   "agents": []
+  },
+  {
+   "skill": "concept-studio",
+   "source": "library",
+   "category": "01-design-direction",
+   "phase": "direct",
+   "produces": "Produce the one website redesign direction the approved brief specifies — in full: layout, typography, media, motion, mobile behavior, asset needs, and risk",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "app-ui",
+    "dashboard"
+   ],
+   "not_for": "pure implementation or media generation",
+   "agents": [
+    "design-director"
+   ]
+  },
+  {
+   "skill": "convenium-design-style-picker",
+   "source": "library",
+   "category": "01-design-direction",
+   "phase": "direct",
+   "produces": "Path B of the taste-profile system",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "app-ui",
+    "dashboard"
+   ],
+   "not_for": "pure implementation or media generation",
+   "agents": [
+    "brand-strategist"
+   ]
+  },
+  {
+   "skill": "convenium-design-taste-interview",
+   "source": "library",
+   "category": "01-design-direction",
+   "phase": "direct",
+   "produces": "Path A of the taste-profile system",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "app-ui",
+    "dashboard"
+   ],
+   "not_for": "pure implementation or media generation",
+   "agents": [
+    "brand-strategist"
+   ]
+  },
+  {
+   "skill": "emil-design-eng",
+   "source": "library",
+   "category": "01-design-direction",
+   "phase": "build",
+   "produces": "component polish, easing and interaction details",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "app-ui",
+    "dashboard",
+    "motion"
+   ],
+   "not_for": "brand and media work",
+   "agents": [
+    "design-engineer"
+   ]
+  },
+  {
+   "skill": "ethical-gamification-systems",
+   "source": "library",
+   "category": "01-design-direction",
+   "phase": "unrouted",
+   "produces": "Design non-coercive gamification: mission loops, mastery-based progress, utility rewards, bounded token/credit spend, truthful status labels (verified, user-rep",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "app-ui",
+    "dashboard"
+   ],
+   "not_for": "pure implementation or media generation",
+   "agents": []
+  },
+  {
+   "skill": "impeccable",
+   "source": "library",
+   "category": "01-design-direction",
+   "phase": "build",
+   "produces": "a quality bar for any interface: hierarchy, type, colour, anti-patterns",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "app-ui",
+    "dashboard"
+   ],
+   "not_for": "brand marks and video",
+   "agents": [
+    "design-director",
+    "design-engineer"
+   ]
+  },
+  {
+   "skill": "octalysis-gamification",
+   "source": "library",
+   "category": "01-design-direction",
+   "phase": "unrouted",
+   "produces": "Analyse or design motivation with Yu-kai Chou's Octalysis Framework: 8 core drives, white vs black hat, player lifecycle and player types (levels 1-3)",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "app-ui",
+    "dashboard"
+   ],
+   "not_for": "pure implementation or media generation",
+   "agents": []
+  },
+  {
+   "skill": "olympus-design-director",
+   "source": "library",
+   "category": "01-design-direction",
+   "phase": "always",
+   "produces": "Orchestrate an evidence-based redesign through intake, audit, one direction resolved at intake, human approval, asset planning, implementation, analytics, and b",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "app-ui",
+    "dashboard"
+   ],
+   "not_for": "pure implementation or media generation",
+   "agents": [
+    "design-director"
+   ]
+  },
+  {
+   "skill": "reference-deconstruction",
+   "source": "library",
+   "category": "01-design-direction",
+   "phase": "diagnose",
+   "produces": "Extracts transferable visual logic without copying expression",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "app-ui",
+    "dashboard"
+   ],
+   "not_for": "pure implementation or media generation",
+   "agents": [
+    "brand-strategist",
+    "design-director",
+    "visual-analyst"
+   ]
+  },
+  {
+   "skill": "taste-skill",
+   "source": "library",
+   "category": "01-design-direction",
+   "phase": "build",
+   "produces": "Anti-slop frontend build for company, product, shop, SaaS and game sites: plain copy, one system, one section per screen, real photographs and product UI, a dea",
+   "good_for": [
+    "offer-page",
+    "app-ui"
+   ],
+   "not_for": "cinematic award sites; its one-section-per-screen rule flattens a pinned story",
+   "agents": []
+  },
+  {
+   "skill": "ui-ux",
+   "source": "library",
+   "category": "01-design-direction",
+   "phase": "diagnose",
+   "produces": "Establishes product cognition, task journeys, progressive disclosure, recovery states, mobile priorities, and frontend governance",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "app-ui",
+    "dashboard"
+   ],
+   "not_for": "pure implementation or media generation",
+   "agents": []
+  },
+  {
+   "skill": "gamified-ui",
+   "source": "library",
+   "category": "02-web-build",
+   "phase": "unrouted",
+   "produces": "Design and build gamified web/app UI - XP and levels, streaks, achievements, progress, quests, leaderboards, celebration tiers - with every number committed to ",
+   "good_for": [
+    "app-ui",
+    "offer-page",
+    "cinematic-site"
+   ],
+   "not_for": "brand or media work with no interface",
+   "agents": []
+  },
+  {
+   "skill": "garden-web-design-engineer",
+   "source": "library",
+   "category": "02-web-build",
+   "phase": "unrouted",
+   "produces": "Build or redesign polished browser-rendered visual artifacts with HTML/CSS/JavaScript/React: pages, dashboards, prototypes, slide decks, animations, UI mockups,",
+   "good_for": [
+    "app-ui",
+    "offer-page",
+    "cinematic-site"
+   ],
+   "not_for": "brand or media work with no interface",
+   "agents": []
+  },
+  {
+   "skill": "gesture-patterns",
+   "source": "library",
+   "category": "02-web-build",
+   "phase": "unrouted",
+   "produces": "Design gesture interactions for touch and pointer — swipe, drag, long-press, and their discoverability",
+   "good_for": [
+    "app-ui",
+    "offer-page",
+    "cinematic-site"
+   ],
+   "not_for": "brand or media work with no interface",
+   "agents": []
+  },
+  {
+   "skill": "mobile-app-shell",
+   "source": "library",
+   "category": "02-web-build",
+   "phase": "build",
+   "produces": "Rebuild a site's phone experience when mobile pages are too long, unoptimized or below current standards",
+   "good_for": [
+    "app-ui"
+   ],
+   "not_for": "marketing and cinematic sites",
+   "agents": [
+    "fleet-measurer"
+   ]
+  },
+  {
+   "skill": "mobile-ios-design",
+   "source": "library",
+   "category": "02-web-build",
+   "phase": "unrouted",
+   "produces": "Master iOS Human Interface Guidelines and SwiftUI patterns for building native iOS apps",
+   "good_for": [
+    "app-ui",
+    "offer-page",
+    "cinematic-site"
+   ],
+   "not_for": "brand or media work with no interface",
+   "agents": []
+  },
+  {
+   "skill": "mobile-web-app",
+   "source": "library",
+   "category": "02-web-build",
+   "phase": "build",
+   "produces": "Compose a page phone-first at 390 px and build it as a home-screen web app",
+   "good_for": [
+    "app-ui",
+    "offer-page",
+    "cinematic-site"
+   ],
+   "not_for": "video and brand work",
+   "agents": [
+    "design-engineer"
+   ]
+  },
+  {
+   "skill": "pick-ui-library",
+   "source": "library",
+   "category": "02-web-build",
+   "phase": "unrouted",
+   "produces": "Pick the right library for a given frontend task from a curated, opinionated list — numbers, OTP inputs, charts, command menus, virtualization, drag and drop, t",
+   "good_for": [
+    "app-ui",
+    "offer-page",
+    "cinematic-site"
+   ],
+   "not_for": "brand or media work with no interface",
+   "agents": []
+  },
+  {
+   "skill": "prototype",
+   "source": "library",
+   "category": "02-web-build",
+   "phase": "unrouted",
+   "produces": "Build multiple genuinely different versions of a UI piece you describe, rendered behind a visual picker so you can flip through them live and promote the one th",
+   "good_for": [
+    "app-ui",
+    "offer-page",
+    "cinematic-site"
+   ],
+   "not_for": "brand or media work with no interface",
+   "agents": []
+  },
+  {
+   "skill": "responsive-design",
+   "source": "library",
+   "category": "02-web-build",
+   "phase": "unrouted",
+   "produces": "Implement modern responsive layouts using container queries, fluid typography, CSS Grid, and mobile-first breakpoint strategies",
+   "good_for": [
+    "app-ui",
+    "offer-page",
+    "cinematic-site"
+   ],
+   "not_for": "brand or media work with no interface",
+   "agents": []
+  },
+  {
+   "skill": "site-architecture",
+   "source": "library",
+   "category": "02-web-build",
+   "phase": "diagnose",
+   "produces": "Plan the page/route hierarchy, navigation model, URL structure, and internal linking so the redesign has a defensible information architecture before layout",
+   "good_for": [
+    "app-ui",
+    "offer-page",
+    "cinematic-site"
+   ],
+   "not_for": "brand or media work with no interface",
+   "agents": []
+  },
+  {
+   "skill": "animate",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "build",
+   "produces": "Build an animation from scratch, making the decisions in the order that determines whether it feels right — should it animate at all, what purpose, which tool, ",
+   "good_for": [
+    "cinematic-site",
+    "motion"
+   ],
+   "not_for": "static documents and plain app UI that does not need motion",
+   "agents": []
+  },
+  {
+   "skill": "animation-vocabulary",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "unrouted",
+   "produces": "Reverse-lookup glossary that turns a vague description of a web animation or motion effect into its exact term (\"the bouncy thing when a popover opens\" → Pop in",
+   "good_for": [
+    "cinematic-site",
+    "motion"
+   ],
+   "not_for": "static documents and plain app UI that does not need motion",
+   "agents": []
+  },
+  {
+   "skill": "cinematic-gsap-lenis-motion-system",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "build",
+   "produces": "Create premium cinematic web motion with GSAP, ScrollTrigger and Lenis smooth scroll",
+   "good_for": [
+    "cinematic-site",
+    "motion"
+   ],
+   "not_for": "static documents and plain app UI that does not need motion",
+   "agents": []
+  },
+  {
+   "skill": "cinematic-scroll-storytelling",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "unrouted",
+   "produces": "Create cinematic scroll-driven landing pages with Lenis smooth scrolling, GSAP ScrollTrigger, scroll-linked progression, staggered text reveals, sticky card sta",
+   "good_for": [
+    "cinematic-site",
+    "motion"
+   ],
+   "not_for": "static documents and plain app UI that does not need motion",
+   "agents": []
+  },
+  {
+   "skill": "find-animation-opportunities",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "unrouted",
+   "produces": "Search a codebase or UI for places that don't animate but should, and reject everything that shouldn't",
+   "good_for": [
+    "cinematic-site",
+    "motion"
+   ],
+   "not_for": "static documents and plain app UI that does not need motion",
+   "agents": []
+  },
+  {
+   "skill": "game-feel",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "unrouted",
+   "produces": "Add juice: layered, transient feedback (pop, shake, flash, number pop) scaled by small/medium/large importance tiers",
+   "good_for": [
+    "cinematic-site",
+    "motion"
+   ],
+   "not_for": "static documents and plain app UI that does not need motion",
+   "agents": []
+  },
+  {
+   "skill": "gsap-core",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "prepare",
+   "produces": "Adds responsive, reduced-motion-aware tweens",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "motion"
+   ],
+   "not_for": "static documents and plain app UI that does not need motion",
+   "agents": [
+    "design-engineer"
+   ]
+  },
+  {
+   "skill": "gsap-frameworks",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "build",
+   "produces": "Scopes Vue, Nuxt, Svelte, and SvelteKit animation lifecycle",
+   "good_for": [
+    "cinematic-site",
+    "motion"
+   ],
+   "not_for": "static documents and plain app UI that does not need motion",
+   "agents": []
+  },
+  {
+   "skill": "gsap-performance",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "verify",
+   "produces": "60 fps animation budgets",
+   "good_for": [
+    "cinematic-site",
+    "motion"
+   ],
+   "not_for": "static documents and plain app UI that does not need motion",
+   "agents": [
+    "design-engineer"
+   ]
+  },
+  {
+   "skill": "gsap-plugins",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "prepare",
+   "produces": "Routes approved plugin use such as Flip, Draggable, or SplitText",
+   "good_for": [
+    "cinematic-site",
+    "motion"
+   ],
+   "not_for": "static documents and plain app UI that does not need motion",
+   "agents": []
+  },
+  {
+   "skill": "gsap-react",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "build",
+   "produces": "GSAP inside React with useGSAP and cleanup",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "app-ui",
+    "motion"
+   ],
+   "not_for": "static documents and plain app UI that does not need motion",
+   "agents": [
+    "design-engineer"
+   ]
+  },
+  {
+   "skill": "gsap-scrolltrigger",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "prepare",
+   "produces": "pinned, scrubbed scroll chapters and reveals",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "motion"
+   ],
+   "not_for": "static documents and plain app UI that does not need motion",
+   "agents": [
+    "design-engineer"
+   ]
+  },
+  {
+   "skill": "gsap-timeline",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "prepare",
+   "produces": "sequenced load and chapter timelines",
+   "good_for": [
+    "cinematic-site",
+    "motion"
+   ],
+   "not_for": "static documents and plain app UI that does not need motion",
+   "agents": [
+    "design-engineer"
+   ]
+  },
+  {
+   "skill": "gsap-utils",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "prepare",
+   "produces": "Official GSAP skill for gsap.utils — clamp, mapRange, normalize, interpolate, random, snap, toArray, wrap, pipe",
+   "good_for": [
+    "cinematic-site",
+    "motion"
+   ],
+   "not_for": "static documents and plain app UI that does not need motion",
+   "agents": []
+  },
+  {
+   "skill": "improve-animations",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "unrouted",
+   "produces": "Survey a codebase's animation and motion code as a senior motion advisor, then produce a prioritized audit and self-contained implementation plans for other age",
+   "good_for": [
+    "cinematic-site",
+    "motion"
+   ],
+   "not_for": "static documents and plain app UI that does not need motion",
+   "agents": []
+  },
+  {
+   "skill": "remotion-best-practices",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "build",
+   "produces": "Router for Remotion skills: pick create, markup or render",
+   "good_for": [
+    "video",
+    "motion"
+   ],
+   "not_for": "live web pages; it renders video files",
+   "agents": []
+  },
+  {
+   "skill": "remotion-captions",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "unrouted",
+   "produces": "Transcribing, displaying and animating captions",
+   "good_for": [
+    "video",
+    "motion"
+   ],
+   "not_for": "live web pages; it renders video files",
+   "agents": []
+  },
+  {
+   "skill": "remotion-create",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "build",
+   "produces": "Create a new Remotion video project",
+   "good_for": [
+    "video",
+    "motion"
+   ],
+   "not_for": "live web pages; it renders video files",
+   "agents": []
+  },
+  {
+   "skill": "remotion-docs",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "unrouted",
+   "produces": "Search Remotion documentation",
+   "good_for": [
+    "video",
+    "motion"
+   ],
+   "not_for": "live web pages; it renders video files",
+   "agents": []
+  },
+  {
+   "skill": "remotion-interactivity",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "unrouted",
+   "produces": "Structure Remotion markup for interactivity",
+   "good_for": [
+    "video",
+    "motion"
+   ],
+   "not_for": "live web pages; it renders video files",
+   "agents": []
+  },
+  {
+   "skill": "remotion-maps",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "unrouted",
+   "produces": "Remotion Map animation knowledge",
+   "good_for": [
+    "video",
+    "motion"
+   ],
+   "not_for": "live web pages; it renders video files",
+   "agents": []
+  },
+  {
+   "skill": "remotion-markup",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "build",
+   "produces": "Remotion content, animation and effects practices",
+   "good_for": [
+    "video",
+    "motion"
+   ],
+   "not_for": "live web pages; it renders video files",
+   "agents": []
+  },
+  {
+   "skill": "remotion-multimedia",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "unrouted",
+   "produces": "Interacting with Mediabunny",
+   "good_for": [
+    "video",
+    "motion"
+   ],
+   "not_for": "live web pages; it renders video files",
+   "agents": []
+  },
+  {
+   "skill": "remotion-render",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "build",
+   "produces": "Render and export a Remotion video",
+   "good_for": [
+    "video",
+    "motion"
+   ],
+   "not_for": "live web pages; it renders video files",
+   "agents": []
+  },
+  {
+   "skill": "remotion-saas",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "unrouted",
+   "produces": "Build an app with Remotion",
+   "good_for": [
+    "video",
+    "motion"
+   ],
+   "not_for": "live web pages; it renders video files",
+   "agents": []
+  },
+  {
+   "skill": "remotion-studio",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "unrouted",
+   "produces": "Preview a Remotion video",
+   "good_for": [
+    "video",
+    "motion"
+   ],
+   "not_for": "live web pages; it renders video files",
+   "agents": []
+  },
+  {
+   "skill": "remotion-upgrade",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "unrouted",
+   "produces": "Upgrade Remotion, and related packages",
+   "good_for": [
+    "video",
+    "motion"
+   ],
+   "not_for": "live web pages; it renders video files",
+   "agents": []
+  },
+  {
+   "skill": "review-animations",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "unrouted",
+   "produces": "Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy",
+   "good_for": [
+    "cinematic-site",
+    "motion"
+   ],
+   "not_for": "static documents and plain app UI that does not need motion",
+   "agents": []
+  },
+  {
+   "skill": "scroll-scrubbed-visual-sequence",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "build",
+   "produces": "Build reversible scroll-controlled visual transformations with a pinned or sticky stage, normalized progress, and video, image-sequence, canvas, SVG, or DOM ren",
+   "good_for": [
+    "cinematic-site",
+    "motion"
+   ],
+   "not_for": "static documents and plain app UI that does not need motion",
+   "agents": []
+  },
+  {
+   "skill": "threejs-build",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "build",
+   "produces": "Implement an approved Three.js scene with phone GPU budgets and fallbacks",
+   "good_for": [
+    "cinematic-site",
+    "motion"
+   ],
+   "not_for": "offer pages and app UI where 3D adds nothing",
+   "agents": [
+    "design-engineer"
+   ]
+  },
+  {
+   "skill": "video",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "prepare",
+   "produces": "video loops and clips from approved stills",
+   "good_for": [
+    "video",
+    "cinematic-site",
+    "mascot"
+   ],
+   "not_for": "interface code",
+   "agents": [
+    "asset-producer"
+   ]
+  },
+  {
+   "skill": "webgl-experience",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "prepare",
+   "produces": "Tests whether 3D has communication value and specifies a bounded fallback",
+   "good_for": [
+    "cinematic-site",
+    "motion"
+   ],
+   "not_for": "offer pages and plain app UI",
+   "agents": [
+    "design-director"
+   ]
+  },
+  {
+   "skill": "asset-director",
+   "source": "library",
+   "category": "04-media-generation",
+   "phase": "prepare",
+   "produces": "the asset manifest: what media, from where, rights and fallbacks",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "brand",
+    "video"
+   ],
+   "not_for": "making the media itself",
+   "agents": [
+    "asset-producer",
+    "design-director"
+   ]
+  },
+  {
+   "skill": "brand-identity-studio",
+   "source": "library",
+   "category": "04-media-generation",
+   "phase": "prepare",
+   "produces": "logo, mark and mascot options rendered with image tools",
+   "good_for": [
+    "brand",
+    "mascot"
+   ],
+   "not_for": "page layout; never hand-coded SVG concepts",
+   "agents": [
+    "asset-producer"
+   ]
+  },
+  {
+   "skill": "garden-gpt-image-2",
+   "source": "library",
+   "category": "04-media-generation",
+   "phase": "unrouted",
+   "produces": "面向 GPT Image 2 的图像生成 / 编辑技能。可在 3 种环境下使用：(A) Garden 本地模式，通过 OpenAI 兼容接口直接出图并落盘；(B) Host-Native 模式，把本 Skill 当作提示词工程指引，把渲染好的 prompt 交给宿主 Agent 自带的图像工具出图；(C) Adviso",
+   "good_for": [
+    "brand",
+    "mascot",
+    "video"
+   ],
+   "not_for": "interface code; layout decisions",
+   "agents": []
+  },
+  {
+   "skill": "higgsfield-brandkit",
+   "source": "library",
+   "category": "04-media-generation",
+   "phase": "prepare",
+   "produces": "Brand-kit mockups through Higgsfield: logo, packaging, signage, merch, social graphics",
+   "good_for": [
+    "video",
+    "brand",
+    "mascot",
+    "cinematic-site"
+   ],
+   "not_for": "interface code; layout decisions",
+   "agents": []
+  },
+  {
+   "skill": "higgsfield-generate",
+   "source": "library",
+   "category": "04-media-generation",
+   "phase": "unrouted",
+   "produces": "Generate images/videos/3D assets/audio via Higgsfield AI",
+   "good_for": [
+    "video",
+    "brand",
+    "mascot",
+    "cinematic-site"
+   ],
+   "not_for": "interface code; layout decisions",
+   "agents": []
+  },
+  {
+   "skill": "higgsfield-marketplace-cards",
+   "source": "library",
+   "category": "04-media-generation",
+   "phase": "unrouted",
+   "produces": "Generate marketplace product image cards through Higgsfield: compliant main image, secondary product images, and A+ style content modules",
+   "good_for": [
+    "video",
+    "brand",
+    "mascot",
+    "cinematic-site"
+   ],
+   "not_for": "interface code; layout decisions",
+   "agents": []
+  },
+  {
+   "skill": "higgsfield-product-photoshoot",
+   "source": "library",
+   "category": "04-media-generation",
+   "phase": "prepare",
+   "produces": "Product and brand stills through Higgsfield (GPT Image 2)",
+   "good_for": [
+    "video",
+    "brand",
+    "mascot",
+    "cinematic-site"
+   ],
+   "not_for": "interface code; layout decisions",
+   "agents": []
+  },
+  {
+   "skill": "higgsfield-soul-id",
+   "source": "library",
+   "category": "04-media-generation",
+   "phase": "unrouted",
+   "produces": "Train a Soul Character — a personalized model on a person's face that Higgsfield uses for identity-faithful image and video generation",
+   "good_for": [
+    "video",
+    "brand",
+    "mascot",
+    "cinematic-site"
+   ],
+   "not_for": "interface code; layout decisions",
+   "agents": []
+  },
+  {
+   "skill": "higgsfield-video-explainer",
+   "source": "library",
+   "category": "04-media-generation",
+   "phase": "unrouted",
+   "produces": "Build a complete non-photoreal narrated explainer or story video from ordered 10-second blocks: one narrator, one universal style key, one Seed Audio take and o",
+   "good_for": [
+    "video",
+    "brand",
+    "mascot",
+    "cinematic-site"
+   ],
+   "not_for": "interface code; layout decisions",
+   "agents": []
+  },
+  {
+   "skill": "higgsfield-websites",
+   "source": "library",
+   "category": "04-media-generation",
+   "phase": "unrouted",
+   "produces": "Build, edit, and deploy full-stack websites, apps and games via the Higgsfield CLI (`higgsfield website …`)",
+   "good_for": [
+    "video",
+    "brand",
+    "mascot",
+    "cinematic-site"
+   ],
+   "not_for": "interface code; layout decisions",
+   "agents": []
+  },
+  {
+   "skill": "higgsfield-youtube-thumbnail",
+   "source": "library",
+   "category": "04-media-generation",
+   "phase": "unrouted",
+   "produces": "Create high-click-through YouTube thumbnails and vertical video covers through the Higgsfield CLI",
+   "good_for": [
+    "video",
+    "brand",
+    "mascot",
+    "cinematic-site"
+   ],
+   "not_for": "interface code; layout decisions",
+   "agents": []
+  },
+  {
+   "skill": "image",
+   "source": "library",
+   "category": "04-media-generation",
+   "phase": "unrouted",
+   "produces": "generated and edited images",
+   "good_for": [
+    "brand",
+    "mascot",
+    "cinematic-site"
+   ],
+   "not_for": "interface code",
+   "agents": [
+    "asset-producer"
+   ]
+  },
+  {
+   "skill": "better-writing",
+   "source": "library",
+   "category": "05-content-copy",
+   "phase": "unrouted",
+   "produces": "Writes and reviews your interface copy, from labels and errors to empty states and confirmations, so it matches your product's voice and tells people what to do",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "app-ui"
+   ],
+   "not_for": "visual design decisions",
+   "agents": []
+  },
+  {
+   "skill": "copy-editing",
+   "source": "library",
+   "category": "05-content-copy",
+   "phase": "verify",
+   "produces": "Edit implemented interface copy in focused passes (clarity, concision, consistency, voice) without changing the approved message",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "app-ui"
+   ],
+   "not_for": "visual design decisions",
+   "agents": []
+  },
+  {
+   "skill": "copywriting",
+   "source": "library",
+   "category": "05-content-copy",
+   "phase": "build",
+   "produces": "Write the interface's copy against the approved direction and primary action - headline, subheads, body, CTAs, and empty/error/loading-state text",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "app-ui"
+   ],
+   "not_for": "visual design decisions",
+   "agents": []
+  },
+  {
+   "skill": "domain-and-hosting-plan",
+   "source": "library",
+   "category": "06-ops-security",
+   "phase": "unrouted",
+   "produces": "Check and secure a domain through the GoDaddy connector (availability, cart guidance, owner-only purchase) and size hosting - static shell, backend, database, o",
+   "good_for": [],
+   "not_for": "design decisions of any kind",
+   "agents": []
+  },
+  {
+   "skill": "implementing-secret-scanning-with-gitleaks",
+   "source": "library",
+   "category": "06-ops-security",
+   "phase": "unrouted",
+   "produces": "Gitleaks secret scanning: full-history scans, pre-commit hooks, CI integration, custom rules, baselines and the rotate-then-clean remediation flow",
+   "good_for": [],
+   "not_for": "design decisions of any kind",
+   "agents": []
+  },
+  {
+   "skill": "open-sourcing",
+   "source": "library",
+   "category": "06-ops-security",
+   "phase": "unrouted",
+   "produces": "Trail of Bits release-readiness workflow: full-history secret scanning before anything else, licensing, docs, and GitHub Actions hardening (SHA-pinned actions, ",
+   "good_for": [],
+   "not_for": "design decisions of any kind",
+   "agents": []
+  },
+  {
+   "skill": "static-site-apache-deploy",
+   "source": "library",
+   "category": "06-ops-security",
+   "phase": "unrouted",
+   "produces": "Deploy a static site to Apache/cPanel (GoDaddy): security audit, root-served build, .htaccess (redirects, HTTPS gate, headers, Report-Only CSP, caching, compres",
+   "good_for": [],
+   "not_for": "design decisions of any kind",
+   "agents": []
+  },
+  {
+   "skill": "competitor-profiling",
+   "source": "library",
+   "category": "07-research-intel",
+   "phase": "diagnose",
+   "produces": "Profile a business's competitors from their URLs — offer, positioning, pricing, and how they present themselves visually — so the brand can stand apart",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "brand"
+   ],
+   "not_for": "making the design itself",
+   "agents": [
+    "brand-strategist"
+   ]
+  },
+  {
+   "skill": "customer-research",
+   "source": "library",
+   "category": "07-research-intel",
+   "phase": "diagnose",
+   "produces": "Synthesise existing customer evidence (interviews, tickets, reviews, surveys) into the user, their primary task, and their language, to ground the brief",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "brand"
+   ],
+   "not_for": "making the design itself",
+   "agents": [
+    "brand-strategist"
+   ]
+  },
+  {
+   "skill": "design-analytics",
+   "source": "library",
+   "category": "07-research-intel",
+   "phase": "verify",
+   "produces": "Connects design hypotheses to a minimal event contract",
+   "good_for": [
+    "dashboard",
+    "offer-page"
+   ],
+   "not_for": "making the design",
+   "agents": [
+    "analytics-specialist",
+    "design-director"
+   ]
+  },
+  {
+   "skill": "product-marketing",
+   "source": "library",
+   "category": "07-research-intel",
+   "phase": "diagnose",
+   "produces": "Structure a business's offer, audience, ICP and positioning into a reusable context the Brand DNA is built on",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "brand"
+   ],
+   "not_for": "making the design itself",
+   "agents": [
+    "brand-strategist"
+   ]
+  },
+  {
+   "skill": "ux-evidence-audit",
+   "source": "library",
+   "category": "07-research-intel",
+   "phase": "diagnose",
+   "produces": "Diagnoses source, browser, responsive, accessibility, and content evidence",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "brand"
+   ],
+   "not_for": "making the design itself",
+   "agents": [
+    "design-director",
+    "visual-analyst"
+   ]
+  },
+  {
+   "skill": "award-rubric",
+   "source": "library",
+   "category": "08-qa-review",
+   "phase": "direct",
+   "produces": "Independently critique and score the single frozen website direction against an approved brief using design, usability, creativity, content, and delivery-risk e",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "app-ui",
+    "dashboard"
+   ],
+   "not_for": "producing a first design; it reviews existing work",
+   "agents": [
+    "design-director",
+    "independent-critic"
+   ]
+  },
+  {
+   "skill": "better-accessibility",
+   "source": "library",
+   "category": "08-qa-review",
+   "phase": "unrouted",
+   "produces": "Reviews and fixes keyboard and focus behavior, ARIA, accessible names, forms, screen-reader announcements, motion and zoom in your project against WCAG 2.2",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "app-ui",
+    "dashboard"
+   ],
+   "not_for": "producing a first design; it reviews existing work",
+   "agents": []
+  },
+  {
+   "skill": "interface-review",
+   "source": "library",
+   "category": "08-qa-review",
+   "phase": "unrouted",
+   "produces": "Reviews a branch, pull request or uncommitted change for the interface problems it introduced or regressed, across accessibility, layout, writing, typography, c",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "app-ui",
+    "dashboard"
+   ],
+   "not_for": "producing a first design; it reviews existing work",
+   "agents": []
+  },
+  {
+   "skill": "superpowers-receiving-code-review",
+   "source": "library",
+   "category": "08-qa-review",
+   "phase": "unrouted",
+   "produces": "Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical ",
+   "good_for": [],
+   "not_for": "design decisions; process discipline for any build",
+   "agents": []
+  },
+  {
+   "skill": "superpowers-requesting-code-review",
+   "source": "library",
+   "category": "08-qa-review",
+   "phase": "unrouted",
+   "produces": "Use when completing tasks, implementing major features, or before merging to verify work meets requirements",
+   "good_for": [],
+   "not_for": "design decisions; process discipline for any build",
+   "agents": []
+  },
+  {
+   "skill": "visual-qa",
+   "source": "library",
+   "category": "08-qa-review",
+   "phase": "verify",
+   "produces": "Verify an implemented website redesign against the approved direction using browser screenshots, responsive and interaction states, accessibility basics, reduce",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "app-ui",
+    "dashboard"
+   ],
+   "not_for": "producing a first design; it reviews existing work",
+   "agents": [
+    "design-director",
+    "independent-critic"
+   ]
+  },
+  {
+   "skill": "project-scaffold",
+   "source": "library",
+   "category": "09-engineering-workflow",
+   "phase": "unrouted",
+   "produces": "Use at the start of any new project or major feature, before writing implementation code",
+   "good_for": [],
+   "not_for": "design decisions; process discipline for any build",
+   "agents": []
+  },
+  {
+   "skill": "superpowers-brainstorming",
+   "source": "library",
+   "category": "09-engineering-workflow",
+   "phase": "unrouted",
+   "produces": "You MUST use this before any creative work - creating features, building components, adding functionality, or modifying behavior",
+   "good_for": [],
+   "not_for": "design decisions; process discipline for any build",
+   "agents": []
+  },
+  {
+   "skill": "superpowers-dispatching-parallel-agents",
+   "source": "library",
+   "category": "09-engineering-workflow",
+   "phase": "unrouted",
+   "produces": "Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies",
+   "good_for": [],
+   "not_for": "design decisions; process discipline for any build",
+   "agents": []
+  },
+  {
+   "skill": "superpowers-executing-plans",
+   "source": "library",
+   "category": "09-engineering-workflow",
+   "phase": "unrouted",
+   "produces": "Use when you have a written implementation plan to execute in a separate session with review checkpoints",
+   "good_for": [],
+   "not_for": "design decisions; process discipline for any build",
+   "agents": []
+  },
+  {
+   "skill": "superpowers-finishing-a-development-branch",
+   "source": "library",
+   "category": "09-engineering-workflow",
+   "phase": "unrouted",
+   "produces": "Use when implementation is complete, all tests pass, and you need to decide how to integrate the work",
+   "good_for": [],
+   "not_for": "design decisions; process discipline for any build",
+   "agents": []
+  },
+  {
+   "skill": "superpowers-subagent-driven-development",
+   "source": "library",
+   "category": "09-engineering-workflow",
+   "phase": "unrouted",
+   "produces": "Use when executing implementation plans with independent tasks in the current session",
+   "good_for": [],
+   "not_for": "design decisions; process discipline for any build",
+   "agents": []
+  },
+  {
+   "skill": "superpowers-systematic-debugging",
+   "source": "library",
+   "category": "09-engineering-workflow",
+   "phase": "unrouted",
+   "produces": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
+   "good_for": [],
+   "not_for": "design decisions; process discipline for any build",
+   "agents": []
+  },
+  {
+   "skill": "superpowers-test-driven-development",
+   "source": "library",
+   "category": "09-engineering-workflow",
+   "phase": "unrouted",
+   "produces": "Use when implementing any feature or bugfix, before writing implementation code",
+   "good_for": [],
+   "not_for": "design decisions; process discipline for any build",
+   "agents": []
+  },
+  {
+   "skill": "superpowers-using-git-worktrees",
+   "source": "library",
+   "category": "09-engineering-workflow",
+   "phase": "unrouted",
+   "produces": "Use when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated workspace exists via n",
+   "good_for": [],
+   "not_for": "design decisions; process discipline for any build",
+   "agents": []
+  },
+  {
+   "skill": "superpowers-using-superpowers",
+   "source": "library",
+   "category": "09-engineering-workflow",
+   "phase": "unrouted",
+   "produces": "Use when starting any conversation - establishes how to find and use skills, requiring skill invocation before ANY response including clarifying questions",
+   "good_for": [],
+   "not_for": "design decisions; process discipline for any build",
+   "agents": []
+  },
+  {
+   "skill": "superpowers-verification-before-completion",
+   "source": "library",
+   "category": "09-engineering-workflow",
+   "phase": "unrouted",
+   "produces": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output be",
+   "good_for": [],
+   "not_for": "design decisions; process discipline for any build",
+   "agents": []
+  },
+  {
+   "skill": "superpowers-writing-plans",
+   "source": "library",
+   "category": "09-engineering-workflow",
+   "phase": "unrouted",
+   "produces": "Use when you have a spec or requirements for a multi-step task, before touching code",
+   "good_for": [],
+   "not_for": "design decisions; process discipline for any build",
+   "agents": []
+  },
+  {
+   "skill": "garden-beautiful-article",
+   "source": "library",
+   "category": "10-docs-deliverables",
+   "phase": "unrouted",
+   "produces": "把用户提供的素材（网页 URL / PDF / DOCX / Markdown / 纯文本 / 截图 / 粘贴材料）编辑、设计成一篇美丽的、可离线打开和分享的**单文件 HTML 网页文章**。基于 reacticle 组件协议：不手写裸 HTML/CSS，而用语义组件 + 受主题约束的 Raw 自由层；按 sourc",
+   "good_for": [],
+   "not_for": "sites, apps and brand work",
+   "agents": []
+  },
+  {
+   "skill": "garden-web-video-presentation",
+   "source": "library",
+   "category": "10-docs-deliverables",
+   "phase": "unrouted",
+   "produces": "把一篇文章或口播稿，做成\"看起来像视频\"的点击驱动 16:9 网页演示，可选合成口播音频。流程：原始文章 → **一次产出**口播稿 + outline 开发计划 → 用户**一次对齐** 5 件事（稿子 / outline / 主题 / 素材 / 开发模式）→ 网页开发（逐章 / 顺序 / 并行）→ 可选音频合成（p",
+   "good_for": [],
+   "not_for": "sites, apps and brand work",
+   "agents": []
+  },
+  {
+   "skill": "superpowers-writing-skills",
+   "source": "library",
+   "category": "11-meta-system",
+   "phase": "unrouted",
+   "produces": "Use when creating new skills, editing existing skills, or verifying skills work before deployment",
+   "good_for": [],
+   "not_for": "design decisions; process discipline for any build",
+   "agents": []
+  },
+  {
+   "skill": "design:accessibility-review",
+   "source": "plugin",
+   "category": "external",
+   "phase": "-",
+   "produces": "a WCAG 2.1 AA audit",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "app-ui",
+    "dashboard"
+   ],
+   "not_for": "producing a design",
+   "agents": [
+    "independent-critic"
+   ]
+  },
+  {
+   "skill": "design:design-critique",
+   "source": "plugin",
+   "category": "external",
+   "phase": "-",
+   "produces": "a structured critique of hierarchy and usability",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "app-ui",
+    "dashboard"
+   ],
+   "not_for": "producing a design",
+   "agents": [
+    "independent-critic"
+   ]
+  },
+  {
+   "skill": "design:design-handoff",
+   "source": "plugin",
+   "category": "external",
+   "phase": "-",
+   "produces": "developer handoff specs",
+   "good_for": [
+    "app-ui",
+    "dashboard"
+   ],
+   "not_for": "cinematic sites built directly in code",
+   "agents": []
+  },
+  {
+   "skill": "design:design-system",
+   "source": "plugin",
+   "category": "external",
+   "phase": "-",
+   "produces": "design-system audits and token documentation",
+   "good_for": [
+    "app-ui",
+    "dashboard",
+    "brand"
+   ],
+   "not_for": "one-off cinematic pages",
+   "agents": []
+  },
+  {
+   "skill": "design:research-synthesis",
+   "source": "plugin",
+   "category": "external",
+   "phase": "-",
+   "produces": "themes and insights from research",
+   "good_for": [
+    "app-ui",
+    "dashboard",
+    "offer-page"
+   ],
+   "not_for": "visual design",
+   "agents": []
+  },
+  {
+   "skill": "design:user-research",
+   "source": "plugin",
+   "category": "external",
+   "phase": "-",
+   "produces": "research plans and interview guides",
+   "good_for": [
+    "app-ui",
+    "dashboard"
+   ],
+   "not_for": "visual design",
+   "agents": []
+  },
+  {
+   "skill": "design:ux-copy",
+   "source": "plugin",
+   "category": "external",
+   "phase": "-",
+   "produces": "microcopy, CTAs, error and empty states",
+   "good_for": [
+    "app-ui",
+    "offer-page",
+    "dashboard"
+   ],
+   "not_for": "long-form brand copy",
+   "agents": []
+  },
+  {
+   "skill": "brightdata-plugin:competitive-intel",
+   "source": "plugin",
+   "category": "external",
+   "phase": "-",
+   "produces": "live competitor research",
+   "good_for": [
+    "offer-page",
+    "brand"
+   ],
+   "not_for": "design decisions",
+   "agents": []
+  },
+  {
+   "skill": "dataviz",
+   "source": "plugin",
+   "category": "external",
+   "phase": "-",
+   "produces": "charts, KPI tiles and dashboards that read as one system",
+   "good_for": [
+    "dashboard",
+    "app-ui"
+   ],
+   "not_for": "cinematic sites except a data-display section",
+   "agents": []
+  },
+  {
+   "skill": "seo-audit",
+   "source": "plugin",
+   "category": "external",
+   "phase": "-",
+   "produces": "an SEO audit",
+   "good_for": [
+    "offer-page",
+    "cinematic-site"
+   ],
+   "not_for": "design decisions",
+   "agents": []
+  },
+  {
+   "skill": "frontend-design:frontend-design",
+   "source": "plugin",
+   "category": "external",
+   "phase": "-",
+   "produces": "distinctive visual direction and typography that does not read as a template",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "app-ui",
+    "dashboard"
+   ],
+   "not_for": "brand marks and video",
+   "agents": [
+    "design-director",
+    "design-engineer"
+   ]
+  },
+  {
+   "skill": "web-design-pro:web-design-pro",
+   "source": "plugin",
+   "category": "external",
+   "phase": "-",
+   "produces": "an award-tier audit of a site with concrete fixes",
+   "good_for": [
+    "cinematic-site",
+    "offer-page"
+   ],
+   "not_for": "app UI internals and dashboards",
+   "agents": [
+    "independent-critic"
+   ]
+  },
+  {
+   "skill": "three-guide:three-guide",
+   "source": "plugin",
+   "category": "external",
+   "phase": "-",
+   "produces": "canvas, DPR, GLB loading and disposal patterns",
+   "good_for": [
+    "cinematic-site",
+    "motion"
+   ],
+   "not_for": "its repo-specific robot values; offer pages without 3D",
+   "agents": [
+    "design-engineer"
+   ]
+  }
+ ]
+}
