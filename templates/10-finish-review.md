@@ -28,6 +28,15 @@ that number is the reason its remaining defects were known rather than discovere
 
 **Verdict:** PASS / PASS WITH NOTES / FAIL
 
+## Comparison with the reference
+
+Required. Gate G result from `.olympus/11-impact-gate.json`: verdict, the six axes for build and reference side by
+side, the screenshot pairs, and any floor that failed. The score above is reported to the owner **only together with
+this comparison**; a rubric number on its own says nothing about quality, and nobody describes it as "good".
+
+The reviewer read `.olympus/00-owner-words.md` (the owner's brief, verbatim) and the reference before the build, and
+was not framed by the author's concept document.
+
 ## Against the committed design system
 
 Check the build against `DESIGN.md`, not against taste. Every drift is a defect.

@@ -32,6 +32,11 @@ better-typography/details-and-accessibility.md
 better-typography/spacing-and-sizing.md
 better-typography/variable-fonts-and-opentype.md
 better-typography/wrapping-and-punctuation.md
+brand-identity-studio/SKILL.md
+brand-identity-studio/references/logo-prompt-patterns.md
+brand-identity-studio/references/open-asset-libraries.md
+brand-identity-studio/references/sources.md
+brand-identity-studio/references/vector-pipeline.md
 cinematic-gsap-lenis-motion-system/APOLLO-NOTES.md
 cinematic-gsap-lenis-motion-system/REFERENCES.md
 cinematic-gsap-lenis-motion-system/SKILL.md

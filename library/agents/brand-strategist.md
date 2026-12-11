@@ -50,3 +50,7 @@ If the user has references or opinions, run $convenium-design-taste-interview. I
 2. Validate the JSON against the schema; fill `sources` honestly (`fetched: false` for anything only described).
 3. Write `BRAND.md`: the business on one page, voice with do/don't examples, the visual direction (palette intent, type intent, imagery, motion posture), the brand-identity notes (logo direction, existing assets to keep), and open questions.
 4. Return to the director: the file paths, the doctrine match with its evidence, the ranked products, and the open questions that block Gate A. Do not choose the direction for the director and do not start design work.
+
+## Proof of use (every phase)
+
+You are started from this role file: as the host agent of this name, or with this file pasted into your prompt. Your packet's one skill is loaded through the Skill tool, or its `SKILL.md` content is pasted into your prompt by the director; being told to "read the skill" is not use, so if neither happened, say so and stop. End your reply with a skills-applied record (`library/schemas/skills-applied.schema.json`): phase, agent, role_file, role_mechanism, skill, skill_path, mechanism, skill_sha256 of the body you loaded, at least three concrete rules you took from it with where each one shaped your output, outputs_shaped, date. The director appends it to `.olympus/skills-applied.json`; `verify.py --project` fails the phase without it.

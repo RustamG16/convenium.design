@@ -21,3 +21,12 @@ library/design-dna/*
 # Only the README is tracked. A card becomes library text only by the owner's decision.
 knowledge/inbox/*
 !knowledge/inbox/README.md
+
+# Screenshots of other companies' websites are internal study material: kept on this machine only,
+# never in the (public) repository. verify.py warns when the folder is absent and fails when it exists
+# but a listed file is missing.
+library/references/shots/
+
+# Starter kits: font files under a licence not cleared for redistribution, and build output.
+library/starters/*/public/fonts/*.woff2
+library/starters/*/dist/

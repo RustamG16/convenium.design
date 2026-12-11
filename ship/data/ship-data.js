@@ -368,7 +368,7 @@ window.CONVENIUM_SHIP_DATA = {
         "id": "ss-full-run",
         "name": "SS Full Run",
         "class": "Flagship",
-        "summary": "The complete gated run: Brand DNA and intake, audit, one direction, assets and build plan, design system as numbers, build, two verification passes, handoff. For briefs that need interpreting.",
+        "summary": "The complete gated run: Brand DNA and intake, reference study, audit, one direction, rendered direction approved (Gate E), assets and build plan, design system as numbers, build, verification, comparison with the reference (Gate G), finish review, handoff. Every new brand, site, page or redesign.",
         "stages": [
           {
             "id": "run-plan",
@@ -392,6 +392,17 @@ window.CONVENIUM_SHIP_DATA = {
             ],
             "crew": [
               "strategist"
+            ]
+          },
+          {
+            "id": "reference",
+            "label": "Reference study: screenshots, stack, components, motion, 3D; stack decision with the comparison",
+            "phase": "diagnose",
+            "artifacts": [
+              "01-reference-study.md"
+            ],
+            "crew": [
+              "analyst"
             ]
           },
           {
@@ -421,6 +432,10 @@ window.CONVENIUM_SHIP_DATA = {
               "captain",
               "critic"
             ]
+          },
+          {
+            "gate": "E",
+            "label": "Gate E — rendered direction boards approved by the owner, before any build"
           },
           {
             "gate": "B",
@@ -504,6 +519,10 @@ window.CONVENIUM_SHIP_DATA = {
             "label": "Gate M — phone evidence: 320/375/390/430 px shots + probe, mobile_gate.py exits 0"
           },
           {
+            "gate": "G",
+            "label": "Gate G — build side by side with the reference: six axes, hard floors, presence checks"
+          },
+          {
             "gate": "C",
             "label": "Gate C — client review"
           },
@@ -524,7 +543,7 @@ window.CONVENIUM_SHIP_DATA = {
         "id": "ss-abridged",
         "name": "SS Abridged",
         "class": "Cutter",
-        "summary": "The plan is the brief: creative freedom granted or direction already fixed. Gates A and B recorded approved-in-plan; never skips the build plan, DESIGN.md, the finish review or Gate C.",
+        "summary": "A scoped change or repair to a design the owner already approved (never a new brand, site, page, redesign or high-ambition work; creative freedom alone does not qualify). Gates A and B recorded approved-in-plan; never skips the build plan, DESIGN.md, the finish review or Gate C.",
         "stages": [
           {
             "id": "run-plan",
@@ -1006,7 +1025,8 @@ window.CONVENIUM_SHIP_DATA = {
       "description": "Produces or prepares media only from an approved asset manifest.",
       "access": "write",
       "skills": [
-        "asset-director"
+        "asset-director",
+        "brand-identity-studio"
       ]
     },
     {
@@ -2014,6 +2034,15 @@ window.CONVENIUM_SHIP_DATA = {
       "defaultOn": false,
       "routed": false,
       "line": "Reviews and fixes keyboard and focus behavior, ARIA, accessible names, forms, screen-reader announcements, motion and zoom in your project against WCAG 2.2."
+    },
+    {
+      "id": "brand-identity-studio",
+      "name": "brand-identity-studio",
+      "phase": "prepare",
+      "group": "Media",
+      "defaultOn": false,
+      "routed": true,
+      "line": "Produce a professional brand identity and logo with AI image generation plus an open-source vector pipeline: brief, moodboard, 20+ rendered options from a vecto"
     }
   ],
   "doctrines": [

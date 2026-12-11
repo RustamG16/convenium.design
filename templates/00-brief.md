@@ -20,6 +20,16 @@
 - Stack/dependencies:
 - Deadline/budget:
 
+## Reference named by the owner
+
+- Reference: none / name, live URL, local path (copied into the run plan's `references`; any reference starts the
+  reference study before any stack or design decision, and is what Gate G compares against)
+- Owner's own earlier project: yes / no (yes: reuse its setup unless `01-reference-study.md` justifies otherwise)
+- Work type and ambition: `work_type` and `ambition` as in the run plan; ambition is `high` when the owner asks for
+  impressive work
+- Separate deliverables: list them; each gets its own page unless the owner says otherwise
+- Unattended: yes / no (yes: publication only after Gates E and G pass; otherwise stop at a local preview)
+
 ## Taste references
 
 | Reference | Specifically liked | Do not copy / avoid |

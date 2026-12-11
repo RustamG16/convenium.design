@@ -21,6 +21,7 @@ Unrouted skills (57) are in `UNROUTED.md` — capabilities, invoked explicitly, 
 | `convenium-design-style-picker` | direct | Path B of the taste-profile system |
 | `convenium-design-taste-interview` | direct | Path A of the taste-profile system |
 | `asset-director` **default** | prepare | Plans required media, provenance, rights, and fallbacks. |
+| `brand-identity-studio` | prepare | Produce a professional brand identity and logo with AI image generation plus an open-source vector pipeline… |
 | `gsap-core` **default** | prepare | Adds responsive, reduced-motion-aware tweens. |
 | `gsap-plugins` **default** | prepare | Routes approved plugin use such as Flip, Draggable, or SplitText. |
 | `gsap-scrolltrigger` **default** | prepare | Controls justified scroll-linked narratives and pinning. |

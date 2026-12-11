@@ -1,0 +1,96 @@
+# Techniques that separate award-level sites from templates
+
+Fifteen checkable techniques, observed on 2026-12-11 in real Chrome (GPU on, wheel-scrolled) on the entries in
+`references.json`. Each line names where it was seen. Entries cite these ids in their `techniques` list;
+`verify.py` checks every cited id exists here. A technique is something to learn and re-express; the entries are never
+copied.
+
+## T01 Pinned, scrubbed hero
+
+The hero is pinned for 250 to 400 vh while a GSAP timeline scrubs with scroll (`pin: true`, `scrub` 0.5 to 1,
+`anticipatePin`). Seen: white-desert (pin spacers of 900 and 9450 px), huxley-saga, monet-100 (camera scrub),
+visapanda-hero-preview (3.8 viewports, scrub 0.8).
+
+## T02 One continuous 3D scene driven by scroll
+
+A single scene whose camera moves with scroll progress, rather than separate 3D blocks per section. Seen: monet-100,
+continuance, visapanda-hero-preview (one R3F scene through four chapters).
+
+## T03 Split-character headline reveal
+
+Headline split into characters or lines, each masked (`overflow: hidden`) and revealed from y 110% to 0 with a stagger
+of 0.02 to 0.04 s. Seen: monument (154 split nodes), huxley-saga (188), continuance (104), white-desert (20),
+visapanda-hero-preview (SplitText chars with mask).
+
+## T04 Oversized display type
+
+Display headline at 180 to 320 px on desktop (12 to 22 vw), one family, line height 0.85 to 1.0, tight tracking, often
+bleeding past the viewport edge. Seen: white-desert (256 to 320 px), monument (180 to 193 px), continuance (188 px).
+
+## T05 Classical serif or capitals at size, quiet sans for UI
+
+A light high-contrast serif or classical capitals used huge, with a restrained sans at 12 to 16 px for interface text;
+two families only. Seen: monet-100 (Quelia with Manrope), white-desert (Cardinal Classic with Oswald and Inter Tight),
+visapanda-hero-preview (Gambetta with Manrope).
+
+## T06 Wide-tracked micro labels
+
+Small caps or mono labels at +0.1 to +0.25 em for eyebrows, coordinates and indices. Seen: huxley-saga, continuance
+(HUD mono), visapanda-hero-preview (chapter index, JetBrains Mono).
+
+## T07 Lenis smooth scroll synced to GSAP
+
+Lenis (lerp about 0.1) driven from the GSAP ticker, native scroll under reduced motion. Seen: white-desert,
+huxley-saga, monument, rayda-home, visapanda-hero-preview.
+
+## T08 Desktop-only custom cursor
+
+Only under `(hover: hover) and (pointer: fine)`: a dot, or a context label (PAUSE, ENTER, VIEW) that morphs over media
+and links. Seen: monet-100 (`cursor: none`), monument (PAUSE disc), white-desert (orange dot), continuance,
+visapanda-hero-preview.
+
+## T09 Preloader that is the intro
+
+Under 1.5 s to the first meaningful frame, then a deliberate reveal or Enter; never a bare spinner; skipped on a repeat
+visit. Seen: continuance (834 ms), huxley-saga (1.5 s), monet-100 (ENTER circle), rayda-home (repeat skip),
+visapanda-hero-preview (seal disc into headline reveal).
+
+## T10 Shape- or clip-path-led transitions
+
+Section changes by a wedge, an inset mask opening or media scaling to full screen, not by fades. Seen: monument
+(skewed wedge), huxley-saga (inset media scaling), rayda-home (`clip-path: inset()` film reveal),
+visapanda-hero-preview (rounded inset window onto the mascot video).
+
+## T11 Exposed structure as decoration
+
+Hairline grid columns, a vertical rail with logo and "scroll for more", frame borders, index numerals. Seen:
+white-desert, monument, huxley-saga, visapanda-hero-preview (rails and hairline).
+
+## T12 Two to three colours, one accent for state
+
+A strict palette; the accent marks only cursor, active state, button and one big shape; full-bleed colour or video
+grounds; no gradient text. Seen: all external entries.
+
+## T13 Heavy media with care
+
+Draco-compressed GLB, video poster and `preload`, lazy canvases, device pixel ratio capped at 1.5 to 2, one WebGL
+context, a still or video fallback on phones and under reduced motion. Seen: continuance (a full 3D world in 3.4 MB),
+white-desert (video instead of 3D, 7.8 MB), monet-100 (14.5 MB, the cautionary case), monument (31 MB, too heavy).
+
+## T14 Data as designed objects
+
+Oversized numerals, bars with true ratios, step diagrams, a sticky summary card with live totals. Seen: rayda-offer
+(stat tiles, expected-versus-actual bar, sticky selection card, 7-step diagram), continuance (HUD readouts),
+visapanda-hero-preview (counting stat tiles).
+
+## T15 Phone is a re-composition
+
+Pinned sections become stacked or shorter scrubs, lockups re-stack, 44 px targets, the hero keeps one moment. Seen:
+monet-100 (lockup to three lines), white-desert, rayda-offer (rows with `data-label`, floating totals bar).
+
+## Template tells to avoid
+
+Centred hero with a gradient blob and three equal feature cards; every section fading up with the same easing;
+stock isometric "3D"; rounded cards with shadows everywhere; gradient or purple-to-blue text; glass on photos; more
+than two families; a canvas that only rotates on mouse move with no scroll link; scroll capture that traps keyboard
+users on a business page; bare spinners and bouncing arrows; cookie banners over the headline; invented numbers.

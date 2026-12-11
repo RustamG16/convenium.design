@@ -4,6 +4,10 @@ Gate M is a machine gate, not a user decision. It applies to every ship (full, a
 mobile fleet) and runs after the author's QA pass, before the independent finish review, and again right before
 Gate C. A run is not finished while it fails.
 
+**Gate M is hygiene, never evidence of quality.** Neither are contrast ratios, unit tests or link checks. All of them
+passed on the VisaPanda page the owner rated 0 out of 10 (`library/knowledge/00-rules/incident-2026-12-11-visapanda.md`).
+Quality is judged at Gate E (`library/gates/direction/README.md`) and Gate G (`library/gates/impact/README.md`).
+
 ## The rule
 
 The 390 px first viewport is composed before any desktop layout. The gate does not pass without fresh

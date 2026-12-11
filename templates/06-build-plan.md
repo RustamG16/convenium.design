@@ -41,16 +41,34 @@ Primary action: its label and where it sits (lower 60% of the screen or a fixed 
 The build sets the first as `data-nav-pattern` on `<html>` and marks the second with `data-primary-action`.
 Close with what changes at 320 px and at 430 px.
 
+## Asset libraries
+
+Open-source libraries come first for images, SVG, icons, video, 3D and UI elements; generation only fills gaps (Gate
+S). One row per library the build will use. `Detect` is the string Gate G looks for in the build's evidence file
+(`package.json`, a vendored file, an import), so a planned library that never reached the page fails the gate.
+
+| Library | Use | Licence | Detect |
+|---|---|---|---|
+| three.js | hero 3D object (GLB) | MIT, checked <date> | three |
+| Lucide | interface icons | ISC, checked <date> | lucide |
+
 ## Page sequence and media map
 
-One numbered entry per section, each naming **the exact source files it uses**. This is the
-map that stops the build inventing content or reaching for whatever is nearest.
+The design of every section, not its copy. One `###` heading per page, one `#### <n>. <section>` entry per section.
+**Every `####` entry carries all six lines below**; `verify.py --project` fails a section that lacks one. Long copy,
+prices and legal text live in a separate copy deck (`06-copy.md`) that this file references; a build plan that is
+mostly copy specifies nothing the build can be judged by.
 
-### 1. [Section name] — [height]
+### Page: [name] (`[route]`)
 
-- Assets: `exact-filename.jpg`, `exact-filename.mp4`
-- What happens here, in two or three sentences, including the movement.
-- Copy intent: what the words have to do. Note anything that must not be invented.
+#### 1. [Section name] — [height at 390 / at 1440]
+
+- Components: the UI components on screen (e.g. sticky nav, segmented tabs, price slider, stat counters, card rail)
+- Data as UI: which numbers or facts are shown as a chart, counter, map, table or calculator, and with what component
+- Motion: trigger (load / scroll position / hover); what moves; duration and easing in ms; reduced-motion state
+- Imagery/3D/video: exact files or library assets (`exact-filename.webp`, GLB from the asset-library table), placement
+- Colour field: the ground and accent of this section from the palette; light or dark; how it differs from neighbours
+- Copy: what the words have to do, and the copy-deck anchor; note anything that must not be invented
 
 Repeat per section. Then:
 
@@ -66,7 +84,8 @@ Repeat per section. Then:
 
 ## Implementation notes
 
-Stack, dependencies, asset pipeline, token strategy, loading strategy. Short. The creative
+Stack (as decided in `01-reference-study.md` § Stack decision, with the comparison), dependencies, asset pipeline,
+token strategy, loading strategy. Short. The creative
 system above is the part that needs the words.
 
 ## Responsive behavior

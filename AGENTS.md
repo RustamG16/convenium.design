@@ -20,6 +20,14 @@ work — a website, a brand identity, or whatever the business's Brand DNA says 
 - Make new dependencies, WebGL, heavy scroll animation, and external generation opt-in decisions with explicit value and fallback.
 - Verify desktop, mobile, interaction states, reduced motion, console/runtime health, accessibility basics, and performance risks.
 - Compose the 390 px first viewport before any desktop layout. Gate M (`python library/gates/mobile/mobile_gate.py <project>`, exit 0) is required on every trail, abridged and fleet included, before the finish review and again before Gate C.
+- On design work (a new brand, site, page or redesign, or `ambition: high`): Gate E, rendered direction boards approved
+  by the owner, before any page build (`library/gates/direction/README.md`); Gate G, the build side by side with the
+  reference, after the build and before the finish review, Gate C and any publication (`library/gates/impact/README.md`).
+  **Gate M, contrast ratios, tests and link checks are hygiene, never evidence of quality.**
+- Separate deliverables (concept site, brand concept, offer) stay separate pages unless the owner says otherwise; the
+  run plan lists them under `deliverables`, one route each.
+- Unattended runs: an approval to publish given in advance covers only a build that passed Gates E and G. Otherwise the
+  run stops at a local preview and reports.
 - Keep an audit trail in `.olympus/` using the templates in this repository.
 - Do not begin a new project without the six root context files in
   `templates/project-context/`; run `python library/tools/verify.py --project <project>` before Gate A.
@@ -60,6 +68,48 @@ run that meant well.
 5. **Supplied media is the direction's evidence.** When a brief says "from the imagery it
    got", the media set is the reference; `reference-deconstruction` carries the evidence
    phase and no external references are introduced.
+
+## Classify the request first
+
+Convenium.Design serves many kinds of work: cinematic sites, offer pages, apps, dashboards, brand identities, video,
+small repairs. Before any plan, the director classifies the request into one row of
+`library/registry/WORK-TYPES.md` (source `library/registry/work-types.json`): work type, ambition, deliverables, and
+whether a reference is available. That row names the trail, the ship, the role files and the skills (one per phase)
+the run plan starts from, and the reference types to pull from the library. Its `coverage` says honestly whether the
+system carries this kind of work end to end; for a `partial` or `gap` row, tell the owner what is missing before the
+run starts. A request that fits no row is not forced into one: ask the owner.
+
+**Defaults apply without being named.** A web row (cinematic site, marketing site, offer page, redesign) carries a
+`default_stack` and `default_skills` per role. They apply automatically: the director loads them and passes each role
+its skills (Skill tool, or SKILL.md pasted into the prompt) without the owner naming a skill or library. The default
+stack is the one of the owner-approved VisaPanda hero (Vite, React 19, TypeScript, GSAP with ScrollTrigger and
+SplitText via `@gsap/react`, Lenis, three.js with `@react-three/fiber` and drei, multi-page), and a new build starts
+from `library/starters/cinematic-site/`. The owner names skills or stack only to override them. Leaving the default
+stack needs the written `### Justification against the reference` already required in `01-reference-study.md`. Each
+default skill an agent loads gets its own record in `skills-applied.json`.
+
+## The owner's words
+
+`.olympus/00-owner-words.md` (from `templates/00-owner-words.md`) holds every owner instruction verbatim, appended the
+moment it arrives. The director re-reads it at the start of every phase and **after any context summary, before the
+task list** — a summary is the director's paraphrase, the file is the brief. `verify.py --project` requires it.
+
+Instructions about how to run (models, delegation, "keep it simple", cheaper helpers) govern the run and never lower
+the product's ambition. "Keep it simple" about subagents does not mean a simple page. When the owner asks for
+impressive work, the run plan says `ambition: high`; `verify.py --project` checks the owner's words for it.
+
+## Reference first
+
+When the brief or the owner names a reference (a site, a page, an earlier project), a `reference-study` phase comes
+before any stack or design decision. It **starts from the reference library** (`library/references/`): pick the
+entries whose `serves` matches the request's reference types, then add fresh references from the web and write each
+new one back into the library. It records screenshots at 390 and 1440 px and an inventory of stack, dependencies,
+components, motion, 3D and data displays, in `.olympus/01-reference-study.md` (from `templates/01-reference-study.md`).
+When the reference is the owner's own local project, the default is to reuse its setup. The stack decision is written
+with the comparison; static HTML or no framework needs a written justification against the reference. Every new
+brand, site, page or redesign has a reference study; with no named reference it chooses two best-in-class references,
+which Gate G then compares against. The owner's asset instructions (for example open-source libraries for images, SVG,
+video, 3D and UI elements) become rows of the build plan's asset-library table, and Gate G checks each is in the build.
 
 ## The build plan is the design
 
@@ -121,10 +171,18 @@ a file and a check, not by prose:
 2. **`verify.py --plan .olympus/00-run-plan.md` must be clean before the first spawn**, and
    again after any edit to the plan. An agent, skill or parallel wave not in the file does
    not run; add the row first.
-3. **An agent reads only its packet.** The packet quotes the plan row: task, file paths, the
-   single `SKILL.md` path to open with the Skill tool, the output contract, the stop
-   condition. It never carries the routing digest, the registry, or another agent's output
-   beyond a file path. Routing is the director's job alone.
+3. **An agent reads only its packet, and is started as its role.** The packet quotes the plan row: task, file paths,
+   the single `SKILL.md`, the output contract, the stop condition. It never carries the routing digest, the registry,
+   or another agent's output beyond a file path. Routing is the director's job alone.
+   - **Role:** the subagent is started from `role_file` (`library/agents/<agent>.md`): as the projected host agent
+     (Claude Code `subagent_type` = the agent id; the Codex agent file), or with the role file's content pasted into
+     the prompt. A generic agent given a role name is not that role.
+   - **Skill:** loaded through the host's skill mechanism (Skill tool) where it reaches the skill, otherwise the
+     director pastes the `SKILL.md` content into the prompt. Telling a subagent to "read the skill" is not use.
+   - **Proof:** the agent returns a skills-applied record (role file and mechanism, skill and mechanism, sha256 of the
+     body, at least three concrete rules taken and where each shaped the output); the director appends it to
+     `.olympus/skills-applied.json` (`library/schemas/skills-applied.schema.json`). `verify.py --project` fails a
+     completed phase without one.
 4. **Host agents preload nothing.** `library/agents/*.md` carries `routes:` (informational);
    `project.py` deliberately does not project it as the host `skills:` field, because that
    field loads every listed body at spawn. One body per phase is therefore real, not aspirational.
@@ -174,6 +232,7 @@ Ids are in `library/registry/ROUTING-DIGEST.md` (marked **default**).
 | Smooth scroll | `cinematic-gsap-lenis-motion-system` (Lenis + GSAP) | the direction wants a cinematic scroll; `animate` for a single motion built from scratch; `scroll-scrubbed-visual-sequence` for pinned scrub; `cinematic-scroll-storytelling` by path from `UNROUTED.md` |
 | 3D on the web | `webgl-experience`, then `threejs-build` | only after a go verdict |
 | Assets and 3D assets | `asset-director` writes `05-asset-manifest.md` here; production runs in `../convenium-mediastudio` | after Gate S for paid or metered generation |
+| Logo, mark, mascot, brand identity | `brand-identity-studio` (rendered exploration, vector clean-up, quality bar, export set; never hand-coded SVG options) | the brief needs a new or reworked logo or identity; Gate S before paid generation |
 | Social reel / brand film | `video` (entry); Remotion skills (`remotion-best-practices`, `remotion-create`, `remotion-markup`, `remotion-render`) for the screen film; `higgsfield-brandkit` / `higgsfield-product-photoshoot` for mockup stills (Gate S); `better-colors` / `better-typography` for palette and type slides | the brief asks for a video, reel or brand film. Production in `../convenium-mediastudio`: `studio-commercial` (shot plan), `studio-edit`, `studio-audio-captions`, `studio-qa`, `spot-writer`; by path, if installed, the user-level skills `motion-reel` and `ai-video-director`. Format: `library/knowledge/04-ui-references/brand-reveal-reel.md` |
 | QA | `visual-qa` | the author's pass, then the independent finish review |
 
@@ -184,7 +243,7 @@ export checks `studio-qa` (same folder); spot scripts
 `../convenium-mediastudio/.claude/skills/spot-writer/SKILL.md`. The `video-studio-*` folders
 there are empty: do not route to them. Do not copy these skills into this repo.
 
-**Few agents, simple runs.** A default run is the main session plus subagents only where the run
+**Few agents, simple runs.** This limits delegation and cost; it never lowers the product's ambition. A default run is the main session plus subagents only where the run
 plan names them: at most three per run unless the owner asks for more. The top model (Fable when the
 session runs on it, otherwise the planner tier above) is used only for planning and complex
 decisions; building goes to `sonnet` subagents, mechanical collection to `haiku`. No agent is
@@ -207,7 +266,7 @@ The default is a single Design Director (the main session) using focused skills.
 ## Token control — two-stage skill loading
 
 - Route from `library/registry/ROUTING-DIGEST.md` — one line per pipeline-active skill.
-- Load a `SKILL.md` body only after the routing decision is made — by its absolute path from the run plan, with the Skill tool or by reading the file; agents preload nothing.
+- Load a `SKILL.md` body only after the routing decision is made — by its absolute path from the run plan, through the Skill tool or pasted whole into the agent's prompt (never "go read it"); agents preload nothing; each loaded body leaves a skills-applied record.
 - Never load more than one `SKILL.md` body per phase.
 - Share file paths and concise phase packets, not the whole conversation.
 - A critic identifies defects and scores work; it does not secretly redesign it.
@@ -251,7 +310,7 @@ Host-specific detail that `CLAUDE.md` points to. It adds no doctrine.
 - **Bundled skills include** `gsap-*`, `apple-design` and `emil-design-eng`.
 - **Agent frontmatter.** `.claude/agents/*.md` carry `tools:` (including `Skill`) and `model:`
   but never `skills:`. The packet names the one `SKILL.md` path; the agent opens it with the
-  Skill tool or reads the file.
+  Skill tool, or the director pastes it into the prompt, and the agent returns its skills-applied record.
 - **Models.** `library/agents/<name>.md` carries `model: opus|sonnet|haiku`; `project.py` writes
   it into `.claude/agents/*.md`, where Claude Code honours it for subagents. `claude --model`
   changes the main session only (see the model rule).

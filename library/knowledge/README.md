@@ -33,6 +33,7 @@ moved to `unused/library/knowledge/` on 2026-10-08.
 | Find a 3D model, HDRI, material or loader | [`library/catalog/3d.md`](../catalog/3d.md) |
 | See what the video intake tool has filed, before promotion | [`knowledge/inbox/README.md`](../../knowledge/inbox/README.md) |
 | The rule that now applies to every new project | [00-rules/six-files-before-code.md](00-rules/six-files-before-code.md) |
+| Know why skill records, the reference study and Gates E and G exist | [00-rules/incident-2026-12-11-visapanda.md](00-rules/incident-2026-12-11-visapanda.md) |
 
 ## Conventions
 

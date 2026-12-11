@@ -1798,5 +1798,22 @@
     ],
     "status": "active",
     "enabled": false
+  },
+  {
+    "id": "brand-identity-studio",
+    "name": "brand-identity-studio",
+    "phase": "prepare",
+    "group": "Media",
+    "defaultOn": false,
+    "description": "Produce a professional brand identity and logo with AI image generation plus an open-source vector pipeline: brief, moodboard, 20+ rendered options from a vector-native model, shortlist, refinement, vectorise, construct and clean up, lockups, quality bar, clearance, export set. Logo options are rendered images from the exploration pipeline, never hand-coded SVG sketches.",
+    "runtimePrompt": "Run the phases in order and stop at each stop condition. Gate S before paid generation. Show logo options only as rendered images from 20+ explored marks, never hand-coded SVG sketches; no text inside generated marks; assets from open or free licences with the source recorded; finish with the quality-bar checklist and a distinctiveness search.",
+    "category": "04-media-generation",
+    "hosts": [
+      "claude",
+      "codex",
+      "studio"
+    ],
+    "status": "active",
+    "enabled": true
   }
 ]

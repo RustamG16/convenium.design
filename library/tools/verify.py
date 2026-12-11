@@ -4,6 +4,20 @@
     python library/tools/verify.py                    # library + system checks
     python library/tools/verify.py --project <path>   # a website project's six context files
     python library/tools/verify.py --mobile <path>    # Gate M: phone evidence of a website project
+    python library/tools/verify.py --plan <run plan>  # a 00-run-plan.md before the first spawn
+
+Project checks (`--project`), when the project has `.olympus/` (run discipline, incident 2026-12-11,
+`library/knowledge/00-rules/incident-2026-12-11-visapanda.md`):
+  P1. `.olympus/00-owner-words.md` exists with verbatim owner quotes; `00-run-plan.md` exists and passes `--plan`
+  P2. owner words that ask for impressive work force `ambition: high` in the plan
+  P3. every completed phase that names a skill or runs a specialist has a `skills-applied.json` record
+      (skill loaded by the host mechanism or pasted, sha256 of the body, >= 3 rules, role file used)
+  P4. reference study (`01-reference-study.md` + screenshots + stack decision) for design work or declared references
+  P5. `06-build-plan.md`: per-section Components / Data as UI / Motion / Imagery/3D/video / Colour field / Copy,
+      and an asset-library table for design work
+  P6. Gate E (`04-visual-direction.json`) before build; Gate G (`11-impact-gate.json`) after build, with floors,
+      presence checks and the planned asset libraries found in the build
+  P7. the finish review carries the comparison; publication needs E and G; merged deliverables need the owner's quote
 
 Library checks:
   1. every skill folder has SKILL.md whose frontmatter `name:` equals the folder name
@@ -29,7 +43,7 @@ System checks (formerly scripts/validate-system.ps1):
      artifact, every artifacts.json override names a registry skill and contains its family
      name, and the knowledge base is fresh (its sourceHash equals the hash of the sources)
 """
-import json, os, re, subprocess, sys
+import glob, hashlib, json, os, re, subprocess, sys
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 LIB = os.path.dirname(TOOLS)
@@ -70,6 +84,15 @@ REQUIRED_FILES = [
     "ship/index.html", "ship/style.css", "ship/ship.js", "ship/data/ship-data.js",
     "library/registry/artifacts.json",
     "library/gates/mobile/mobile_gate.py", "library/gates/mobile/probe.js",
+    "templates/00-owner-words.md", "templates/01-reference-study.md",
+    "library/schemas/skills-applied.schema.json", "library/schemas/visual-direction.schema.json",
+    "library/schemas/impact-gate.schema.json",
+    "library/gates/direction/README.md", "library/gates/impact/README.md", "library/gates/impact/probe.js",
+    "library/gates/olympus/selftest.py",
+    "library/knowledge/00-rules/incident-2026-12-11-visapanda.md",
+    "library/references/README.md", "library/references/references.json", "library/references/techniques.md",
+    "library/starters/cinematic-site/README.md",
+    "library/schemas/references.schema.json", "library/registry/work-types.json", "library/registry/WORK-TYPES.md",
 ]
 # shipyard/ was split into its own repo; its knowledge base is only required where the folder exists
 if os.path.isdir(os.path.join(ROOT, "shipyard")):
@@ -85,6 +108,7 @@ CITED_PATH = re.compile(r"`((?:library|templates|scripts|profiles|dashboard|conf
                         r"references|\.claude/agents|\.claude/skills|\.agents/skills)/[^`\s]+)`")
 
 bad = []
+warn = []                                   # printed, never fail the run
 
 
 def read(path):
@@ -339,6 +363,160 @@ def check_system(reg):
                 bad.append(f"unresolved TODO marker in {os.path.relpath(p, ROOT)}")
 
 
+def check_references(refdir=None):
+    """library/references/references.json: valid index, cited techniques exist, every screenshot and entry file
+    exists, and `gaps` lists exactly the work types no entry serves (so a missing kind of reference stays visible)."""
+    refdir = refdir or os.path.join(LIB, "references")
+    p = os.path.join(refdir, "references.json")
+    if not os.path.isfile(p):
+        bad.append("library/references/references.json is missing"); return None
+    idx = _load_json(p, "library/references/references.json")
+    if not isinstance(idx, dict) or idx.get("schema") != "convenium.references/1" or not isinstance(idx.get("entries"), list):
+        bad.append("references.json: schema must be convenium.references/1 with an entries list"); return None
+    types = idx.get("work_types") if isinstance(idx.get("work_types"), list) else []
+    tp = os.path.join(refdir, "techniques.md")
+    techs = set(re.findall(r"^## (T\d{2})\b", read(tp), re.M)) if os.path.isfile(tp) else set()
+    if not techs:
+        bad.append("library/references/techniques.md has no '## Tnn' techniques")
+    seen, served = set(), set()
+    # library/references/shots/ is kept out of git (screenshots of other companies' sites stay on this machine).
+    # Absent folder (fresh clone): one warning. Folder present: every listed screenshot must exist.
+    shots_dir = os.path.join(refdir, "shots")
+    shots_local = os.path.isdir(shots_dir)
+    if not shots_local:
+        warn.append("library/references/shots/ is absent (fresh clone; screenshots are local only): "
+                    "screenshot files not checked")
+    for e in idx["entries"]:
+        if not isinstance(e, dict):
+            bad.append("references.json: an entry is not an object"); continue
+        rid = str(e.get("id", ""))
+        if not SLUG.match(rid) or rid in seen:
+            bad.append(f"references.json: entry id {rid!r} is not a unique slug"); continue
+        seen.add(rid)
+        for k, n in (("name", 3), ("what_works", 40), ("stack_clues", 10), ("do_not_copy", 20)):
+            if len(str(e.get(k) or "").strip()) < n:
+                bad.append(f"references {rid}: {k} is missing or too short")
+        if e.get("kind") not in ("external", "own-work"):
+            bad.append(f"references {rid}: kind must be external or own-work")
+        if e.get("kind") == "own-work" and len(str(e.get("approval") or "").strip()) < 12:
+            bad.append(f"references {rid}: own work needs the owner's approval recorded in `approval`")
+        if not (e.get("url") or e.get("local_path")):
+            bad.append(f"references {rid}: needs a url (or a local_path for unpublished own work)")
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(e.get("date_seen", ""))):
+            bad.append(f"references {rid}: date_seen must be YYYY-MM-DD")
+        sv = e.get("serves") if isinstance(e.get("serves"), list) else []
+        if not sv or any(t not in types for t in sv):
+            bad.append(f"references {rid}: serves {sv!r} must be work types listed in work_types")
+        served |= set(sv)
+        for t in e.get("techniques") or []:
+            if t not in techs:
+                bad.append(f"references {rid}: technique {t!r} is not in techniques.md")
+        shots = e.get("screenshots") if isinstance(e.get("screenshots"), list) else []
+        if not shots:
+            bad.append(f"references {rid}: no screenshots")
+        for s_ in shots:
+            if not str(s_).lower().endswith(IMAGE_EXT):
+                bad.append(f"references {rid}: screenshot {s_} is not an image path")
+            elif not str(s_).startswith("shots/"):
+                bad.append(f"references {rid}: screenshot {s_} must live under shots/")
+            elif shots_local and not os.path.isfile(os.path.join(refdir, str(s_))):
+                bad.append(f"references {rid}: screenshot {s_} does not exist under library/references/")
+        if not os.path.isfile(os.path.join(refdir, str(e.get("entry", "")))):
+            bad.append(f"references {rid}: entry page {e.get('entry')!r} does not exist")
+    want = sorted(set(types) - served)
+    if sorted(idx.get("gaps") or []) != want:
+        bad.append(f"references.json: gaps must list exactly the work types with no entry: {want}")
+    return set(types)
+
+
+STARTER_FILES = ["README.md", "package.json", "package-lock.json", "index.html", "vite.config.ts", "tsconfig.json",
+                 "src/main.tsx"]
+
+
+def check_starters(sdir=None):
+    """library/starters/<name>/: a starter kit is complete source that builds, with no installed or built output."""
+    sdir = sdir or os.path.join(LIB, "starters")
+    names = sorted(n for n in os.listdir(sdir) if os.path.isdir(os.path.join(sdir, n))) if os.path.isdir(sdir) else []
+    if not names:
+        bad.append("library/starters/ holds no starter kit"); return
+    for n in names:
+        for f in STARTER_FILES:
+            if not os.path.isfile(os.path.join(sdir, n, f)):
+                bad.append(f"library/starters/{n}: {f} is missing")
+        for junk in ("node_modules", "dist"):
+            if os.path.isdir(os.path.join(sdir, n, junk)):
+                bad.append(f"library/starters/{n}: {junk}/ must not be inside the library (build in a copy)")
+        pj = os.path.join(sdir, n, "package.json")
+        if os.path.isfile(pj):
+            pk = _load_json(pj, f"library/starters/{n}/package.json") or {}
+            if "build" not in (pk.get("scripts") or {}):
+                bad.append(f"library/starters/{n}: package.json has no build script")
+
+
+def check_work_types(reg, ref_types):
+    """library/registry/work-types.json: the classify-the-request table names real work types, trails, ships,
+    agents, skills and reference types."""
+    p = os.path.join(REGISTRY, "work-types.json")
+    wt = _load_json(p, "library/registry/work-types.json") if os.path.isfile(p) else None
+    if not isinstance(wt, dict) or not isinstance(wt.get("requests"), list):
+        bad.append("library/registry/work-types.json must hold a requests list"); return
+    ids = {r["id"] for r in reg}
+    ships = {s["id"] for s in json.load(open(os.path.join(REGISTRY, "workflows.json"), encoding="utf-8")).get("ships", [])}
+    agents, seen = library_agents(), set()
+    ext = json.load(open(os.path.join(REGISTRY, "external-skills.json"), encoding="utf-8"))
+    external = set(ext.get("plugin", [])) | set(ext.get("builtin", []))
+    for r in wt["requests"]:
+        rid = r.get("id")
+        if rid in seen:
+            bad.append(f"work-types.json: duplicate request id {rid}")
+        seen.add(rid)
+        if r.get("work_type") not in WORK_TYPES:
+            bad.append(f"work-types.json {rid}: work_type {r.get('work_type')!r} is not one verify.py accepts")
+        if r.get("trail") not in ("full", "abridged", "fleet"):
+            bad.append(f"work-types.json {rid}: trail {r.get('trail')!r}")
+        elif r.get("trail") != "full" and (r.get("work_type") not in SMALL_WORK or r.get("ambition") == "high"):
+            bad.append(f"work-types.json {rid}: only a scoped-change or repair may use a shorter trail")
+        if r.get("ship") not in ships:
+            bad.append(f"work-types.json {rid}: ship {r.get('ship')!r} is not in workflows.json")
+        for a in r.get("agents") or []:
+            if a not in agents:
+                bad.append(f"work-types.json {rid}: agent {a} has no library/agents file")
+        for sk in r.get("skills") or []:
+            if sk not in ids:
+                bad.append(f"work-types.json {rid}: skill {sk} is not in the registry")
+        ds = r.get("default_skills")
+        if r.get("default_stack") is not None or ds is not None:
+            st = r.get("default_stack")
+            if not isinstance(st, dict) or not isinstance(st.get("packages"), list) or len(st["packages"]) < 3:
+                bad.append(f"work-types.json {rid}: default_stack needs a packages list")
+            elif st.get("starter"):
+                pj = os.path.join(ROOT, st["starter"], "package.json")
+                if not os.path.isfile(pj):
+                    bad.append(f"work-types.json {rid}: starter {st['starter']} has no package.json")
+                else:
+                    pk = _load_json(pj, st["starter"] + "/package.json") or {}
+                    deps = set(pk.get("dependencies") or {}) | set(pk.get("devDependencies") or {})
+                    for d in st["packages"]:
+                        if d not in deps:
+                            bad.append(f"work-types.json {rid}: default_stack package {d} is not in "
+                                       f"{st['starter']}/package.json")
+            if not isinstance(ds, dict) or not ds:
+                bad.append(f"work-types.json {rid}: default_skills must map roles to skills")
+            else:
+                for role, sks in ds.items():
+                    if role != "design-director" and role not in agents:
+                        bad.append(f"work-types.json {rid}: default_skills role {role} has no library/agents file")
+                    for sk in sks or []:
+                        if sk not in ids and sk not in external:
+                            bad.append(f"work-types.json {rid}: default skill {sk} is neither in the registry "
+                                       "nor declared in external-skills.json")
+        for t in r.get("reference_types") or []:
+            if ref_types is not None and t not in ref_types:
+                bad.append(f"work-types.json {rid}: reference type {t} is not a work type in references.json")
+        if r.get("coverage") not in ("end-to-end", "partial", "gap") or not str(r.get("gaps") or "").strip():
+            bad.append(f"work-types.json {rid}: coverage must be end-to-end, partial or gap, with gaps stated")
+
+
 def check_shipyard(reg):
     """The artifact contract: every skill has an artifact, and the generated KB is not stale."""
     p = os.path.join(REGISTRY, "artifacts.json")
@@ -397,13 +575,13 @@ def check_plan(path):
     txt = read(path)
     m = re.search(r"```json\s*\n(.*?)\n```", txt, re.S)
     if not m:
-        bad.append(f"{path}: no fenced json block"); return path
+        bad.append(f"{path}: no fenced json block"); return None
     try:
         plan = json.loads(m.group(1))
     except ValueError as e:
-        bad.append(f"{path}: json block does not parse ({e})"); return path
+        bad.append(f"{path}: json block does not parse ({e})"); return None
     if not isinstance(plan, dict) or not isinstance(plan.get("phases", []), list):
-        bad.append(f"{path}: the json block must be an object whose phases is a list"); return path
+        bad.append(f"{path}: the json block must be an object whose phases is a list"); return None
     by_id = {r["id"] for r in json.load(open(os.path.join(REGISTRY, "skills.registry.json"), encoding="utf-8"))}
     seen = set()
     for ph in plan.get("phases", []):
@@ -445,13 +623,517 @@ def check_plan(path):
     if _probe and _builds and not _critics:
         bad.append(f"{path}: no independent-critic phase after the Gate M phase (the finish review reads the phone evidence)")
     for _i in _critics:
+        if any(o.endswith("11-impact-gate.json") for o in _outs(_ph[_i])):
+            continue                            # Gate G opens the reference first (rule H), not the phone shots
         _in = _ph[_i].get("inputs")
         if "07-mobile-probe.json" not in (str(_in[0]) if isinstance(_in, list) and _in else ""):
             bad.append(f"plan {_ph[_i].get('id', '?')}: the reviewer opens phone evidence first; its inputs must be a list "
                        "whose first entry is .olympus/07-mobile-probe.json")
     if not plan.get("phases"):
         bad.append(f"{path}: no phases")
-    return path
+    check_plan_discipline(plan, path)
+    return plan
+
+
+# ------------------------------------------------------- run discipline
+# Each rule below closes a root cause of the VisaPanda run (11 Dec 2026): every proxy gate passed on a page
+# the owner rated 0/10. The record: library/knowledge/00-rules/incident-2026-12-11-visapanda.md.
+WORK_TYPES = {"new-brand", "new-site", "new-page", "redesign", "new-app", "dashboard", "video",
+              "scoped-change", "repair", "concept-only"}
+DESIGN_WORK = {"new-brand", "new-site", "new-page", "redesign", "new-app", "dashboard"}
+SMALL_WORK = {"scoped-change", "repair"}
+AMBITION_WORDS = re.compile(r"impress|\bwow\b|premium|award|awwwards|high[- ]end|stunning|world[- ]class|"
+                            r"best[- ]in[- ]class|впечатл|\bвау\b|преми|beeindruck", re.I)
+CONCEPT_INPUT = re.compile(r"(^|/)(00-concept[^/]*|02-concepts\.md)$")
+SLUG = re.compile(r"^[a-z0-9][a-z0-9-]{0,47}$")
+IMAGE_EXT = (".png", ".jpg", ".jpeg", ".webp")
+IMPACT_AXES = ("first_viewport_impact", "colour_contrast_depth", "motion", "ui_richness",
+               "signature_element", "craft")
+IMPACT_FLOOR, IMPACT_PARITY, IMPACT_MEAN, MIN_COMPONENT_TYPES = 6, 2, 7, 6
+BUILD_PLAN_FIELDS = ("Components", "Data as UI", "Motion", "Imagery/3D/video", "Colour field", "Copy")
+REF_HEADINGS = ("From the reference library", "References", "Screenshots", "Stack and dependencies", "Components", "Motion",
+                "3D and signature elements", "Data displays", "Stack decision")
+BOARD_METHODS = {"generated-board", "design-tool-comp", "photographic-moodboard"}
+
+
+def _paths(p, key):
+    v = p.get(key)
+    return [str(o).replace("\\", "/").rstrip("/") for o in v] if isinstance(v, list) else []
+
+
+def _has_out(p, suffix):
+    return any(o.endswith(suffix) for o in _paths(p, "outputs"))
+
+
+def _is_design_work(plan):
+    return plan.get("work_type") in DESIGN_WORK or plan.get("ambition") == "high"
+
+
+def _is_publish(p):
+    return p.get("publish") is True or bool(re.search(r"publish|deploy", str(p.get("id", "")), re.I))
+
+
+def _norm(t):
+    return re.sub(r"\s+", " ", str(t)).strip().lower()
+
+
+def check_plan_discipline(plan, path):
+    """Rules B, C, D, E, G, H, J, K on the run plan (see the incident record)."""
+    ph = [p for p in (plan.get("phases") or []) if isinstance(p, dict)]
+    wt, amb, trail = plan.get("work_type"), plan.get("ambition"), plan.get("trail")
+    if wt not in WORK_TYPES:
+        bad.append(f"{path}: work_type is {wt!r}; declare one of {', '.join(sorted(WORK_TYPES))}")
+    if amb not in ("standard", "high"):
+        bad.append(f"{path}: ambition is {amb!r}; 'high' when the owner asks for impressive work, else 'standard'")
+    if not isinstance(plan.get("unattended"), bool):
+        bad.append(f"{path}: unattended must be true or false (rule J: an unattended run stops at a local preview)")
+    refs = plan.get("references")
+    if not isinstance(refs, list):
+        bad.append(f"{path}: references must be a list of the references the owner or brief names ([] when none)")
+        refs = []
+    for r in refs:
+        if not isinstance(r, dict) or not SLUG.match(str(r.get("slug", ""))) or not (r.get("url") or r.get("local_path")):
+            bad.append(f"{path}: each reference needs a slug (a-z, 0-9, -) and a url or local_path, got {r!r}")
+    design = _is_design_work(plan)
+
+    if trail == "abridged":
+        basis = plan.get("abridged_basis") if isinstance(plan.get("abridged_basis"), dict) else {}
+        if wt not in SMALL_WORK or amb == "high" or not str(basis.get("approved_design", "")).strip():
+            bad.append(f"{path}: the abridged trail is only for a scoped-change or repair of an approved design "
+                       "(abridged_basis.approved_design names it) and never for ambition 'high'; "
+                       f"work_type {wt!r} needs trail 'full'")
+    elif trail == "fleet":
+        if wt not in SMALL_WORK:
+            bad.append(f"{path}: the fleet trail is a repair pass; work_type {wt!r} needs trail 'full'")
+    elif trail != "full":
+        bad.append(f"{path}: trail is {trail!r}; one of full, abridged, fleet")
+
+    agents = library_agents()
+    for p in ph:
+        pid, a = p.get("id", "?"), p.get("agent")
+        if a in agents:
+            rf = str(p.get("role_file") or "").replace("\\", "/")
+            if not rf.endswith(f"library/agents/{a}.md"):
+                bad.append(f"plan {pid}: role_file must be the role definition library/agents/{a}.md that the "
+                           "subagent is started from (rule B), got " + repr(p.get("role_file")))
+            elif os.path.isabs(rf) and "<" not in rf and not os.path.isfile(rf):
+                bad.append(f"plan {pid}: role_file {rf} does not exist")
+        sk = p.get("skill")
+        if isinstance(sk, str):
+            sp = str(p.get("skill_path") or "").replace("\\", "/")
+            if not sp.endswith(f"/{sk}/SKILL.md"):
+                bad.append(f"plan {pid}: skill_path must end with /{sk}/SKILL.md (the body that is loaded), got {sp!r}")
+            elif os.path.isabs(sp) and "<" not in sp and not os.path.isfile(sp):
+                bad.append(f"plan {pid}: skill_path {sp} does not exist")
+
+    builds = [i for i, p in enumerate(ph) if p.get("agent") == "design-engineer"]
+    design_idx = [i for i, p in enumerate(ph) if p.get("agent") == "design-engineer"
+                  or any(_has_out(p, s) for s in ("DESIGN.md", "06-build-plan.md", "02-concepts.md"))]
+    ref_idx = [i for i, p in enumerate(ph) if _has_out(p, "01-reference-study.md")]
+    vd_idx = [i for i, p in enumerate(ph) if _has_out(p, "04-visual-direction.json")]
+    ig_idx = [i for i, p in enumerate(ph) if _has_out(p, "11-impact-gate.json")]
+    fin_idx = [i for i, p in enumerate(ph) if _has_out(p, "10-finish-review.md")]
+    gates = [str(g) for g in (plan.get("gates") or [])]
+    if refs or design:
+        if not ref_idx:
+            bad.append(f"{path}: no phase outputs .olympus/01-reference-study.md (rule C: a named reference, or any "
+                       "new brand/site/page/redesign, is studied before any stack or design decision)")
+        elif design_idx and ref_idx[0] > design_idx[0]:
+            bad.append(f"{path}: the reference study must come before the first design or build phase")
+    if design and builds:
+        if not vd_idx:
+            bad.append(f"{path}: no Gate E phase outputs .olympus/04-visual-direction.json before the build (rule E)")
+        elif vd_idx[0] > builds[0] or (ref_idx and vd_idx[0] < ref_idx[0]):
+            bad.append(f"{path}: Gate E must sit after the reference study and before the first design-engineer phase")
+        if not ig_idx:
+            bad.append(f"{path}: no Gate G phase outputs .olympus/11-impact-gate.json after the build (rule G)")
+        else:
+            g = ig_idx[0]
+            if ph[g].get("agent") != "independent-critic":
+                bad.append(f"plan {ph[g].get('id', '?')}: Gate G is scored by the independent-critic")
+            if g < builds[-1]:
+                bad.append(f"plan {ph[g].get('id', '?')}: Gate G must come after the last design-engineer phase")
+            if fin_idx and fin_idx[0] < g:
+                bad.append(f"plan {ph[g].get('id', '?')}: Gate G must come before the finish review")
+            ins = _paths(ph[g], "inputs")
+            if not ins or not ins[0].endswith("01-reference-study.md"):
+                bad.append(f"plan {ph[g].get('id', '?')}: the critic looks at the reference first; Gate G inputs "
+                           "must start with .olympus/01-reference-study.md")
+        for gate in ("E", "G"):
+            if gate not in gates:
+                bad.append(f"{path}: gates must include {gate!r} for design work")
+    for p in ph:
+        if p.get("agent") != "independent-critic":
+            continue
+        ins = _paths(p, "inputs")
+        if not any(i.endswith("00-owner-words.md") for i in ins):
+            bad.append(f"plan {p.get('id', '?')}: the critic receives the owner's words verbatim; "
+                       "inputs must include .olympus/00-owner-words.md (rule H)")
+        if any(CONCEPT_INPUT.search(i) for i in ins):
+            bad.append(f"plan {p.get('id', '?')}: the critic is not framed by the author's concept; "
+                       "remove the concept file from its inputs (rule H)")
+        if design and builds and _has_out(p, "10-finish-review.md") and \
+                not any(i.endswith("11-impact-gate.json") for i in ins):
+            bad.append(f"plan {p.get('id', '?')}: the finish review reads the Gate G comparison; "
+                       "inputs must include .olympus/11-impact-gate.json")
+    for i, p in enumerate(ph):
+        if not _is_publish(p):
+            continue
+        if design and builds and (not ig_idx or i < ig_idx[0]
+                                  or not any(x.endswith("11-impact-gate.json") for x in _paths(p, "inputs"))):
+            bad.append(f"plan {p.get('id', '?')}: publication comes after Gate G and lists "
+                       ".olympus/11-impact-gate.json in its inputs (rule J)")
+        if plan.get("unattended") is True and "local preview" not in str(p.get("stop", "")).lower():
+            bad.append(f"plan {p.get('id', '?')}: in an unattended run the publish stop must say it falls back to "
+                       "a local preview when Gate E or G has not passed (rule J)")
+    if builds:
+        dl = plan.get("deliverables")
+        if not isinstance(dl, list) or not dl:
+            bad.append(f"{path}: deliverables must list each deliverable with its own route (rule K)")
+        else:
+            routes = [str(d.get("route", "")).strip() for d in dl if isinstance(d, dict)]
+            if len(routes) != len(dl) or not all(routes):
+                bad.append(f"{path}: every deliverable needs a name and a route")
+            elif len(set(routes)) != len(routes) and not str(plan.get("merge_approved_by_owner") or "").strip():
+                bad.append(f"{path}: two deliverables share a route; separate deliverables stay separate pages unless "
+                           "merge_approved_by_owner quotes the owner (rule K)")
+
+
+def _load_json(p, label):
+    try:
+        return json.load(open(p, encoding="utf-8-sig"))
+    except Exception as e:  # noqa: BLE001 - any parse failure is a finding
+        bad.append(f"{label} is not valid JSON ({e})")
+        return None
+
+
+def _section(txt, heading, level=2):
+    m = re.search(rf"^{'#' * level} {re.escape(heading)}[^\n]*\n(.*?)(?=^#{{1,{level}}} |\Z)", txt, re.S | re.M)
+    return m.group(1) if m else None
+
+
+def _field(body, label):
+    m = re.search(rf"^\s*[-*]?\s*\**{re.escape(label)}\**:\**[ \t]*(\S.*)$", body, re.M | re.I)
+    return m.group(1).strip() if m else None
+
+
+def asset_libraries(txt):
+    """Rows of the build plan's `## Asset libraries` table: name, use, licence, detect."""
+    sec = _section(txt, "Asset libraries")
+    if sec is None:
+        return None
+    rows = []
+    for line in sec.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if not line.strip().startswith("|") or len(cells) < 4 or set("".join(cells)) <= set("-: "):
+            continue
+        if cells[0].lower() == "library":
+            continue
+        rows.append({"name": cells[0].strip("`"), "use": cells[1], "licence": cells[2], "detect": cells[3].strip("`")})
+    return rows
+
+
+def _resolve(project, rel):
+    rel = str(rel).replace("\\", "/").split("#")[0]
+    for base in (project, os.path.join(project, ".olympus")):
+        p = os.path.join(base, rel)
+        if rel and os.path.exists(p):
+            return p
+    return None
+
+
+def check_skills_applied(project, plan, done):
+    ph = [p for p in (plan.get("phases") or []) if isinstance(p, dict)]
+    need = [p for p in ph if done(p) and (isinstance(p.get("skill"), str) or p.get("agent") != "director")]
+    if not need:
+        return
+    sp = os.path.join(project, ".olympus", "skills-applied.json")
+    if not os.path.isfile(sp):
+        bad.append("no .olympus/skills-applied.json; completed phases without a skills-applied record: "
+                   + ", ".join(str(p.get("id")) for p in need) + " (rule A)")
+        return
+    sa = _load_json(sp, ".olympus/skills-applied.json")
+    if not isinstance(sa, dict) or sa.get("schema") != "convenium.skills-applied/1" or not isinstance(sa.get("records"), list):
+        bad.append(".olympus/skills-applied.json: schema must be convenium.skills-applied/1 with a records list")
+        return
+    for p in need:
+        pid, a, sk = p.get("id"), p.get("agent"), p.get("skill")
+        rs = [r for r in sa["records"] if isinstance(r, dict) and r.get("phase") == pid]
+        if not rs:
+            bad.append(f"skills-applied: completed phase {pid} ({a}, skill {sk}) has no record (rules A, B)")
+            continue
+        r = rs[-1]
+        if a == "director":
+            if r.get("role_mechanism") != "main-session":
+                bad.append(f"skills-applied {pid}: a director phase has role_mechanism 'main-session'")
+        else:
+            if not str(r.get("role_file") or "").replace("\\", "/").endswith(f"library/agents/{a}.md"):
+                bad.append(f"skills-applied {pid}: role_file must name library/agents/{a}.md (rule B)")
+            if r.get("role_mechanism") not in ("subagent-type", "prompt-included"):
+                bad.append(f"skills-applied {pid}: role_mechanism must be subagent-type or prompt-included; "
+                           "a generic agent under a role label is not the role (rule B)")
+        if not isinstance(sk, str):
+            continue
+        if r.get("skill") != sk:
+            bad.append(f"skills-applied {pid}: record names skill {r.get('skill')!r}, the plan names {sk!r}")
+        if r.get("mechanism") not in ("skill-tool", "prompt-included"):
+            bad.append(f"skills-applied {pid}: mechanism must be skill-tool or prompt-included; "
+                       "telling an agent to read a skill is not use (rule A)")
+        sha = str(r.get("skill_sha256") or "")
+        if not re.fullmatch(r"[0-9a-f]{64}", sha):
+            bad.append(f"skills-applied {pid}: skill_sha256 must be the sha256 of the SKILL.md that was loaded")
+        else:
+            local = str(r.get("skill_path") or p.get("skill_path") or "")
+            if os.path.isfile(local) and hashlib.sha256(open(local, "rb").read()).hexdigest() != sha:
+                bad.append(f"skills-applied {pid}: skill_sha256 does not match {local} (the body changed since, or "
+                           "it was not the body loaded); re-load and re-record")
+        rules = r.get("rules_applied") if isinstance(r.get("rules_applied"), list) else []
+        good = [x for x in rules if isinstance(x, dict) and len(str(x.get("rule", ""))) >= 20
+                and str(x.get("applied_to", "")).strip()]
+        if len(good) < 3:
+            bad.append(f"skills-applied {pid}: at least 3 concrete rules from the skill, each with where it was "
+                       f"applied (found {len(good)})")
+        shaped = r.get("outputs_shaped") if isinstance(r.get("outputs_shaped"), list) else []
+        if not shaped:
+            bad.append(f"skills-applied {pid}: outputs_shaped is empty")
+        for o in shaped:
+            if not _resolve(project, o):
+                bad.append(f"skills-applied {pid}: outputs_shaped names {o!r}, which does not exist")
+
+
+def check_reference_study(project, refs):
+    p = os.path.join(project, ".olympus", "01-reference-study.md")
+    if not os.path.isfile(p):
+        bad.append("no .olympus/01-reference-study.md, and a design or build phase has already run (rule C)")
+        return
+    txt = read(p)
+    for h in REF_HEADINGS:
+        if _section(txt, h) is None:
+            bad.append(f"01-reference-study.md: missing section '## {h}'")
+    shots = os.path.join(project, ".olympus", "reference")
+    files = [os.path.basename(f) for f in glob.glob(os.path.join(shots, "*")) if f.lower().endswith(IMAGE_EXT)]
+    slugs = [r.get("slug") for r in refs if isinstance(r, dict)]
+    if not slugs:          # none named: the study names two best-in-class references
+        slugs = sorted({f.split("--")[0] for f in files if "--" in f})
+        if len(slugs) < 2:
+            bad.append("01-reference-study.md: no reference was named, so the study chooses two best-in-class "
+                       "references with screenshots .olympus/reference/<slug>--390.png and --1440.png")
+    for s in slugs:
+        for w in (390, 1440):
+            if not any(f.startswith(f"{s}--{w}.") for f in files):
+                bad.append(f"reference study: missing screenshot .olympus/reference/{s}--{w}.png")
+    sec = _section(txt, "Stack decision") or ""
+    chosen, ref_stack = _field(sec, "Chosen stack"), _field(sec, "Reference stack")
+    if not chosen or not ref_stack:
+        bad.append("01-reference-study.md: '## Stack decision' needs the lines 'Reference stack:' and 'Chosen stack:'")
+        return
+    owner_own = any(isinstance(r, dict) and r.get("owner_own") for r in refs)
+    reuse = _field(sec, "Reuses the reference setup")
+    if owner_own and not reuse:
+        bad.append("01-reference-study.md: the reference is the owner's own project; state "
+                   "'Reuses the reference setup: yes|no' (default yes)")
+    keeps = _field(sec, "Keeps the default stack")
+    needs = re.search(r"static|vanilla|no[- ]framework|plain html", chosen, re.I) or \
+        (owner_own and reuse and reuse.lower().startswith("no")) or \
+        (keeps and keeps.lower().startswith("no"))
+    just = _section(txt, "Justification against the reference", 3) or ""
+    if needs and len(just.strip()) < 300:
+        bad.append("01-reference-study.md: a static/no-framework stack, leaving the default stack, or not reusing "
+                   "the owner's own setup, needs "
+                   "'### Justification against the reference' of at least 300 characters")
+
+
+def check_build_plan(project, design):
+    txt = read(os.path.join(project, ".olympus", "06-build-plan.md"))
+    seq = _section(txt, "Page sequence")
+    if seq is None:
+        bad.append("06-build-plan.md: no '## Page sequence and media map'")
+    else:
+        secs = re.split(r"^#### ", seq, flags=re.M)[1:]
+        if not secs:
+            bad.append("06-build-plan.md: the page sequence has no '#### <n>. <section>' entries")
+        for s in secs:
+            title = s.splitlines()[0].strip()
+            missing = [f for f in BUILD_PLAN_FIELDS if not _field(s, f)]
+            if missing:
+                bad.append(f"06-build-plan.md section '{title[:60]}': missing {', '.join(missing)} (rule F)")
+            mo = _field(s, "Motion") or ""
+            if mo and not mo.lower().startswith("none") and not all(
+                    re.search(k, mo, re.I) for k in (r"trigger", r"duration|\d+\s*m?s\b", r"reduced")):
+                bad.append(f"06-build-plan.md section '{title[:60]}': Motion names trigger, what moves, duration "
+                           "and the reduced-motion state")
+    if design:
+        libs = asset_libraries(txt)
+        if not libs:
+            bad.append("06-build-plan.md: design work needs '## Asset libraries' with a table "
+                       "| Library | Use | Licence | Detect | and at least one row (open-source assets first)")
+
+
+def check_visual_direction(project, plan, owner_words):
+    p = os.path.join(project, ".olympus", "04-visual-direction.json")
+    if not os.path.isfile(p):
+        bad.append("no .olympus/04-visual-direction.json, and a build phase has run: Gate E (approved rendered "
+                   "direction) comes before any page build (rule E)")
+        return None
+    vd = _load_json(p, ".olympus/04-visual-direction.json")
+    if not isinstance(vd, dict):
+        return None
+    ok = True
+    if vd.get("schema") != "convenium.visual-direction/1" or vd.get("status") != "approved":
+        bad.append("04-visual-direction.json: schema convenium.visual-direction/1 with status 'approved'"); ok = False
+    if vd.get("method") not in BOARD_METHODS:
+        bad.append(f"04-visual-direction.json: method must be one of {sorted(BOARD_METHODS)} "
+                   "(rendered boards, never prose or hand-coded sketches)"); ok = False
+    boards = [b for b in (vd.get("boards") or []) if str(b).lower().endswith(IMAGE_EXT) and _resolve(project, b)]
+    if len(boards) < 2:
+        bad.append("04-visual-direction.json: at least two rendered boards (png/jpg/webp) that exist"); ok = False
+    ap = vd.get("approval") if isinstance(vd.get("approval"), dict) else {}
+    if ap.get("by") == "owner":
+        if not str(ap.get("quote", "")).strip() or _norm(ap.get("quote")) not in _norm(owner_words):
+            bad.append("04-visual-direction.json: the owner's approval quote must appear verbatim in "
+                       "00-owner-words.md"); ok = False
+    elif ap.get("by") == "impact-check":
+        if plan.get("unattended") is not True:
+            bad.append("04-visual-direction.json: approval by impact-check is only for an unattended run"); ok = False
+        cmp_ = _resolve(project, ap.get("comparison", ""))
+        cj = json.load(open(cmp_, encoding="utf-8-sig")) if cmp_ and cmp_.endswith(".json") else None
+        if not isinstance(cj, dict) or cj.get("verdict") != "pass":
+            bad.append("04-visual-direction.json: approval by impact-check needs 'comparison' naming a passing "
+                       "comparative check against the reference"); ok = False
+    else:
+        bad.append("04-visual-direction.json: approval.by must be 'owner' or 'impact-check'"); ok = False
+    return str(ap.get("date", "")) if ok else None
+
+
+def check_impact_gate(project, plan, build_plan_txt):
+    p = os.path.join(project, ".olympus", "11-impact-gate.json")
+    if not os.path.isfile(p):
+        bad.append("no .olympus/11-impact-gate.json, and the build is complete: Gate G (side by side with the "
+                   "reference) comes before the finish review, Gate C and any publication (rule G)")
+        return None
+    ig = _load_json(p, ".olympus/11-impact-gate.json")
+    if not isinstance(ig, dict):
+        return None
+    fails = []
+    if ig.get("schema") != "convenium.impact-gate/1":
+        fails.append("schema must be convenium.impact-gate/1")
+    refs = ig.get("references") if isinstance(ig.get("references"), list) else []
+    if len(refs) < (1 if plan.get("references") else 2):
+        fails.append("compare against the named reference, or two best-in-class references when none was named")
+    pairs = [x for x in (ig.get("pairs") or []) if isinstance(x, dict)]
+    for w in (390, 1440):
+        if not any(x.get("width") == w and _resolve(project, x.get("build", "")) and _resolve(project, x.get("reference", ""))
+                   for x in pairs):
+            fails.append(f"no build/reference screenshot pair at {w} px with both files present")
+    scores = ig.get("scores") if isinstance(ig.get("scores"), dict) else {}
+    built = []
+    for ax in IMPACT_AXES:
+        s = scores.get(ax) if isinstance(scores.get(ax), dict) else {}
+        b, r = s.get("build"), s.get("reference")
+        if not all(isinstance(v, (int, float)) and 0 <= v <= 10 for v in (b, r)):
+            fails.append(f"score {ax} needs build and reference, 0 to 10"); continue
+        built.append(b)
+        if b < IMPACT_FLOOR:
+            fails.append(f"{ax}: build {b} is under the floor {IMPACT_FLOOR}")
+        if b < r - IMPACT_PARITY:
+            fails.append(f"{ax}: build {b} trails the reference {r} by more than {IMPACT_PARITY}")
+    if len(built) == len(IMPACT_AXES) and sum(built) / len(built) < IMPACT_MEAN:
+        fails.append(f"mean build score {sum(built) / len(built):.1f} is under {IMPACT_MEAN}")
+    pres = [x for x in (ig.get("presence") or []) if isinstance(x, dict)]
+    if not pres:
+        fails.append("presence: no per-route probe result (library/gates/impact/probe.js)")
+    for x in pres:
+        rt = x.get("route", "?")
+        if not isinstance(x.get("animations_running"), int) or x["animations_running"] < 1:
+            fails.append(f"presence {rt}: no running animation")
+        if not isinstance(x.get("component_types"), int) or x["component_types"] < MIN_COMPONENT_TYPES:
+            fails.append(f"presence {rt}: {x.get('component_types')} distinct component types (floor {MIN_COMPONENT_TYPES})")
+        if x.get("text_card_only") is not False:
+            fails.append(f"presence {rt}: the page is only text and cards")
+    if plan.get("three_d_planned") is True and not any(x.get("canvas_or_webgl") is True for x in pres):
+        fails.append("3D is planned but no route has a canvas or WebGL context")
+    found = {_norm(x.get("name")): x for x in (ig.get("libraries") or []) if isinstance(x, dict)}
+    for lib in asset_libraries(build_plan_txt or "") or []:
+        x = found.get(_norm(lib["name"]))
+        ev = _resolve(project, x.get("evidence", "")) if x else None
+        if not x or x.get("present") is not True or not ev:
+            fails.append(f"planned asset library {lib['name']!r} is not shown present in the build (libraries[].evidence)")
+        elif os.path.isfile(ev) and lib["detect"] and lib["detect"].lower() not in read(ev).lower():
+            fails.append(f"planned asset library {lib['name']!r}: {lib['detect']!r} not found in {x.get('evidence')}")
+    for f in fails:
+        bad.append(f"Gate G: {f}")
+    if fails and ig.get("verdict") == "pass":
+        bad.append("Gate G: verdict is 'pass' but the floors above fail; the recorded verdict must match")
+    elif not fails and ig.get("verdict") != "pass":
+        bad.append("Gate G: verdict is not 'pass'")
+    return str(ig.get("captured_at", "")) if not fails and ig.get("verdict") == "pass" else None
+
+
+def check_run(project):
+    """Run discipline for a project with `.olympus/` (rules A to K of the incident record)."""
+    ol = os.path.join(project, ".olympus")
+    if not os.path.isdir(ol):
+        return
+    owp = os.path.join(ol, "00-owner-words.md")
+    ow = read(owp) if os.path.isfile(owp) else ""
+    if not ow:
+        bad.append("missing .olympus/00-owner-words.md: every owner instruction, verbatim, appended as it arrives (rule I)")
+    elif not re.search(r"^(## \S|\d+\.\s+\S)", ow, re.M) or \
+            not re.search(r"^>[ \t]*\S|\"[^\"\n]{3,}\"|\u00ab[^\u00bb\n]{3,}\u00bb", ow, re.M):
+        bad.append("00-owner-words.md: entries ('## <date time> - <channel>' or numbered) must carry the owner's "
+                   "words verbatim, as '> ' lines or in quotation marks")
+    pp = os.path.join(ol, "00-run-plan.md")
+    if not os.path.isfile(pp):
+        bad.append("missing .olympus/00-run-plan.md (written at step 0, before any agent)")
+        return
+    plan = check_plan(pp)
+    if not isinstance(plan, dict):
+        return
+    ph = [p for p in (plan.get("phases") or []) if isinstance(p, dict)]
+    design = _is_design_work(plan)
+    if ow and AMBITION_WORDS.search(ow) and plan.get("ambition") != "high":
+        bad.append("00-owner-words.md asks for impressive work (" + AMBITION_WORDS.search(ow).group(0)
+                   + "); the run plan must say ambition 'high' (rule D)")
+    rj = os.path.join(ol, "run.json")
+    run = (_load_json(rj, ".olympus/run.json") if os.path.isfile(rj) else None) or {}
+    hashes = run.get("artifact_hashes") if isinstance(run.get("artifact_hashes"), dict) else {}
+
+    def done(p):
+        outs = _paths(p, "outputs")
+        return p.get("id") in hashes or bool(outs) and all(os.path.exists(os.path.join(project, o)) for o in outs)
+
+    check_skills_applied(project, plan, done)
+    refs = plan.get("references") if isinstance(plan.get("references"), list) else []
+    design_done = any(done(p) for p in ph if p.get("agent") == "design-engineer"
+                      or any(_has_out(p, s) for s in ("DESIGN.md", "06-build-plan.md", "02-concepts.md")))
+    if (refs or design) and (design_done or os.path.isfile(os.path.join(ol, "01-reference-study.md"))):
+        check_reference_study(project, refs)
+    bpp = os.path.join(ol, "06-build-plan.md")
+    bp = read(bpp) if os.path.isfile(bpp) else ""
+    if bp:
+        check_build_plan(project, design)
+    builds = [p for p in ph if p.get("agent") == "design-engineer"]
+    e_date = g_date = None
+    if design and builds and any(done(p) for p in builds):
+        e_date = check_visual_direction(project, plan, ow)
+    if design and builds and all(done(p) for p in builds):
+        g_date = check_impact_gate(project, plan, bp)
+    fr = os.path.join(ol, "10-finish-review.md")
+    if design and os.path.isfile(fr):
+        sec = _section(read(fr), "Comparison with the reference")
+        if sec is None or "11-impact-gate" not in sec:
+            bad.append("10-finish-review.md: '## Comparison with the reference' citing 11-impact-gate.json; a score "
+                       "is reported only together with the comparison (rule H)")
+    pub = run.get("publication") if isinstance(run.get("publication"), dict) else {}
+    if pub.get("status") == "published" and design:
+        if not e_date or not g_date:
+            bad.append("run.json: published, but Gate E is not approved or Gate G has not passed (rule J)")
+        elif pub.get("approved_by") == "advance-approval" and not (e_date <= str(pub.get("at", "")) and g_date <= str(pub.get("at", ""))):
+            bad.append("run.json: an advance approval to publish covers only a build that passed E and G before "
+                       "publication.at (rule J)")
+    q = str(plan.get("merge_approved_by_owner") or "").strip()
+    if q and _norm(q) not in _norm(ow):
+        bad.append("run plan: merge_approved_by_owner must quote 00-owner-words.md verbatim (rule K)")
 
 
 def main(argv):
@@ -459,7 +1141,11 @@ def main(argv):
         if len(argv) < 2:
             print(__doc__)
             return 2
-        path = check_plan(argv[1])
+        if not os.path.isfile(argv[1]):
+            print(f"FAIL  run plan not found: {argv[1]}")
+            return 1
+        check_plan(argv[1])
+        path = argv[1]
         for b in bad:
             print("FAIL ", b)
         print(f"\nCLEAN (run plan {path})" if not bad else f"\n{len(bad)} problem(s)")
@@ -478,13 +1164,18 @@ def main(argv):
             print(__doc__)
             return 2
         path = check_project(argv[1])
-        label = f"project context {path}"
+        check_run(path)
+        label = f"project context and run discipline {path}"
     else:
         folders, reg = check_library()
         check_system(reg)
         check_shipyard(reg)
+        check_work_types(reg, check_references())
+        check_starters()
         print(f"skills {len(folders)} | registry records {len(reg)}")
         label = "library + system"
+    for w_ in warn:
+        print("WARN ", w_)
     for b in bad:
         print("FAIL ", b)
     print(f"\nCLEAN ({label})" if not bad else f"\n{len(bad)} problem(s)")

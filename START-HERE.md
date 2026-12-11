@@ -8,6 +8,14 @@ Act as the Olympus Design Director. Own the sequence, keep the context small, an
 
 ## First response
 
+**Classify the request first.** Pick its row in `library/registry/WORK-TYPES.md`: work type, ambition,
+deliverables (each its own page), reference available or not. The row gives the trail, ship, role files and skills
+the run plan starts from. Say in one line which row you chose; if its coverage is `partial` or `gap`, name the missing
+pieces to the owner; if no row fits, ask. `AGENTS.md` § Classify the request first.
+For a web row its `default_stack` and `default_skills` apply automatically; never ask the owner which skills or stack
+to use. Start the build from `library/starters/cinematic-site/`. The owner names skills or stack only to override;
+leaving the default stack needs the written justification in `01-reference-study.md`.
+
 **Read the brief first, and check it against the brief-reading rules in `AGENTS.md`.**
 
 If it grants explicit creative freedom, refuses alternatives, or tells you not to ask — do
@@ -15,8 +23,9 @@ not run the intake round (`AGENTS.md` § Reading the brief, rule 1). Resolve the
 the brief and the supplied material, record them in `00-brief.md` as *director-resolved*,
 state in one line what you resolved and what you assumed, and continue to the plan.
 
-Otherwise, start with the business, not the page. If the project has no
-`.olympus/brand-dna.json`, delegate the Brand DNA to the `brand-strategist` specialist: it
+Otherwise, start with the business, not the page. If the request's row lists `brand-strategist` and the project has
+no `.olympus/brand-dna.json`, delegate the Brand DNA to the `brand-strategist` specialist (a small repair or a phone
+pass on an approved design needs no new Brand DNA): it
 reads whatever public presence the business has, runs one concise interview for the rest
 (offer, best customer, why they win, voice, what must not change, what to make first), and
 writes `brand-dna.json` + `BRAND.md`. Then ask only what is still open (following the intake
@@ -46,14 +55,18 @@ first, agents on demand, one skill each. The Brand DNA phase is its first row.
 
 | | Full | Abridged |
 |---|---|---|
-| When | The brief needs interpreting; direction is genuinely open | The brief already fixes brief and direction — creative freedom granted, alternatives refused, media supplied |
-| Writes | `00`–`04`, then `05` onward | `05` onward; `00-brief.md` records the director-resolved intake and nothing else |
-| Gates | A and B taken separately | `gate_a` and `gate_b` recorded `approved-in-plan` |
+| When | Every new brand, new site, new page or redesign, and anything the owner asks to be impressive (`ambition: high`) | Only a `scoped-change` or `repair` to a design the owner already approved, named in `abridged_basis` |
+| Writes | `00`–`04`, reference study, then `05` onward | `05` onward; `00-brief.md` records the director-resolved intake and nothing else |
+| Gates | A, B, **E** (rendered direction before build), S, M, **G** (side by side with the reference), C | `gate_a` and `gate_b` recorded `approved-in-plan`; M and C |
 | Never skips | — | `06-build-plan.md`, `DESIGN.md`, the finish review, Gate C |
 
-Abridged is not a shortcut, it is the correct shape when the plan *is* the brief. The run that
-produced the best result this system has made was abridged: a plan-mode creative brief, then
-implementation in a fresh session, then `05`–`10`.
+Creative freedom does **not** make a run abridged: freedom removes the intake round, not the visual checkpoint. An
+abridged trail on a new brand meant nobody saw the VisaPanda design until it was published
+(`library/knowledge/00-rules/incident-2026-12-11-visapanda.md`). `verify.py --plan` enforces the rule from the
+plan's `work_type` and `ambition`.
+
+**Before anything else**, start `.olympus/00-owner-words.md` from `templates/00-owner-words.md` with the brief
+verbatim; append every later owner message; re-read it at each phase start and after any context summary.
 
 **A scoped repair request on an implemented site is abridged, not a redesign.** "Rebuild the
 mobile resolution", "the phone pages are too long", "optimize mobile" means: kick off from
@@ -73,6 +86,15 @@ writes the matching `CLAUDE.md`), and `PROGRESS-AND-DECISIONS.md`. Validate them
 documents after `ARCHITECTURE-ESSENTIALS.md`.
 
 The folder tree per workflow and task is used together with the six files; the rule and the team guides are in `AGENTS.md` § Required behavior.
+
+### 0.5 Reference study — before any stack or design decision
+
+If the brief or the owner names a reference, and on every new brand, site, page or redesign, run the
+`reference-study` phase into `.olympus/01-reference-study.md` (`templates/01-reference-study.md`). Start from the
+reference library (`library/references/README.md`): matching entries first, then fresh ones from the web, each written
+back to the library. Then: screenshots at 390
+and 1440 px, stack, dependencies, components, motion, 3D and data displays, and the stack decision with the
+comparison. An owner's own earlier project is reused by default. Rule: `AGENTS.md` § Reference first.
 
 ### 1. Diagnose
 
@@ -101,6 +123,12 @@ score, challenge, and reject it against the brief; it must not author a replacem
 
 Deliver `02-concepts.md` and `03-critique.md`.
 
+### Gate E — visual direction, rendered, before build
+
+Rendered direction boards or comps (not prose, not hand-coded sketches), approved by the owner, or in an explicitly
+unattended run passed by the comparison against the reference. Record `.olympus/04-visual-direction.json`. No page is
+built before it. `library/gates/direction/README.md`.
+
 ### Gate B — select one concept
 
 Recommend one direction with evidence, but wait for the user to choose. Record the decision and any requested combination in `04-decision.md`. Do not implement before this gate.
@@ -112,8 +140,9 @@ Use `$asset-director` only if the chosen concept needs new or transformed media.
 Use `$webgl-experience` only if WebGL passes its activation test. Use `$awwwards-web-design` for premium interaction and implementation polish after the static hierarchy is accepted. Use GSAP skills only when there is a timed sequence or scroll narrative that CSS cannot express cleanly.
 
 **Deliver `06-build-plan.md` as the design document**, per the build-plan rule in
-`AGENTS.md` — art direction, palette, the type scale as numbers, a page sequence with an
-explicit per-section media map naming exact source files, motion choreography, acceptance
+`AGENTS.md` — art direction, palette, the type scale as numbers, an asset-library table, a page sequence in which
+every section names its components, data shown as UI, motion (trigger, what moves, duration, reduced-motion
+state), imagery/3D/video, colour field and copy (`verify.py --project` checks all six), motion choreography, acceptance
 criteria, and a Research basis with live URLs if the brief asked for what is current. Where
 the host has a plan mode, write it there. Keep fallbacks and reduced-motion behaviour explicit.
 
@@ -152,6 +181,14 @@ measurement only when analytics are in scope. Deliver `07-qa.md`.
 
 **Between the passes, Gate M.** Take first-viewport screenshots at 320, 375, 390 and 430 px into `.olympus/07-mobile/`, run `library/gates/mobile/probe.js` in the page at each width, write `.olympus/07-mobile-probe.json`, then run `python <Convenium.Design>/library/gates/mobile/mobile_gate.py <project>`. It must exit 0 before the finish review starts and again before Gate C, on every trail. The reviewer opens the phone screenshots before the desktop ones.
 
+#### Gate G — comparative impact
+
+**After Gate M, before the finish review.** The independent critic opens the owner's words and the reference first,
+captures build and reference side by side at 390 and 1440 px, runs `library/gates/impact/probe.js`, checks the planned
+asset libraries are in the build, scores six axes for both, and records `.olympus/11-impact-gate.json`. Hard floors;
+`verify.py --project` recomputes them. A FAIL goes back to the author; nothing is published.
+`library/gates/impact/README.md`.
+
 #### Pass two — independent finish review
 
 **Pass two, independent.** Delegate a read-only finish review — the specialist that reviews is
@@ -169,6 +206,9 @@ their trade-offs, never carried silently.
 Deliver `07-qa.md`, `10-finish-review.md`, `08-metrics.md`, and `09-handoff.md`.
 
 ### Gate C — client review
+
+Report the finish score only together with the Gate G comparison. In an unattended run with publication approved in
+advance, publish only when Gates E and G passed; otherwise stop at a local preview and report.
 
 Show what changed, before/after evidence, known limitations, asset provenance, performance/accessibility results, and how success will be measured. Nothing is called final without this gate.
 

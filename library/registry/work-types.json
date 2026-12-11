@@ -1,0 +1,447 @@
+{
+ "version": 1,
+ "note": "Step 1 of every run: classify the request into one row (work type, ambition, deliverables, reference available), then build the run plan from that row. The `work_type` value goes into 00-run-plan.md and is checked by verify.py --plan. `coverage` says honestly how far the system carries this kind of work today. WORK-TYPES.md is generated from this file by `python library/tools/project.py digest`.",
+ "requests": [
+  {
+   "id": "cinematic-site",
+   "label": "Cinematic marketing site, new (pinned scroll, 3D, film)",
+   "work_type": "new-site",
+   "ambition": "high",
+   "trail": "full",
+   "ship": "ss-full-run",
+   "agents": [
+    "brand-strategist",
+    "visual-analyst",
+    "asset-producer",
+    "design-engineer",
+    "independent-critic"
+   ],
+   "skills": [
+    "product-marketing",
+    "reference-deconstruction",
+    "concept-studio",
+    "asset-director",
+    "impeccable",
+    "mobile-web-app",
+    "cinematic-gsap-lenis-motion-system",
+    "webgl-experience",
+    "threejs-build",
+    "visual-qa"
+   ],
+   "reference_types": [
+    "cinematic-site"
+   ],
+   "coverage": "end-to-end",
+   "gaps": "Gate G and the reference library are new (2026-12-11) and not yet proven on a full run.",
+   "default_stack": {
+    "summary": "Vite, React 19, TypeScript, GSAP with ScrollTrigger and SplitText via @gsap/react, Lenis, three.js with @react-three/fiber and drei; multi-page (one HTML entry per page)",
+    "packages": [
+     "vite",
+     "react",
+     "react-dom",
+     "typescript",
+     "gsap",
+     "@gsap/react",
+     "lenis",
+     "three",
+     "@react-three/fiber",
+     "@react-three/drei"
+    ],
+    "multi_page": true,
+    "starter": "library/starters/cinematic-site",
+    "source": "VisaPanda hero preview, approved by owner on 2026-12-11 (reference entry visapanda-hero-preview)"
+   },
+   "default_skills": {
+    "design-director": [
+     "frontend-design:frontend-design",
+     "impeccable"
+    ],
+    "design-engineer": [
+     "frontend-design:frontend-design",
+     "emil-design-eng",
+     "impeccable",
+     "gsap-core",
+     "gsap-scrolltrigger",
+     "gsap-timeline",
+     "gsap-react",
+     "gsap-performance",
+     "three-guide:three-guide"
+    ],
+    "independent-critic": [
+     "web-design-pro:web-design-pro",
+     "design:design-critique",
+     "design:accessibility-review"
+    ]
+   }
+  },
+  {
+   "id": "marketing-site",
+   "label": "Company or product marketing site, new",
+   "work_type": "new-site",
+   "ambition": "standard",
+   "trail": "full",
+   "ship": "ss-full-run",
+   "agents": [
+    "brand-strategist",
+    "visual-analyst",
+    "design-engineer",
+    "independent-critic"
+   ],
+   "skills": [
+    "product-marketing",
+    "reference-deconstruction",
+    "site-architecture",
+    "concept-studio",
+    "impeccable",
+    "taste-skill",
+    "mobile-web-app",
+    "gsap-scrolltrigger",
+    "visual-qa"
+   ],
+   "reference_types": [
+    "marketing-site"
+   ],
+   "coverage": "end-to-end",
+   "gaps": "none known",
+   "default_stack": {
+    "summary": "Vite, React 19, TypeScript, GSAP with ScrollTrigger and SplitText via @gsap/react, Lenis, three.js with @react-three/fiber and drei; multi-page (one HTML entry per page)",
+    "packages": [
+     "vite",
+     "react",
+     "react-dom",
+     "typescript",
+     "gsap",
+     "@gsap/react",
+     "lenis",
+     "three",
+     "@react-three/fiber",
+     "@react-three/drei"
+    ],
+    "multi_page": true,
+    "starter": "library/starters/cinematic-site",
+    "source": "VisaPanda hero preview, approved by owner on 2026-12-11 (reference entry visapanda-hero-preview)"
+   },
+   "default_skills": {
+    "design-director": [
+     "frontend-design:frontend-design",
+     "impeccable"
+    ],
+    "design-engineer": [
+     "frontend-design:frontend-design",
+     "emil-design-eng",
+     "impeccable",
+     "gsap-core",
+     "gsap-scrolltrigger",
+     "gsap-timeline",
+     "gsap-react",
+     "gsap-performance",
+     "three-guide:three-guide"
+    ],
+    "independent-critic": [
+     "web-design-pro:web-design-pro",
+     "design:design-critique",
+     "design:accessibility-review"
+    ]
+   }
+  },
+  {
+   "id": "offer-page",
+   "label": "Offer or pitch page (pricing, deal calculator, proposal)",
+   "work_type": "new-page",
+   "ambition": "high",
+   "trail": "full",
+   "ship": "ss-full-run",
+   "agents": [
+    "visual-analyst",
+    "design-engineer",
+    "independent-critic"
+   ],
+   "skills": [
+    "reference-deconstruction",
+    "copywriting",
+    "ui-ux",
+    "impeccable",
+    "mobile-web-app",
+    "visual-qa"
+   ],
+   "reference_types": [
+    "offer-page"
+   ],
+   "coverage": "partial",
+   "gaps": "No pricing or calculator skill: the Rayda offer entry is the only model. Always its own page, separate from the concept site (rule K).",
+   "default_stack": {
+    "summary": "Vite, React 19, TypeScript, GSAP with ScrollTrigger and SplitText via @gsap/react, Lenis, three.js with @react-three/fiber and drei; multi-page (one HTML entry per page)",
+    "packages": [
+     "vite",
+     "react",
+     "react-dom",
+     "typescript",
+     "gsap",
+     "@gsap/react",
+     "lenis",
+     "three",
+     "@react-three/fiber",
+     "@react-three/drei"
+    ],
+    "multi_page": true,
+    "starter": "library/starters/cinematic-site",
+    "source": "VisaPanda hero preview, approved by owner on 2026-12-11 (reference entry visapanda-hero-preview)",
+    "note": "Own page and route, separate from any concept site (rule: separate deliverables)."
+   },
+   "default_skills": {
+    "design-director": [
+     "frontend-design:frontend-design",
+     "impeccable"
+    ],
+    "design-engineer": [
+     "frontend-design:frontend-design",
+     "emil-design-eng",
+     "impeccable",
+     "gsap-core",
+     "gsap-scrolltrigger",
+     "gsap-timeline",
+     "gsap-react",
+     "gsap-performance",
+     "three-guide:three-guide"
+    ],
+    "independent-critic": [
+     "web-design-pro:web-design-pro",
+     "design:design-critique",
+     "design:accessibility-review"
+    ]
+   }
+  },
+  {
+   "id": "redesign",
+   "label": "Redesign of an existing site or page",
+   "work_type": "redesign",
+   "ambition": "standard",
+   "trail": "full",
+   "ship": "ss-full-run",
+   "agents": [
+    "brand-strategist",
+    "visual-analyst",
+    "design-engineer",
+    "independent-critic"
+   ],
+   "skills": [
+    "ux-evidence-audit",
+    "reference-deconstruction",
+    "concept-studio",
+    "impeccable",
+    "mobile-web-app",
+    "visual-qa"
+   ],
+   "reference_types": [
+    "marketing-site",
+    "cinematic-site"
+   ],
+   "coverage": "end-to-end",
+   "gaps": "none known",
+   "default_stack": {
+    "summary": "Vite, React 19, TypeScript, GSAP with ScrollTrigger and SplitText via @gsap/react, Lenis, three.js with @react-three/fiber and drei; multi-page (one HTML entry per page)",
+    "packages": [
+     "vite",
+     "react",
+     "react-dom",
+     "typescript",
+     "gsap",
+     "@gsap/react",
+     "lenis",
+     "three",
+     "@react-three/fiber",
+     "@react-three/drei"
+    ],
+    "multi_page": true,
+    "starter": "library/starters/cinematic-site",
+    "source": "VisaPanda hero preview, approved by owner on 2026-12-11 (reference entry visapanda-hero-preview)",
+    "note": "Applies when the site is rebuilt. A redesign that keeps the existing codebase keeps its stack and says so in the stack decision."
+   },
+   "default_skills": {
+    "design-director": [
+     "frontend-design:frontend-design",
+     "impeccable"
+    ],
+    "design-engineer": [
+     "frontend-design:frontend-design",
+     "emil-design-eng",
+     "impeccable",
+     "gsap-core",
+     "gsap-scrolltrigger",
+     "gsap-timeline",
+     "gsap-react",
+     "gsap-performance",
+     "three-guide:three-guide"
+    ],
+    "independent-critic": [
+     "web-design-pro:web-design-pro",
+     "design:design-critique",
+     "design:accessibility-review"
+    ]
+   }
+  },
+  {
+   "id": "app-ui",
+   "label": "Web app or product UI (screens, flows, components)",
+   "work_type": "new-app",
+   "ambition": "standard",
+   "trail": "full",
+   "ship": "ss-full-run",
+   "agents": [
+    "visual-analyst",
+    "design-engineer",
+    "independent-critic"
+   ],
+   "skills": [
+    "ui-ux",
+    "reference-deconstruction",
+    "impeccable",
+    "taste-skill",
+    "emil-design-eng",
+    "mobile-web-app",
+    "visual-qa"
+   ],
+   "reference_types": [
+    "app-ui"
+   ],
+   "coverage": "partial",
+   "gaps": "The pipeline skills concept-studio, award-rubric and visual-qa are written for websites; Gate M and the Gate G probe measure web pages only; no app-ui reference in the library; native mobile apps are not covered at all."
+  },
+  {
+   "id": "dashboard",
+   "label": "Dashboard or data-heavy interface",
+   "work_type": "dashboard",
+   "ambition": "standard",
+   "trail": "full",
+   "ship": "ss-full-run",
+   "agents": [
+    "visual-analyst",
+    "design-engineer",
+    "independent-critic"
+   ],
+   "skills": [
+    "ui-ux",
+    "reference-deconstruction",
+    "impeccable",
+    "better-colors",
+    "visual-qa"
+   ],
+   "reference_types": [
+    "dashboard"
+   ],
+   "coverage": "gap",
+   "gaps": "No routed data-visualisation skill in the registry and no dashboard reference; a run would rely on generic UI skills."
+  },
+  {
+   "id": "brand-identity",
+   "label": "Brand identity, logo, mascot (no website build)",
+   "work_type": "new-brand",
+   "ambition": "high",
+   "trail": "full",
+   "ship": "ss-full-run",
+   "agents": [
+    "brand-strategist",
+    "asset-producer",
+    "independent-critic"
+   ],
+   "skills": [
+    "product-marketing",
+    "convenium-design-taste-interview",
+    "brand-identity-studio",
+    "award-rubric"
+   ],
+   "reference_types": [
+    "brand"
+   ],
+   "coverage": "partial",
+   "gaps": "No brand-only ship in workflows.json (the run plan sets mobile_gate 'not-applicable: concept-only'); Gate G is defined for web builds; no brand reference in the library."
+  },
+  {
+   "id": "video",
+   "label": "Video, reel or brand film",
+   "work_type": "video",
+   "ambition": "high",
+   "trail": "full",
+   "ship": "ss-full-run",
+   "agents": [
+    "design-director"
+   ],
+   "skills": [
+    "video"
+   ],
+   "reference_types": [
+    "video"
+   ],
+   "coverage": "partial",
+   "gaps": "Production runs in ../convenium-mediastudio; Olympus plans and hands over. No video ship here and no video reference in the library."
+  },
+  {
+   "id": "small-repair",
+   "label": "Small change or repair to an approved design",
+   "work_type": "scoped-change",
+   "ambition": "standard",
+   "trail": "abridged",
+   "ship": "ss-abridged",
+   "agents": [
+    "design-engineer",
+    "independent-critic"
+   ],
+   "skills": [
+    "impeccable",
+    "visual-qa"
+   ],
+   "reference_types": [],
+   "coverage": "end-to-end",
+   "gaps": "The approved design is the reference; abridged_basis names it."
+  },
+  {
+   "id": "mobile-repair",
+   "label": "Phone pass on a built site (one site or a fleet)",
+   "work_type": "repair",
+   "ambition": "standard",
+   "trail": "abridged",
+   "ship": "ss-mobile-retrofit",
+   "agents": [
+    "fleet-measurer",
+    "design-engineer",
+    "independent-critic"
+   ],
+   "skills": [
+    "mobile-app-shell",
+    "visual-qa"
+   ],
+   "reference_types": [],
+   "coverage": "end-to-end",
+   "gaps": "Several sites at once: trail 'fleet', ship ss-mobile-fleet."
+  },
+  {
+   "id": "concept-only",
+   "label": "Concept or direction only, nothing built",
+   "work_type": "concept-only",
+   "ambition": "standard",
+   "trail": "full",
+   "ship": "ss-full-run",
+   "agents": [
+    "brand-strategist",
+    "visual-analyst",
+    "independent-critic"
+   ],
+   "skills": [
+    "reference-deconstruction",
+    "concept-studio",
+    "award-rubric"
+   ],
+   "reference_types": [
+    "cinematic-site",
+    "marketing-site"
+   ],
+   "coverage": "end-to-end",
+   "gaps": "The run plan sets mobile_gate 'not-applicable: concept-only'."
+  }
+ ],
+ "defaults_rule": "A row's default_stack and default_skills apply automatically: the director loads them without the owner naming any skill or library. The owner names skills or stack only to override. Leaving the default stack needs the written `### Justification against the reference` in 01-reference-study.md.",
+ "skill_notes": {
+  "three-guide:three-guide": "Its body is written for the Convenium homepage guide robot (repo_robot.glb): apply its canvas, DPR, loading and disposal patterns, not its locked values. threejs-build (registry) stays the general 3D build skill.",
+  "external": "Skills with a colon or not in skills.registry.json are host plugin skills listed in registry/external-skills.json; load them with the host's Skill tool. The rest are bundled registry skills."
+ }
+}

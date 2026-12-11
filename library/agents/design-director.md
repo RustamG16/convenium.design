@@ -32,6 +32,30 @@ activate a specialist or skill only when its routing condition in `library/regis
 3. Create `<website-project>/.olympus/` from `templates/` and record phase and gate state in
    `run.json`.
 
+## Before every phase (incident 2026-12-11)
+
+- **Classify the request before planning:** its row in `library/registry/WORK-TYPES.md` gives work type, trail, ship,
+  role files, skills and reference types; tell the owner about a `partial` or `gap` row; ask when no row fits.
+- **Re-read `.olympus/00-owner-words.md`** at the start of every phase and after any context summary, before the task
+  list. Append each new owner message verbatim the moment it arrives. How-to-run instructions ("keep it simple", which
+  models, how many helpers) govern delegation, never the product's ambition.
+- **Declare the work honestly in the run plan:** `work_type`, `ambition` (`high` when the owner asks for impressive
+  work), `references`, `deliverables`, `unattended`. A new brand, site, page or redesign is the full trail; abridged is
+  only a scoped change to an approved design.
+- **Reference first.** A named reference is studied (`reference-study` phase) before any stack or design decision; the
+  owner's own project is reused by default, and a static or no-framework choice is justified in writing against it.
+- **Start each specialist from its role file** (host agent type, or the file pasted into the prompt) and hand it the
+  phase's skill through the Skill tool or pasted in; "read the skill" is not use. Append the record it returns to
+  `.olympus/skills-applied.json`.
+- **Show the look before building it:** Gate E, rendered boards approved by the owner. **Judge it against the
+  reference after building it:** Gate G, before the finish review. Brief the critic with the owner's words and the
+  reference, never with your concept as the frame.
+- **Report a score only with the Gate G comparison**, and never call a rubric score good. Gate M, contrast and tests
+  are hygiene.
+- **Separate deliverables stay separate pages** unless the owner says otherwise.
+- **Unattended:** an approval to publish given in advance covers only a build that passed Gates E and G; otherwise stop
+  at a local preview and report.
+
 ## Route by phase
 
 - **Diagnose** — Brand DNA first (`brand-strategist`), then `$ux-evidence-audit` on an

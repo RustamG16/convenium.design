@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "convenium-design/visual-direction.schema.json",
+  "title": "Gate E: visual direction approved before build (.olympus/04-visual-direction.json)",
+  "description": "Rendered direction boards or comps, approved by the owner (quote verbatim in 00-owner-words.md) or, in an explicitly unattended run, passed by the comparative check against the reference. Rule E; gate document library/gates/direction/README.md.",
+  "type": "object",
+  "required": ["schema", "status", "method", "boards", "approval"],
+  "properties": {
+    "schema": { "const": "convenium.visual-direction/1" },
+    "status": { "enum": ["pending", "approved", "rejected"] },
+    "method": {
+      "enum": ["generated-board", "design-tool-comp", "photographic-moodboard"],
+      "description": "Rendered boards only. Prose, wireframes and hand-coded HTML/SVG sketches are not a direction."
+    },
+    "boards": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "type": "string", "pattern": "\\.(png|jpe?g|webp)$" },
+      "description": "Project-relative image files, for example .olympus/direction/board-1.png. Together they show the first viewport at phone and desktop width, palette and type in use, the signature element (3D, mascot, illustration) and the motion idea."
+    },
+    "covers": { "type": "array", "items": { "type": "string" } },
+    "approval": {
+      "type": "object",
+      "required": ["by", "date"],
+      "properties": {
+        "by": { "enum": ["owner", "impact-check"] },
+        "quote": { "type": "string", "description": "by owner: the owner's approval, verbatim; must appear in 00-owner-words.md." },
+        "comparison": { "type": "string", "description": "by impact-check: path of the passing comparison JSON (same scoring as Gate G) of the boards against the reference." },
+        "date": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}

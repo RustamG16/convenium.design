@@ -21,7 +21,18 @@ current decision needs them.
 
 - **Gates are the user's.** Gate A before concepts, Gate B before implementation, Gate C before
   anything is called final. Gate M (phone evidence, `mobile_gate.py` exits 0) on every trail,
-  before the finish review and again before Gate C. Gate S before paid or metered generation.
+  before the finish review and again before Gate C. Gate S before paid or metered generation. On design work, Gate E
+  (rendered direction approved) before any build and Gate G (side by side with the reference, hard floors) before the
+  finish review, Gate C and publication; Gate M, contrast and tests are hygiene, never quality.
+- **The owner's words are the brief.** `.olympus/00-owner-words.md`, verbatim, re-read at each phase and after any
+  context summary; how-to-run instructions never lower the product's ambition. `AGENTS.md` § The owner's words.
+- **Classify the request first.** One row of `library/registry/WORK-TYPES.md` gives the trail, roles and skills.
+  Its default stack and default skills apply without the owner naming them; the owner names them only to override.
+  `AGENTS.md` § Classify the request first.
+- **Reference first.** A named reference (or any new brand/site/page/redesign) gets a reference study, starting from
+  `library/references/`, before any stack or design decision. `AGENTS.md` § Reference first.
+- **Skills and roles are evidenced.** Each phase starts its agent from the role file and loads its skill through the
+  host mechanism or pasted in; `.olympus/skills-applied.json` records it. `AGENTS.md` § Activation protocol.
 - **One direction, decided at intake.** Alternatives only on request.
   `AGENTS.md` § The direction rule.
 - **The brief is read as written.** Creative freedom cancels intake; a refusal is a rejection
@@ -58,8 +69,8 @@ current decision needs them.
 
 ## The run, step by step
 
-Trail is `full` or `abridged`; abridged collapses `00`–`04` into an approved plan when the user's
-instruction already fixes brief and direction. It never skips `06-build-plan.md`, `DESIGN.md`,
+Trail is `full` or `abridged`; abridged is only for a scoped change or repair to an approved design, never for a new
+brand, site, page, redesign or high-ambition work (`verify.py --plan`). It never skips `06-build-plan.md`, `DESIGN.md`,
 the finish review or Gate C. A scoped repair on a built site is abridged. Greenfield (no
 existing page) starts at the questionnaire. Details: step 0.
 
@@ -67,10 +78,12 @@ existing page) starts at the questionnaire. Details: step 0.
 |---|---|---|
 | Brand DNA, intake | `brand-strategist` writes `.olympus/brand-dna.json` + `BRAND.md`; ask only what is still open | `START-HERE.md` § First response |
 | 0 Run plan | `.olympus/` created, trail chosen, `00-run-plan.md` checked | `START-HERE.md` § 0. Initialize |
+| 0.5 Reference study | `01-reference-study.md`, screenshots, stack decision | `START-HERE.md` § 0.5 Reference study — before any stack or design decision |
 | 1 Audit | `01-audit.md`, observed vs inferred | `START-HERE.md` § 1. Diagnose |
 | Gate A | approve the brief and the frozen direction block | `START-HERE.md` § Gate A — approve the brief |
 | 2 Direction | `02-concepts.md`, one direction | `START-HERE.md` § 2. Create the direction |
 | 2 Critique | `03-critique.md`, read-only score | `START-HERE.md` § Critique the direction |
+| Gate E | rendered direction approved, `04-visual-direction.json` | `START-HERE.md` § Gate E — visual direction, rendered, before build |
 | Gate B | user selects, `04-decision.md` | `START-HERE.md` § Gate B — select one concept |
 | 3 Asset manifest, build plan | `05-asset-manifest.md`, `06-build-plan.md` | `START-HERE.md` § 3. Plan assets and experience |
 | 3.5 Design system | `PRODUCT.md` + `DESIGN.md` as numbers | `START-HERE.md` § 3.5 Commit the design system — before any layout code |
@@ -79,10 +92,12 @@ existing page) starts at the questionnaire. Details: step 0.
 | 5 QA (author) | author's pass, `07-qa.md` | `START-HERE.md` § Pass one — the author's own |
 | 5 Finish review | independent, scored, `10-finish-review.md`, `08-metrics.md` | `START-HERE.md` § Pass two — independent finish review |
 | 5 Gate M | phone evidence at 320, 375, 390, 430 px | `START-HERE.md` § Gate M — phone evidence |
+| 5 Gate G | build vs reference side by side, `11-impact-gate.json` | `START-HERE.md` § Gate G — comparative impact |
 | Gate C | client review | `START-HERE.md` § Gate C — client review |
 | 5 Handoff | `09-handoff.md` | `START-HERE.md` § Handoff |
 
-(Gate M runs between the author's pass and the finish review, and again before Gate C.)
+(Gate M runs between the author's pass and the finish review, and again before Gate C; Gate G follows Gate M and
+precedes the finish review.)
 
 ## Where things live
 
@@ -94,6 +109,9 @@ existing page) starts at the questionnaire. Details: step 0.
 | Registry | `library/registry/skills.registry.json` · `ROUTING-DIGEST.md` (route from this) |
 | Brand DNA (per client project) | `<project>/.olympus/brand-dna.json` · schema `library/schemas/brand-dna.schema.json` |
 | Doctrines | `library/doctrines/` — direction input to the questionnaire |
+| Classify the request (work type → trail, roles, skills) | `library/registry/WORK-TYPES.md` (from `work-types.json`) |
+| Reference library (studied sites, techniques, gaps) | `library/references/` — `references.json`, `entries/`, `shots/` (local only), `techniques.md` |
+| Default stack starter (cinematic and marketing sites) | `library/starters/cinematic-site/` |
 | Catalogues (assets, UI, 3D) · gates · knowledge inbox | `library/catalog/` · `library/gates/` · `knowledge/inbox/README.md` |
 | **Generated, disposable** | `.claude/` · `.agents/skills/` · `.codex/agents/` · `.claude-plugin/` · `ship/data/` |
 | The ship console (crew = agents, ships = workflows) | `ship/index.html` — open in a browser, no build; see `ship/README.md` |

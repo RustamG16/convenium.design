@@ -10,6 +10,9 @@
     "confirmed_at_gate_a": false
   },
   "needed_products": [],
+  "work_type": "new-brand | new-site | new-page | redesign | scoped-change | repair | concept-only",
+  "ambition": "standard | high",
+  "unattended": false,
   "trail": "full | abridged",
   "phase": "intake",
   "gate_a": "pending",
@@ -17,6 +20,14 @@
   "gate_c": "pending",
   "gate_m": "pending",
   "gate_s": "not-required",
+  "gate_e": "pending",
+  "gate_g": "pending",
+  "publication": {
+    "status": "none | local-preview | published",
+    "url": null,
+    "approved_by": "owner | advance-approval",
+    "at": null
+  },
   "approved_direction": null,
   "constraints": [],
   "references": [],

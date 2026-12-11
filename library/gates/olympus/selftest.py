@@ -1,0 +1,487 @@
+#!/usr/bin/env python3
+"""Proof for the run-discipline checks in library/tools/verify.py (incident 2026-12-11, rules A to K).
+
+    python library/gates/olympus/selftest.py           # every case; exit 0 only when all give the expected result
+    python library/gates/olympus/selftest.py -v        # also print verify.py's output per case
+
+Builds one passing design-work project in a temporary folder (six context files, owner's words, a full-trail run plan,
+skills-applied records, reference study, build plan, Gate E and Gate G records, finish review), then breaks one thing
+per case and runs `verify.py --plan` or `verify.py --project`. A case passes when the exit code is the expected one
+and, for a failing case, verify.py's output names the broken rule. stdlib only; the temporary folders are removed.
+"""
+import hashlib, json, os, shutil, subprocess, sys, tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+VERIFY = os.path.join(ROOT, "library", "tools", "verify.py")
+CD = ROOT.replace("\\", "/")
+PNG = b"\x89PNG\r\n\x1a\n" + b"\x00" * 64
+
+
+def skill(cat, sid):
+    return f"{CD}/library/skills/{cat}/{sid}/SKILL.md"
+
+
+def role(a):
+    return f"{CD}/library/agents/{a}.md"
+
+
+def sha(path):
+    return hashlib.sha256(open(path, "rb").read()).hexdigest()
+
+
+OW = ".olympus/00-owner-words.md"
+REF = ".olympus/01-reference-study.md"
+IG = ".olympus/11-impact-gate.json"
+
+
+def base_plan():
+    return {
+        "run": "selftest", "work_type": "new-site", "ambition": "high", "trail": "full", "unattended": False,
+        "references": [{"slug": "ref-a", "name": "Reference A", "url": "https://example.org/a/",
+                        "local_path": None, "owner_own": True}],
+        "three_d_planned": True,
+        "deliverables": [{"name": "concept site", "route": "/"}, {"name": "offer", "route": "/offer/"}],
+        "convenium_design": CD,
+        "phases": [
+            {"id": "brand-dna", "agent": "director", "skill": None, "inputs": [OW],
+             "outputs": [".olympus/BRAND.md"], "stop": "BRAND.md written", "parallel": False},
+            {"id": "reference-study", "agent": "visual-analyst", "role_file": role("visual-analyst"),
+             "skill": "reference-deconstruction", "skill_path": skill("01-design-direction", "reference-deconstruction"),
+             "inputs": [OW], "outputs": [REF], "stop": "screenshots and stack decision written", "parallel": False},
+            {"id": "visual-direction", "agent": "director", "skill": None, "inputs": [OW, REF],
+             "outputs": [".olympus/04-visual-direction.json"], "stop": "Gate E approved by the owner", "parallel": False},
+            {"id": "build-plan", "agent": "director", "skill": "impeccable",
+             "skill_path": skill("01-design-direction", "impeccable"), "inputs": [OW, REF],
+             "outputs": [".olympus/06-build-plan.md", "DESIGN.md"], "stop": "no TBD", "parallel": False},
+            {"id": "build", "agent": "design-engineer", "role_file": role("design-engineer"),
+             "skill": "emil-design-eng", "skill_path": skill("01-design-direction", "emil-design-eng"),
+             "inputs": [".olympus/06-build-plan.md"], "outputs": ["src/index.html"], "stop": "built", "parallel": False},
+            {"id": "qa", "agent": "design-engineer", "role_file": role("design-engineer"),
+             "skill": "visual-qa", "skill_path": skill("08-qa-review", "visual-qa"), "inputs": ["src/"],
+             "outputs": [".olympus/07-qa.md", ".olympus/07-mobile-probe.json"], "stop": "mobile_gate.py exits 0",
+             "parallel": False},
+            {"id": "impact-gate", "agent": "independent-critic", "role_file": role("independent-critic"),
+             "skill": None, "inputs": [REF, OW, ".olympus/06-build-plan.md"], "outputs": [IG],
+             "stop": "floors hold", "parallel": False},
+            {"id": "finish-review", "agent": "independent-critic", "role_file": role("independent-critic"),
+             "skill": "visual-qa", "skill_path": skill("08-qa-review", "visual-qa"),
+             "inputs": [".olympus/07-mobile-probe.json", OW, IG], "outputs": [".olympus/10-finish-review.md"],
+             "stop": "verdict recorded", "parallel": False},
+            {"id": "publish", "agent": "director", "skill": None, "publish": True, "inputs": [IG],
+             "outputs": ["published.txt"], "stop": "published on the owner's yes, otherwise a local preview",
+             "parallel": False},
+        ],
+        "gates": ["A", "B", "E", "S", "M", "G", "C"],
+    }
+
+
+def record(phase, agent, sk=None, cat=None):
+    r = {"phase": phase, "agent": agent, "role_file": role(agent) if agent != "director" else None,
+         "role_mechanism": "main-session" if agent == "director" else "subagent-type", "skill": sk,
+         "date": "2026-12-11T10:00:00Z"}
+    if sk:
+        p = skill(cat, sk)
+        r.update({"skill_path": p, "mechanism": "skill-tool", "skill_sha256": sha(p),
+                  "rules_applied": [{"rule": f"Rule {i} taken from the {sk} body, stated concretely",
+                                     "applied_to": "src/index.html#hero"} for i in range(3)],
+                  "outputs_shaped": ["src/index.html#hero"]})
+    return r
+
+
+BUILD_PLAN = """# Selftest build plan
+
+## First viewport at 390 px
+
+Navigation pattern: top-bar-links
+Primary action: Talk to us, fixed bottom bar
+
+## Asset libraries
+
+| Library | Use | Licence | Detect |
+|---|---|---|---|
+| three.js | hero 3D object | MIT | three |
+| Lucide | icons | ISC | lucide |
+
+## Page sequence and media map
+
+### Page: Home (`/`)
+
+#### 1. Hero — 844 / 900
+
+- Components: sticky nav, stat counters, primary button
+- Data as UI: three counters animate to the client numbers
+- Motion: trigger scroll position 0-40%; the 3D seal rotates; duration 900 ms ease-out; reduced motion shows the end frame
+- Imagery/3D/video: seal.glb from the three.js scene
+- Colour field: dark teal ground, red accent
+- Copy: one headline, one support line (copy deck #hero)
+
+## Motion and interaction choreography
+
+GSAP ScrollTrigger.
+"""
+
+REF_STUDY = """# 01 Reference study
+
+## From the reference library
+library: white-desert (pinned scrub); new: ref-a, written back
+
+## References
+ref-a, https://example.org/a/
+
+## Screenshots
+reference/ref-a--390.png, reference/ref-a--1440.png
+
+## Stack and dependencies
+Vite, React, TypeScript, GSAP, Lenis, three.js
+
+## Components
+nav, tabs, calculator, map
+
+## Motion
+scroll timeline per section
+
+## 3D and signature elements
+GLB mascot
+
+## Data displays
+counters, map
+
+## Stack decision
+
+Reference stack: Vite, React, TypeScript, GSAP, Lenis, three.js
+Chosen stack: Vite, React, TypeScript, GSAP, Lenis, three.js
+Reuses the reference setup: yes
+Keeps the default stack: yes
+"""
+
+
+def base_files():
+    f = {
+        **{n: f"# {n}\n\nselftest\n" for n in ("PRD.md", "ARCHITECTURE.md", "ARCHITECTURE-ESSENTIALS.md",
+                                              "AGENTS.md", "CODEX.md", "PROGRESS-AND-DECISIONS.md")},
+        OW: "# Owner's words\n\n## 2026-12-11 09:00 - chat\n\n> Make it impressive, like ref-a.\n\n"
+            "## 2026-12-11 11:00 - chat\n\n> Approved, build it.\n",
+        ".olympus/BRAND.md": "# Brand\n", REF: REF_STUDY,
+        ".olympus/reference/ref-a--390.png": PNG, ".olympus/reference/ref-a--1440.png": PNG,
+        ".olympus/direction/board-1.png": PNG, ".olympus/direction/board-2.png": PNG,
+        ".olympus/04-visual-direction.json": {
+            "schema": "convenium.visual-direction/1", "status": "approved", "method": "generated-board",
+            "boards": [".olympus/direction/board-1.png", ".olympus/direction/board-2.png"],
+            "approval": {"by": "owner", "quote": "Approved, build it.", "date": "2026-12-11T11:00:00Z"}},
+        ".olympus/06-build-plan.md": BUILD_PLAN, "DESIGN.md": "# Design\n",
+        "package.json": '{"dependencies": {"three": "^0.187.0", "lucide-react": "^1.0.0"}}\n',
+        "src/index.html": "<!doctype html><title>t</title>\n",
+        ".olympus/07-qa.md": "# QA\n", ".olympus/07-mobile-probe.json": {},
+        ".olympus/11-impact/home--390.png": PNG, ".olympus/11-impact/home--1440.png": PNG,
+        ".olympus/11-impact/ref-ref-a--390.png": PNG, ".olympus/11-impact/ref-ref-a--1440.png": PNG,
+        IG: {
+            "schema": "convenium.impact-gate/1", "build_id": "git:abc1234", "captured_at": "2026-12-11T11:30:00Z",
+            "references": [{"slug": "ref-a", "url": "https://example.org/a/"}],
+            "pairs": [{"route": "/", "width": w, "build": f".olympus/11-impact/home--{w}.png",
+                       "reference": f".olympus/11-impact/ref-ref-a--{w}.png"} for w in (390, 1440)],
+            "scores": {ax: {"build": 8, "reference": 8} for ax in (
+                "first_viewport_impact", "colour_contrast_depth", "motion", "ui_richness", "signature_element", "craft")},
+            "presence": [{"route": "/", "animations_running": 4, "canvas_or_webgl": True, "component_types": 9,
+                          "text_card_only": False}],
+            "libraries": [{"name": "three.js", "present": True, "evidence": "package.json"},
+                          {"name": "Lucide", "present": True, "evidence": "package.json"}],
+            "scored_by": "independent-critic", "verdict": "pass"},
+        ".olympus/10-finish-review.md": "# 10\n\n## Comparison with the reference\n\nGate G (11-impact-gate.json): pass.\n",
+        "published.txt": "https://example.org/site/\n",
+        ".olympus/run.json": {"publication": {"status": "published", "url": "https://example.org/site/",
+                                              "approved_by": "owner", "at": "2026-12-11T12:00:00Z"}},
+        ".olympus/skills-applied.json": {"schema": "convenium.skills-applied/1", "run": "selftest", "records": [
+            record("reference-study", "visual-analyst", "reference-deconstruction", "01-design-direction"),
+            record("build-plan", "director", "impeccable", "01-design-direction"),
+            record("build", "design-engineer", "emil-design-eng", "01-design-direction"),
+            record("qa", "design-engineer", "visual-qa", "08-qa-review"),
+            record("impact-gate", "independent-critic"),
+            record("finish-review", "independent-critic", "visual-qa", "08-qa-review")]},
+    }
+    return f
+
+
+def plan_md(plan):
+    return "# 00 Run plan (selftest)\n\n```json\n" + json.dumps(plan, indent=2) + "\n```\n"
+
+
+def write(tmp, files, plan):
+    for rel, c in files.items():
+        p = os.path.join(tmp, rel)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        if isinstance(c, (dict, list)):
+            c = json.dumps(c, indent=2)
+        open(p, "wb").write(c if isinstance(c, bytes) else c.encode("utf-8"))
+    if plan is not None:
+        open(os.path.join(tmp, ".olympus", "00-run-plan.md"), "w", encoding="utf-8").write(plan_md(plan))
+
+
+def ph(plan, pid):
+    return next(p for p in plan["phases"] if p["id"] == pid)
+
+
+def rec(files, pid):
+    return next(r for r in files[".olympus/skills-applied.json"]["records"] if r["phase"] == pid)
+
+
+# (name, mode, mutate(plan, files), expected exit, substring expected in the output when failing)
+CASES = [
+    ("plan: full design plan passes", "plan", lambda p, f: None, 0, None),
+    ("plan: abridged trail on a new site (D)", "plan", lambda p, f: p.update(trail="abridged"), 1, "abridged trail is only"),
+    ("plan: abridged allowed for a repair of an approved design (D)", "plan",
+     lambda p, f: p.update(trail="abridged", work_type="repair", ambition="standard",
+                           abridged_basis={"approved_design": "site approved 2026-11-30", "change": "nav fix"}), 0, None),
+    ("plan: no work_type (D)", "plan", lambda p, f: p.pop("work_type"), 1, "work_type is None"),
+    ("plan: specialist without role_file (B)", "plan", lambda p, f: ph(p, "build").pop("role_file"), 1, "role_file must be"),
+    ("plan: wrong skill_path (A)", "plan", lambda p, f: ph(p, "build").update(skill_path="/x/other/SKILL.md"), 1, "skill_path must end"),
+    ("plan: reference named, no reference study (C)", "plan",
+     lambda p, f: p.update(phases=[x for x in p["phases"] if x["id"] != "reference-study"]), 1, "01-reference-study.md"),
+    ("plan: reference study after the build plan (C)", "plan",
+     lambda p, f: p["phases"].insert(4, p["phases"].pop(1)), 1, "reference study must come before"),
+    ("plan: no Gate E phase (E)", "plan",
+     lambda p, f: p.update(phases=[x for x in p["phases"] if x["id"] != "visual-direction"]), 1, "no Gate E phase"),
+    ("plan: no Gate G phase (G)", "plan",
+     lambda p, f: p.update(phases=[x for x in p["phases"] if x["id"] != "impact-gate"]), 1, "no Gate G phase"),
+    ("plan: Gate G does not open the reference first (H)", "plan",
+     lambda p, f: ph(p, "impact-gate").update(inputs=[OW, REF]), 1, "looks at the reference first"),
+    ("plan: critic without the owner's words (H)", "plan",
+     lambda p, f: ph(p, "finish-review").update(inputs=[".olympus/07-mobile-probe.json", IG]), 1, "owner's words verbatim"),
+    ("plan: critic framed by the concept (H)", "plan",
+     lambda p, f: ph(p, "finish-review")["inputs"].append(".olympus/00-concept-seal.md"), 1, "not framed by the author's concept"),
+    ("plan: publish before Gate G (J)", "plan",
+     lambda p, f: p["phases"].insert(5, p["phases"].pop()), 1, "publication comes after Gate G"),
+    ("plan: unattended publish without local-preview fallback (J)", "plan",
+     lambda p, f: (p.update(unattended=True), ph(p, "publish").update(stop="published")), 1, "local preview"),
+    ("plan: two deliverables on one page (K)", "plan",
+     lambda p, f: p["deliverables"][1].update(route="/"), 1, "share a route"),
+    ("project: complete design run passes", "project", lambda p, f: None, 0, None),
+    ("project: no owner's words (I)", "project", lambda p, f: f.pop(OW), 1, "missing .olympus/00-owner-words.md"),
+    ("project: owner asks for impressive work, plan says standard (D)", "project",
+     lambda p, f: p.update(ambition="standard"), 1, "asks for impressive work"),
+    ("project: no skills-applied.json (A)", "project",
+     lambda p, f: f.pop(".olympus/skills-applied.json"), 1, "no .olympus/skills-applied.json"),
+    ("project: skill only 'read', not loaded (A)", "project",
+     lambda p, f: rec(f, "build").update(mechanism="read"), 1, "mechanism must be skill-tool or prompt-included"),
+    ("project: sha256 is not the loaded body (A)", "project",
+     lambda p, f: rec(f, "build").update(skill_sha256="0" * 64), 1, "skill_sha256 does not match"),
+    ("project: fewer than three rules applied (A)", "project",
+     lambda p, f: rec(f, "build").update(rules_applied=rec(f, "build")["rules_applied"][:2]), 1, "at least 3 concrete rules"),
+    ("project: generic agent under a role label (B)", "project",
+     lambda p, f: rec(f, "impact-gate").update(role_mechanism="general-purpose"), 1, "role_mechanism must be"),
+    ("project: reference study missing after design started (C)", "project", lambda p, f: f.pop(REF), 1,
+     "no .olympus/01-reference-study.md"),
+    ("project: reference screenshot missing (C)", "project",
+     lambda p, f: f.pop(".olympus/reference/ref-a--1440.png"), 1, "missing screenshot"),
+    ("project: static stack against the owner's own project, no justification (C)", "project",
+     lambda p, f: f.update({REF: REF_STUDY.replace("Chosen stack: Vite, React, TypeScript, GSAP, Lenis, three.js",
+                                                   "Chosen stack: static HTML, vanilla JS").replace(
+         "Reuses the reference setup: yes", "Reuses the reference setup: no")}), 1, "Justification against the reference"),
+    ("project: build-plan section without Motion (F)", "project",
+     lambda p, f: f.update({".olympus/06-build-plan.md": "\n".join(
+         l for l in BUILD_PLAN.splitlines() if not l.startswith("- Motion:"))}), 1, "missing Motion"),
+    ("project: build plan without asset-library table (F)", "project",
+     lambda p, f: f.update({".olympus/06-build-plan.md": BUILD_PLAN.replace("## Asset libraries", "## Other")}), 1,
+     "Asset libraries"),
+    ("project: build ran without Gate E (E)", "project",
+     lambda p, f: f.pop(".olympus/04-visual-direction.json"), 1, "no .olympus/04-visual-direction.json"),
+    ("project: Gate E quote not in the owner's words (E)", "project",
+     lambda p, f: f[".olympus/04-visual-direction.json"]["approval"].update(quote="looks fine"), 1, "verbatim in"),
+    ("project: Gate E from a hand-coded sketch (E)", "project",
+     lambda p, f: f[".olympus/04-visual-direction.json"].update(method="html-sketch"), 1, "method must be one of"),
+    ("project: build complete without Gate G (G)", "project", lambda p, f: f.pop(IG), 1, "no .olympus/11-impact-gate.json"),
+    ("project: Gate G axis under the floor, verdict still pass (G)", "project",
+     lambda p, f: f[IG]["scores"]["motion"].update(build=4), 1, "verdict is 'pass' but"),
+    ("project: Gate G trails the reference by more than 2 (G)", "project",
+     lambda p, f: f[IG]["scores"]["craft"].update(build=7, reference=10), 1, "trails the reference"),
+    ("project: Gate G page is only text and cards (G)", "project",
+     lambda p, f: f[IG]["presence"][0].update(text_card_only=True), 1, "only text and cards"),
+    ("project: Gate G no running animation (G)", "project",
+     lambda p, f: f[IG]["presence"][0].update(animations_running=0), 1, "no running animation"),
+    ("project: Gate G 3D planned but no canvas (G)", "project",
+     lambda p, f: f[IG]["presence"][0].update(canvas_or_webgl=False), 1, "3D is planned"),
+    ("project: Gate G planned asset library not in the build (G)", "project",
+     lambda p, f: f.update({"package.json": '{"dependencies": {"three": "1"}}'}), 1, "planned asset library 'Lucide'"),
+    ("project: finish review without the comparison (H)", "project",
+     lambda p, f: f.update({".olympus/10-finish-review.md": "# 10\n\nScore 73/100.\n"}), 1, "Comparison with the reference"),
+    ("project: published while Gate G fails (J)", "project",
+     lambda p, f: f[IG].update(verdict="fail"), 1, "published, but Gate E is not approved or Gate G has not passed"),
+    ("project: merge approval not quoted from the owner (K)", "project",
+     lambda p, f: p.update(merge_approved_by_owner="merge them"), 1, "merge_approved_by_owner must quote"),
+    ("project: reference study does not start from the library (C)", "project",
+     lambda p, f: f.update({REF: REF_STUDY.replace("## From the reference library", "## Library")}), 1,
+     "missing section '## From the reference library'"),
+    ("project: default stack left without a written justification (defaults)", "project",
+     lambda p, f: f.update({REF: REF_STUDY.replace("Keeps the default stack: yes", "Keeps the default stack: no")}), 1,
+     "leaving the default stack"),
+]
+
+
+# reference library cases: run verify.check_references on a copy of library/references with one thing broken
+def lib_mutations():
+    def entry(idx, rid):
+        return next(e for e in idx["entries"] if e["id"] == rid)
+    return [
+        ("library: the real reference library is valid", lambda d, idx: None, None),
+        ("library: shots folder present, a screenshot is missing",
+         lambda d, idx: os.remove(os.path.join(d, entry(idx, "monet-100")["screenshots"][0])),
+         "does not exist under library/references/"),
+        ("library: shots folder absent (fresh clone) is a warning, not a failure",
+         lambda d, idx: shutil.rmtree(os.path.join(d, "shots")), "WARN:library/references/shots/ is absent"),
+        ("library: a screenshot path outside shots/", lambda d, idx: entry(idx, "monument")["screenshots"].append("monument.webp"),
+         "must live under shots/"),
+        ("library: an entry cites an unknown technique", lambda d, idx: entry(idx, "monument")["techniques"].append("T99"),
+         "technique 'T99'"),
+        ("library: a gap is hidden (dashboard removed from gaps)", lambda d, idx: idx["gaps"].remove("dashboard"),
+         "gaps must list exactly"),
+        ("library: an invented entry fills a gap without screenshots", lambda d, idx: idx["entries"].append(
+            {"id": "some-app", "name": "Some app", "kind": "external", "url": "https://example.org", "date_seen": "2026-12-11",
+             "serves": ["app-ui"], "what_works": "x" * 50, "techniques": [], "stack_clues": "unknown stack",
+             "do_not_copy": "everything about it, really", "screenshots": [], "entry": "entries/some-app.md"}), "no screenshots"),
+        ("library: own work without a recorded approval", lambda d, idx: entry(idx, "visapanda-hero-preview").pop("approval"),
+         "approval"),
+        ("library: an entry without what-not-to-copy", lambda d, idx: entry(idx, "white-desert").update(do_not_copy=""),
+         "do_not_copy"),
+    ]
+
+
+def run_lib_case(mutate):
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, os.path.dirname(VERIFY))
+    import verify
+    tmp = tempfile.mkdtemp(prefix="olympus-refs-")
+    try:
+        d = os.path.join(tmp, "references")
+        shutil.copytree(os.path.join(ROOT, "library", "references"), d)
+        idx = json.load(open(os.path.join(d, "references.json"), encoding="utf-8"))
+        mutate(d, idx)
+        json.dump(idx, open(os.path.join(d, "references.json"), "w", encoding="utf-8"))
+        verify.bad.clear(); verify.warn.clear()
+        verify.check_references(d)
+        return list(verify.bad), list(verify.warn)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def run_starter_case(mutate):
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, os.path.dirname(VERIFY))
+    import verify
+    tmp = tempfile.mkdtemp(prefix="olympus-starters-")
+    try:
+        d = os.path.join(tmp, "starters")
+        shutil.copytree(os.path.join(ROOT, "library", "starters"), d,
+                        ignore=shutil.ignore_patterns("node_modules", "dist", "*.woff2", "*.hdr"))
+        mutate(os.path.join(d, "cinematic-site"))
+        verify.bad.clear()
+        verify.check_starters(d)
+        return list(verify.bad)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def run_case(mode, mutate):
+    plan, files = base_plan(), base_files()
+    mutate(plan, files)
+    tmp = tempfile.mkdtemp(prefix="olympus-selftest-")
+    try:
+        write(tmp, files, plan)
+        target = ["--plan", os.path.join(tmp, ".olympus", "00-run-plan.md")] if mode == "plan" else ["--project", tmp]
+        r = subprocess.run([sys.executable, VERIFY] + target, capture_output=True, text=True, encoding="utf-8",
+                           errors="replace")
+        return r.returncode, r.stdout + r.stderr
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def run_wt_case(mutate):
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, os.path.dirname(VERIFY))
+    import verify
+    tmp = tempfile.mkdtemp(prefix="olympus-wt-")
+    try:
+        reg_dir = os.path.join(tmp, "registry")
+        shutil.copytree(os.path.join(ROOT, "library", "registry"), reg_dir)
+        wt = json.load(open(os.path.join(reg_dir, "work-types.json"), encoding="utf-8"))
+        mutate(wt)
+        json.dump(wt, open(os.path.join(reg_dir, "work-types.json"), "w", encoding="utf-8"))
+        reg = json.load(open(os.path.join(reg_dir, "skills.registry.json"), encoding="utf-8"))
+        saved, verify.REGISTRY = verify.REGISTRY, reg_dir
+        try:
+            verify.bad.clear()
+            verify.check_work_types(reg, verify.check_references())
+            return list(verify.bad)
+        finally:
+            verify.REGISTRY = saved
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def main(argv):
+    verbose = "-v" in argv
+    failed = 0
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=8) as pool:       # each case is its own process and temp folder
+        results = list(pool.map(lambda c: run_case(c[1], c[2]), CASES))
+    for (name, mode, mutate, want, needle), (code, out) in zip(CASES, results):
+        ok = code == want and (needle is None or needle in out)
+        failed += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} exit {code} (want {want})  {name}")
+        if verbose or not ok:
+            for line in out.strip().splitlines():
+                if line.startswith("FAIL") or line.startswith("CLEAN") or not ok:
+                    print("        " + line)
+    libs = lib_mutations()
+    for name, mutate, needle in libs:
+        found, warned = run_lib_case(mutate)
+        if needle and needle.startswith("WARN:"):          # expect no failure and this warning
+            ok = not found and any(needle[5:] in w for w in warned)
+        else:
+            ok = (not found) if needle is None else any(needle in b for b in found)
+        failed += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} {'clean' if not found else str(len(found)) + ' finding(s)'}  {name}")
+        if verbose or not ok:
+            for b in found:
+                print("        FAIL  " + b)
+    wts = [("work types: the real classification table is valid", lambda w: None, None),
+           ("work types: a row names a skill that is not in the registry",
+            lambda w: w["requests"][0]["skills"].append("no-such-skill"), "skill no-such-skill"),
+           ("work types: a new site routed to the abridged trail",
+            lambda w: w["requests"][0].update(trail="abridged"), "shorter trail"),
+           ("work types: a row names an agent with no role file",
+            lambda w: w["requests"][0]["agents"].append("generic-builder"), "agent generic-builder"),
+           ("work types: a default skill is neither registered nor a declared plugin skill",
+            lambda w: w["requests"][0]["default_skills"]["design-engineer"].append("made-up-skill"),
+            "default skill made-up-skill"),
+           ("work types: a default-stack package the starter does not install",
+            lambda w: w["requests"][0]["default_stack"]["packages"].append("barba"), "default_stack package barba"),
+           ("work types: a default stack pointing at a missing starter",
+            lambda w: w["requests"][0]["default_stack"].update(starter="library/starters/nope"), "has no package.json")]
+    for name, mutate, needle in wts:
+        found = run_wt_case(mutate)
+        ok = (not found) if needle is None else any(needle in b for b in found)
+        failed += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} {'clean' if not found else str(len(found)) + ' finding(s)'}  {name}")
+        if verbose or not ok:
+            for b in found:
+                print("        FAIL  " + b)
+    starters = [("starters: the real starter kit is complete", lambda d: None, None),
+                ("starters: node_modules left inside the library", lambda d: os.makedirs(os.path.join(d, "node_modules")),
+                 "node_modules/ must not be inside"),
+                ("starters: lockfile missing", lambda d: os.remove(os.path.join(d, "package-lock.json")),
+                 "package-lock.json is missing")]
+    for name, mutate, needle in starters:
+        found = run_starter_case(mutate)
+        ok = (not found) if needle is None else any(needle in b for b in found)
+        failed += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} {'clean' if not found else str(len(found)) + ' finding(s)'}  {name}")
+        if verbose or not ok:
+            for b in found:
+                print("        FAIL  " + b)
+    total = len(CASES) + len(libs) + len(wts) + len(starters)
+    print(f"\n{total - failed}/{total} cases as expected")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

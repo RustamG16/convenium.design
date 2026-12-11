@@ -7,7 +7,7 @@
       "id": "ss-full-run",
       "name": "SS Full Run",
       "class": "Flagship",
-      "summary": "The complete gated run: Brand DNA and intake, audit, one direction, assets and build plan, design system as numbers, build, two verification passes, handoff. For briefs that need interpreting.",
+      "summary": "The complete gated run: Brand DNA and intake, reference study, audit, one direction, rendered direction approved (Gate E), assets and build plan, design system as numbers, build, verification, comparison with the reference (Gate G), finish review, handoff. Every new brand, site, page or redesign.",
       "stages": [
         {
           "id": "run-plan",
@@ -31,6 +31,17 @@
           ],
           "crew": [
             "strategist"
+          ]
+        },
+        {
+          "id": "reference",
+          "label": "Reference study: screenshots, stack, components, motion, 3D; stack decision with the comparison",
+          "phase": "diagnose",
+          "artifacts": [
+            "01-reference-study.md"
+          ],
+          "crew": [
+            "analyst"
           ]
         },
         {
@@ -60,6 +71,10 @@
             "captain",
             "critic"
           ]
+        },
+        {
+          "gate": "E",
+          "label": "Gate E — rendered direction boards approved by the owner, before any build"
         },
         {
           "gate": "B",
@@ -143,6 +158,10 @@
           "label": "Gate M — phone evidence: 320/375/390/430 px shots + probe, mobile_gate.py exits 0"
         },
         {
+          "gate": "G",
+          "label": "Gate G — build side by side with the reference: six axes, hard floors, presence checks"
+        },
+        {
           "gate": "C",
           "label": "Gate C — client review"
         },
@@ -163,7 +182,7 @@
       "id": "ss-abridged",
       "name": "SS Abridged",
       "class": "Cutter",
-      "summary": "The plan is the brief: creative freedom granted or direction already fixed. Gates A and B recorded approved-in-plan; never skips the build plan, DESIGN.md, the finish review or Gate C.",
+      "summary": "A scoped change or repair to a design the owner already approved (never a new brand, site, page, redesign or high-ambition work; creative freedom alone does not qualify). Gates A and B recorded approved-in-plan; never skips the build plan, DESIGN.md, the finish review or Gate C.",
       "stages": [
         {
           "id": "run-plan",
