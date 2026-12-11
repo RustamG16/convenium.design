@@ -486,8 +486,14 @@ def build_digest(dry):
         lines += [f"### {r['label']}", "", f"- Stack: {st['summary']}. Starter: `{st.get('starter', 'none')}`."]
         if st.get("note"):
             lines.append(f"- Note: {st['note']}")
+        if r.get("run_modes"):
+            lines.append(f"- Run modes: {r['run_modes']}")
         for role, sks in ds.items():
             lines.append(f"- {role}: " + ", ".join(f"`{s}`" + (" (plugin)" if s in plug else "") for s in sks))
+        gm = r.get("generated_media")
+        if gm:
+            lines.append(f"- Generated media ({gm['covers']}), by {gm['agent']}: {gm['rule']} {gm['real_people']} "
+                         f"{gm['languages']}")
         lines.append("")
     lines += ["Skills marked (plugin) are host plugin skills listed in `registry/external-skills.json`, not bundled "
               "bodies; load them with the host's Skill tool. The others are registry skills.", ""]

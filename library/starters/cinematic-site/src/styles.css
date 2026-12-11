@@ -141,3 +141,11 @@ a{color:inherit;text-decoration:none;cursor:none}
 
 /* placeholder for the chapter-4 film */
 .vid-ph{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(120% 90% at 30% 30%,#5B6475,#15171C);font:500 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mist)}
+
+/* video-loop hero (src/VideoHero.tsx) */
+.vhero{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--abyss)}
+.vhero-media{position:absolute;inset:-6% 0 0;background:radial-gradient(120% 90% at 30% 30%,#5B6475,#15171C)}
+.vhero-media video,.vhero-media img{width:100%;height:100%;object-fit:cover;display:block}
+.vhero-text{position:absolute;left:6vw;bottom:12vh;max-width:min(720px,88vw);color:var(--mist)}
+.vhero-text h1{font:300 clamp(48px,8vw,120px)/.95 var(--display);margin:0 0 24px}
+.vhero-text .lead{font:400 18px/1.55 var(--text);opacity:.9;margin:0 0 28px}

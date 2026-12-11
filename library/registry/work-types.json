@@ -26,7 +26,9 @@
     "cinematic-gsap-lenis-motion-system",
     "webgl-experience",
     "threejs-build",
-    "visual-qa"
+    "visual-qa",
+    "brand-identity-studio",
+    "video"
    ],
    "reference_types": [
     "cinematic-site"
@@ -71,8 +73,22 @@
      "web-design-pro:web-design-pro",
      "design:design-critique",
      "design:accessibility-review"
+    ],
+    "asset-producer": [
+     "asset-director",
+     "brand-identity-studio",
+     "video",
+     "image"
     ]
-   }
+   },
+   "generated_media": {
+    "covers": "character art, mascots, video loops, scene stills",
+    "agent": "asset-producer",
+    "rule": "Quote before every paid batch, owner's yes required (one paid_batch phase per batch, Gate S per batch).",
+    "real_people": "Photographs of real people: source and permission recorded; AI only restores quality and never alters a likeness; owner approves each.",
+    "languages": "Text in a language the model may get wrong (for example Azerbaijani) is a draft until a native speaker approves it."
+   },
+   "run_modes": "collaborative (unattended: false, owner_checkpoint phases per character, scene and text) or unattended (stops at a local preview)"
   },
   {
    "id": "marketing-site",
@@ -84,6 +100,7 @@
    "agents": [
     "brand-strategist",
     "visual-analyst",
+    "asset-producer",
     "design-engineer",
     "independent-critic"
    ],
@@ -96,7 +113,9 @@
     "taste-skill",
     "mobile-web-app",
     "gsap-scrolltrigger",
-    "visual-qa"
+    "visual-qa",
+    "brand-identity-studio",
+    "video"
    ],
    "reference_types": [
     "marketing-site"
@@ -141,8 +160,22 @@
      "web-design-pro:web-design-pro",
      "design:design-critique",
      "design:accessibility-review"
+    ],
+    "asset-producer": [
+     "asset-director",
+     "brand-identity-studio",
+     "video",
+     "image"
     ]
-   }
+   },
+   "generated_media": {
+    "covers": "character art, mascots, video loops, scene stills",
+    "agent": "asset-producer",
+    "rule": "Quote before every paid batch, owner's yes required (one paid_batch phase per batch, Gate S per batch).",
+    "real_people": "Photographs of real people: source and permission recorded; AI only restores quality and never alters a likeness; owner approves each.",
+    "languages": "Text in a language the model may get wrong (for example Azerbaijani) is a draft until a native speaker approves it."
+   },
+   "run_modes": "collaborative (unattended: false, owner_checkpoint phases per character, scene and text) or unattended (stops at a local preview)"
   },
   {
    "id": "offer-page",

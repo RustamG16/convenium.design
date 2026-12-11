@@ -1,6 +1,6 @@
 # Techniques that separate award-level sites from templates
 
-Fifteen checkable techniques, observed on 2026-12-11 in real Chrome (GPU on, wheel-scrolled) on the entries in
+Eighteen checkable techniques, observed on 2026-12-11 in real Chrome (GPU on, wheel-scrolled) on the entries in
 `references.json`. Each line names where it was seen. Entries cite these ids in their `techniques` list;
 `verify.py` checks every cited id exists here. A technique is something to learn and re-express; the entries are never
 copied.
@@ -87,6 +87,25 @@ visapanda-hero-preview (counting stat tiles).
 
 Pinned sections become stacked or shorter scrubs, lockups re-stack, 44 px targets, the hero keeps one moment. Seen:
 monet-100 (lockup to three lines), white-desert, rayda-offer (rows with `data-label`, floating totals bar).
+
+## T16 Looping video hero instead of a pinned scrub
+
+The hero is one full-bleed video loop (`autoplay muted loop playsinline`, a poster image first) that scrolls away
+like any element and keeps playing; no canvas and no pin in the hero. Lighter to build than T01 and carried by the
+art in the film. Do better than the reference: a separate portrait crop for phones, a small file (2.5 MB or less at
+1920x1080), and the poster only under reduced motion. Seen: contralabs (8 s WebM, 6 MB, AVIF poster), white-desert.
+
+## T17 One art idea everywhere, one modern accent
+
+A single repeatable art direction carries every section (hero film, cards, tiles, footer), with one recurring accent
+that marks the idea. Seen: contralabs (painted classical portraits doing modern things, a black-and-white halftone
+dot on every screen).
+
+## T18 Drifting tile field and word scrub
+
+A pinned stage of small image tiles that drift at different scroll speeds around centred text, and a giant word that
+scrubs with thumbnails either side. DOM images with `will-change: transform`, no canvas needed. Seen: contralabs
+(about 14 portrait tiles, "feels creative" word scrub).
 
 ## Template tells to avoid
 

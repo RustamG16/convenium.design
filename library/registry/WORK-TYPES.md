@@ -6,8 +6,8 @@ Step 1 of every run: classify the request into one row (work type, ambition, del
 
 | Request | work_type | Ambition | Trail / ship | Role files (`library/agents/`) | Skills, one per phase | References (`library/references/`) | Coverage |
 |---|---|---|---|---|---|---|---|
-| Cinematic marketing site, new (pinned scroll, 3D, film) | `new-site` | high | full / `ss-full-run` | brand-strategist, visual-analyst, asset-producer, design-engineer, independent-critic | `product-marketing`, `reference-deconstruction`, `concept-studio`, `asset-director`, `impeccable`, `mobile-web-app`, `cinematic-gsap-lenis-motion-system`, `webgl-experience`, `threejs-build`, `visual-qa` | cinematic-site | **end-to-end** |
-| Company or product marketing site, new | `new-site` | standard | full / `ss-full-run` | brand-strategist, visual-analyst, design-engineer, independent-critic | `product-marketing`, `reference-deconstruction`, `site-architecture`, `concept-studio`, `impeccable`, `taste-skill`, `mobile-web-app`, `gsap-scrolltrigger`, `visual-qa` | marketing-site | **end-to-end** |
+| Cinematic marketing site, new (pinned scroll, 3D, film) | `new-site` | high | full / `ss-full-run` | brand-strategist, visual-analyst, asset-producer, design-engineer, independent-critic | `product-marketing`, `reference-deconstruction`, `concept-studio`, `asset-director`, `impeccable`, `mobile-web-app`, `cinematic-gsap-lenis-motion-system`, `webgl-experience`, `threejs-build`, `visual-qa`, `brand-identity-studio`, `video` | cinematic-site | **end-to-end** |
+| Company or product marketing site, new | `new-site` | standard | full / `ss-full-run` | brand-strategist, visual-analyst, asset-producer, design-engineer, independent-critic | `product-marketing`, `reference-deconstruction`, `site-architecture`, `concept-studio`, `impeccable`, `taste-skill`, `mobile-web-app`, `gsap-scrolltrigger`, `visual-qa`, `brand-identity-studio`, `video` | marketing-site | **end-to-end** |
 | Offer or pitch page (pricing, deal calculator, proposal) | `new-page` | high | full / `ss-full-run` | visual-analyst, design-engineer, independent-critic | `reference-deconstruction`, `copywriting`, `ui-ux`, `impeccable`, `mobile-web-app`, `visual-qa` | offer-page | **partial** |
 | Redesign of an existing site or page | `redesign` | standard | full / `ss-full-run` | brand-strategist, visual-analyst, design-engineer, independent-critic | `ux-evidence-audit`, `reference-deconstruction`, `concept-studio`, `impeccable`, `mobile-web-app`, `visual-qa` | marketing-site, cinematic-site | **end-to-end** |
 | Web app or product UI (screens, flows, components) | `new-app` | standard | full / `ss-full-run` | visual-analyst, design-engineer, independent-critic | `ui-ux`, `reference-deconstruction`, `impeccable`, `taste-skill`, `emil-design-eng`, `mobile-web-app`, `visual-qa` | app-ui | **partial** |
@@ -25,16 +25,22 @@ A row's default_stack and default_skills apply automatically: the director loads
 ### Cinematic marketing site, new (pinned scroll, 3D, film)
 
 - Stack: Vite, React 19, TypeScript, GSAP with ScrollTrigger and SplitText via @gsap/react, Lenis, three.js with @react-three/fiber and drei; multi-page (one HTML entry per page). Starter: `library/starters/cinematic-site`.
+- Run modes: collaborative (unattended: false, owner_checkpoint phases per character, scene and text) or unattended (stops at a local preview)
 - design-director: `frontend-design:frontend-design` (plugin), `impeccable`
 - design-engineer: `frontend-design:frontend-design` (plugin), `emil-design-eng`, `impeccable`, `gsap-core`, `gsap-scrolltrigger`, `gsap-timeline`, `gsap-react`, `gsap-performance`, `three-guide:three-guide` (plugin)
 - independent-critic: `web-design-pro:web-design-pro` (plugin), `design:design-critique` (plugin), `design:accessibility-review` (plugin)
+- asset-producer: `asset-director`, `brand-identity-studio`, `video`, `image`
+- Generated media (character art, mascots, video loops, scene stills), by asset-producer: Quote before every paid batch, owner's yes required (one paid_batch phase per batch, Gate S per batch). Photographs of real people: source and permission recorded; AI only restores quality and never alters a likeness; owner approves each. Text in a language the model may get wrong (for example Azerbaijani) is a draft until a native speaker approves it.
 
 ### Company or product marketing site, new
 
 - Stack: Vite, React 19, TypeScript, GSAP with ScrollTrigger and SplitText via @gsap/react, Lenis, three.js with @react-three/fiber and drei; multi-page (one HTML entry per page). Starter: `library/starters/cinematic-site`.
+- Run modes: collaborative (unattended: false, owner_checkpoint phases per character, scene and text) or unattended (stops at a local preview)
 - design-director: `frontend-design:frontend-design` (plugin), `impeccable`
 - design-engineer: `frontend-design:frontend-design` (plugin), `emil-design-eng`, `impeccable`, `gsap-core`, `gsap-scrolltrigger`, `gsap-timeline`, `gsap-react`, `gsap-performance`, `three-guide:three-guide` (plugin)
 - independent-critic: `web-design-pro:web-design-pro` (plugin), `design:design-critique` (plugin), `design:accessibility-review` (plugin)
+- asset-producer: `asset-director`, `brand-identity-studio`, `video`, `image`
+- Generated media (character art, mascots, video loops, scene stills), by asset-producer: Quote before every paid batch, owner's yes required (one paid_batch phase per batch, Gate S per batch). Photographs of real people: source and permission recorded; AI only restores quality and never alters a likeness; owner approves each. Text in a language the model may get wrong (for example Azerbaijani) is a draft until a native speaker approves it.
 
 ### Offer or pitch page (pricing, deal calculator, proposal)
 

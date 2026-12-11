@@ -1,127 +1,283 @@
 {
-  "schema": "convenium.references/1",
-  "updated": "2026-12-11",
-  "work_types": ["cinematic-site", "marketing-site", "offer-page", "app-ui", "dashboard", "mobile-app", "brand", "video"],
-  "gaps": ["app-ui", "dashboard", "mobile-app", "brand", "video"],
-  "gaps_note": "No reference has been studied yet for these work types. A run of one of them adds fresh references in its reference study and writes them back here; never fill a gap with an entry nobody studied.",
-  "entries": [
-    {
-      "id": "rayda-offer",
-      "name": "Rayda offer page (Convenium x Rayda)",
-      "kind": "own-work",
-      "approval": "the owner's own earlier project; named by the owner on 2026-12-11 as the structure and calculator model for offer pages",
-      "url": "https://rustamg16.github.io/rayda-concept/offer/",
-      "local_path": "C:/Users/marij/Projects/Rayda",
-      "date_seen": "2026-12-11",
-      "serves": ["offer-page"],
-      "what_works": "About 23 sections built from one Section and one SectionHead component; every claim sourced; a deal calculator (service cards, sticky live-total card, currency toggle, five payment plans, state in the URL hash) whose prices never invent a number; audit data shown as stat tiles and an expected-versus-actual bar.",
-      "techniques": ["T14", "T15"],
-      "stack_clues": "Vite, React, TypeScript, GSAP 3.15, Lenis 1.3, three 0.187 (shared with the Rayda home); pure pricing functions in deal.ts; print stylesheet; EN/AZ copy keys.",
-      "do_not_copy": "Its look: a light template page whose only motion is reveal-on-scroll, no pin, no 3D. Take the section skeleton, the calculator model and the honesty rules (sources under every price, 'depends on scope' for open prices); design the surface new.",
-      "screenshots": ["shots/rayda-offer/1440-01-first-viewport.webp", "shots/rayda-offer/1440-02-audit-data.webp", "shots/rayda-offer/1440-03-calculator.webp"],
-      "entry": "entries/rayda-offer.md"
-    },
-    {
-      "id": "rayda-home",
-      "name": "Rayda concept site, home",
-      "kind": "own-work",
-      "approval": "the owner's own earlier project; the stack and setup to reuse by default for pitch sites",
-      "url": "https://rustamg16.github.io/rayda-concept/",
-      "local_path": "C:/Users/marij/Projects/Rayda",
-      "date_seen": "2026-12-11",
-      "serves": ["cinematic-site", "marketing-site"],
-      "what_works": "Intro film with a six-panel reveal, a frame-scrubbed 'discover three countries' sequence, a dark section with a dotted three.js globe and route arcs, a three.js fox guide, a trip builder.",
-      "techniques": ["T07", "T09", "T10"],
-      "stack_clues": "Vite, React, TypeScript, GSAP ScrollTrigger (scrub 0.6), Lenis lerp 0.1 on the GSAP ticker, raw three.js for globe and mascot, d3-geo with world-atlas.",
-      "do_not_copy": "Rayda's brand, fox mascot, travel imagery and globe composition belong to that client. Reuse the project setup and the mechanics (scrub sequence, globe technique), not the expression.",
-      "screenshots": ["shots/rayda-home/1440-01-first-viewport.webp", "shots/rayda-home/1440-02-globe.webp"],
-      "entry": "entries/rayda-home.md"
-    },
-    {
-      "id": "white-desert",
-      "name": "White Desert",
-      "kind": "external",
-      "url": "https://white-desert.com/",
-      "date_seen": "2026-12-11",
-      "serves": ["cinematic-site", "marketing-site"],
-      "what_works": "Full-bleed looping video hero with a 256 px condensed headline bleeding off the bottom, a classical italic serif tagline, hairline grid lines across the page, and about ten viewports of pinned scroll sequences; video instead of 3D keeps it at 7.8 MB.",
-      "techniques": ["T01", "T04", "T05", "T07", "T08", "T11", "T12", "T13", "T15"],
-      "stack_clues": "Awwwards tags GSAP, Next.js, Contentful; pin-spacer elements (ScrollTrigger); Lenis class on the root. Awwwards Site of the Day 2026-09-11.",
-      "do_not_copy": "The Antarctica imagery, the route headings and the navy-orange palette. Learn: pinned scrub over stills and video plus one massive headline beats a heavy 3D scene for a travel brand.",
-      "screenshots": ["shots/white-desert/1440-01-first-viewport.webp", "shots/white-desert/1440-02-scroll-3vh.webp"],
-      "entry": "entries/white-desert.md"
-    },
-    {
-      "id": "monet-100",
-      "name": "Monet 100 (100 Years Without Monet)",
-      "kind": "external",
-      "url": "https://100yearsmonet.com/",
-      "date_seen": "2026-12-11",
-      "serves": ["cinematic-site"],
-      "what_works": "One continuous three.js scene (house, door, vines with depth of field) whose camera dollies toward the door with scroll; the title reflows from a huge light serif '100' to a stacked lockup with a circular ENTER button and a sound toggle.",
-      "techniques": ["T01", "T02", "T05", "T08", "T09", "T13", "T15"],
-      "stack_clues": "Awwwards tags WebGL, GSAP, Three.js; four full-size canvases, one GLB; 552 requests, 14.5 MB (too heavy). Site of the Day 2026-12-06.",
-      "do_not_copy": "The house scene, the Didot-like lockup and the cream-on-black palette. Learn: a single 3D scene that is the narrative, and that it needs a lite path because of its weight.",
-      "screenshots": ["shots/monet-100/1440-01-first-viewport.webp", "shots/monet-100/1440-02-scroll-3vh.webp"],
-      "entry": "entries/monet-100.md"
-    },
-    {
-      "id": "huxley-saga",
-      "name": "Huxley Saga",
-      "kind": "external",
-      "url": "https://www.huxleysaga.com/",
-      "date_seen": "2026-12-11",
-      "serves": ["cinematic-site", "marketing-site"],
-      "what_works": "Black and white only: full-bleed video hero inside a hairline frame, a grain canvas pass, product media entering as a bordered tile that scales to full screen, light technical type at +1.6 px tracking with bracketed links, heavy character splitting.",
-      "techniques": ["T01", "T03", "T06", "T07", "T09", "T10", "T11"],
-      "stack_clues": "Studio Freight (authors of Lenis); Awwwards tags WebGL, GSAP, Vue.js; Lenis class present; 30 MB of video. Site of the Day 2026-11-26.",
-      "do_not_copy": "The product, the NB Architekt typography and the monochrome identity. Learn: restraint plus video plus split type is enough, and light tracked type on dark stays legible.",
-      "screenshots": ["shots/huxley-saga/1440-01-first-viewport.webp", "shots/huxley-saga/1440-02-scroll-1.5vh.webp"],
-      "entry": "entries/huxley-saga.md"
-    },
-    {
-      "id": "continuance",
-      "name": "Continuance",
-      "kind": "external",
-      "url": "https://continuance.ai/",
-      "date_seen": "2026-12-11",
-      "serves": ["cinematic-site"],
-      "what_works": "A gated Enter screen with monospace HUD, barcode and scrambled-text decode over a canvas world of Draco-compressed GLBs; a full 3D world in 3.4 MB with an 834 ms load.",
-      "techniques": ["T02", "T03", "T06", "T08", "T09", "T13", "T14"],
-      "stack_clues": "Awwwards tags Three.js, WebGL, Next.js; 13 canvases, three GLB with Draco; scroll captured by the app (document is one viewport tall). Site of the Day 2026-12-08.",
-      "do_not_copy": "The purple-on-slate identity and the HUD look as a whole. Never copy its captured scroll on a business site (it hurts keyboard users and search); take only the micro-typography, the decode effect and the asset compression.",
-      "screenshots": ["shots/continuance/1440-00-enter-screen.webp", "shots/continuance/1440-01-first-viewport.webp"],
-      "entry": "entries/continuance.md"
-    },
-    {
-      "id": "monument",
-      "name": "Monument",
-      "kind": "external",
-      "url": "https://monument.tv/",
-      "date_seen": "2026-12-11",
-      "serves": ["cinematic-site", "marketing-site"],
-      "what_works": "Looping video hero with a skewed dark-red wedge sliding in that carries a 180 px condensed headline, a vertical red rail with logo, menu and 'scroll for more', and a round PAUSE cursor follower on the video; Awwwards-level motion on WordPress.",
-      "techniques": ["T03", "T04", "T07", "T08", "T10", "T11", "T12"],
-      "stack_clues": "Awwwards tags GSAP, WordPress; Lenis class; 12 mp4 requests, 31 MB, 6.4 s load (too heavy). Site of the Day 2026-12-10.",
-      "do_not_copy": "The wedge composition, the red-orange palette and the studio's reel. Learn: shape-led transitions, rail navigation and a contextual cursor label are the clearest signs of designed, not templated; and that the framework is not what wins.",
-      "screenshots": ["shots/monument/1440-01-first-viewport.webp", "shots/monument/1440-02-scroll-1.5vh.webp"],
-      "entry": "entries/monument.md"
-    },
-    {
-      "id": "visapanda-hero-preview",
-      "name": "VisaPanda hero preview (Convenium)",
-      "kind": "own-work",
-      "approval": "approved by owner on 2026-12-11 as good enough for client prototypes",
-      "url": null,
-      "local_path": "C:/Users/marij/Projects/scopg/preview",
-      "date_seen": "2026-12-11",
-      "serves": ["cinematic-site", "marketing-site"],
-      "what_works": "A short homepage prototype: one pinned hero (3.8 viewports, scrub 0.8) told in four chapters over a single react-three-fiber scene (a GLSL flowing-band field, a 3D passport, a stamp that presses and blooms a seal), then a clip-path window onto the mascot video with counting stat tiles, then a 'Choose your door' section of three tilt cards.",
-      "techniques": ["T01", "T02", "T03", "T05", "T06", "T07", "T08", "T09", "T10", "T11", "T12", "T14"],
-      "stack_clues": "Vite 8, React 19, TypeScript, GSAP 3.15 with ScrollTrigger and SplitText via @gsap/react, Lenis 1.3, three 0.187 with @react-three/fiber 9 and @react-three/drei 10 (Environment, Lightformer, HDRI studio_small_09_1k), custom GLSL shader, Gambetta (Fontshare) with Manrope and JetBrains Mono, desktop-only custom cursor, reduced-motion path.",
-      "do_not_copy": "The VisaPanda brand, the Bao mascot, the passport and stamp story and the client palette belong to that client. Reuse the setup, the chapter mechanics and the quality floor it sets.",
-      "screenshots": ["shots/visapanda-hero-preview/1440-01-first-viewport.webp", "shots/visapanda-hero-preview/1440-02-chapter-3-passport.webp", "shots/visapanda-hero-preview/1440-03-chapter-4-window.webp", "shots/visapanda-hero-preview/1440-04-doors.webp"],
-      "entry": "entries/visapanda-hero-preview.md"
-    }
-  ]
+ "schema": "convenium.references/1",
+ "updated": "2026-12-11",
+ "work_types": [
+  "cinematic-site",
+  "marketing-site",
+  "offer-page",
+  "app-ui",
+  "dashboard",
+  "mobile-app",
+  "brand",
+  "video"
+ ],
+ "gaps": [
+  "app-ui",
+  "dashboard",
+  "mobile-app",
+  "brand",
+  "video"
+ ],
+ "gaps_note": "No reference has been studied yet for these work types. A run of one of them adds fresh references in its reference study and writes them back here; never fill a gap with an entry nobody studied.",
+ "entries": [
+  {
+   "id": "rayda-offer",
+   "name": "Rayda offer page (Convenium x Rayda)",
+   "kind": "own-work",
+   "approval": "the owner's own earlier project; named by the owner on 2026-12-11 as the structure and calculator model for offer pages",
+   "url": "https://rustamg16.github.io/rayda-concept/offer/",
+   "local_path": "C:/Users/marij/Projects/Rayda",
+   "date_seen": "2026-12-11",
+   "serves": [
+    "offer-page"
+   ],
+   "what_works": "About 23 sections built from one Section and one SectionHead component; every claim sourced; a deal calculator (service cards, sticky live-total card, currency toggle, five payment plans, state in the URL hash) whose prices never invent a number; audit data shown as stat tiles and an expected-versus-actual bar.",
+   "techniques": [
+    "T14",
+    "T15"
+   ],
+   "stack_clues": "Vite, React, TypeScript, GSAP 3.15, Lenis 1.3, three 0.187 (shared with the Rayda home); pure pricing functions in deal.ts; print stylesheet; EN/AZ copy keys.",
+   "do_not_copy": "Its look: a light template page whose only motion is reveal-on-scroll, no pin, no 3D. Take the section skeleton, the calculator model and the honesty rules (sources under every price, 'depends on scope' for open prices); design the surface new.",
+   "screenshots": [
+    "shots/rayda-offer/1440-01-first-viewport.webp",
+    "shots/rayda-offer/1440-02-audit-data.webp",
+    "shots/rayda-offer/1440-03-calculator.webp"
+   ],
+   "entry": "entries/rayda-offer.md"
+  },
+  {
+   "id": "rayda-home",
+   "name": "Rayda concept site, home",
+   "kind": "own-work",
+   "approval": "the owner's own earlier project; the stack and setup to reuse by default for pitch sites",
+   "url": "https://rustamg16.github.io/rayda-concept/",
+   "local_path": "C:/Users/marij/Projects/Rayda",
+   "date_seen": "2026-12-11",
+   "serves": [
+    "cinematic-site",
+    "marketing-site"
+   ],
+   "what_works": "Intro film with a six-panel reveal, a frame-scrubbed 'discover three countries' sequence, a dark section with a dotted three.js globe and route arcs, a three.js fox guide, a trip builder.",
+   "techniques": [
+    "T07",
+    "T09",
+    "T10"
+   ],
+   "stack_clues": "Vite, React, TypeScript, GSAP ScrollTrigger (scrub 0.6), Lenis lerp 0.1 on the GSAP ticker, raw three.js for globe and mascot, d3-geo with world-atlas.",
+   "do_not_copy": "Rayda's brand, fox mascot, travel imagery and globe composition belong to that client. Reuse the project setup and the mechanics (scrub sequence, globe technique), not the expression.",
+   "screenshots": [
+    "shots/rayda-home/1440-01-first-viewport.webp",
+    "shots/rayda-home/1440-02-globe.webp"
+   ],
+   "entry": "entries/rayda-home.md"
+  },
+  {
+   "id": "white-desert",
+   "name": "White Desert",
+   "kind": "external",
+   "url": "https://white-desert.com/",
+   "date_seen": "2026-12-11",
+   "serves": [
+    "cinematic-site",
+    "marketing-site"
+   ],
+   "what_works": "Full-bleed looping video hero with a 256 px condensed headline bleeding off the bottom, a classical italic serif tagline, hairline grid lines across the page, and about ten viewports of pinned scroll sequences; video instead of 3D keeps it at 7.8 MB.",
+   "techniques": [
+    "T01",
+    "T04",
+    "T05",
+    "T07",
+    "T08",
+    "T11",
+    "T12",
+    "T13",
+    "T15"
+   ],
+   "stack_clues": "Awwwards tags GSAP, Next.js, Contentful; pin-spacer elements (ScrollTrigger); Lenis class on the root. Awwwards Site of the Day 2026-09-11.",
+   "do_not_copy": "The Antarctica imagery, the route headings and the navy-orange palette. Learn: pinned scrub over stills and video plus one massive headline beats a heavy 3D scene for a travel brand.",
+   "screenshots": [
+    "shots/white-desert/1440-01-first-viewport.webp",
+    "shots/white-desert/1440-02-scroll-3vh.webp"
+   ],
+   "entry": "entries/white-desert.md"
+  },
+  {
+   "id": "monet-100",
+   "name": "Monet 100 (100 Years Without Monet)",
+   "kind": "external",
+   "url": "https://100yearsmonet.com/",
+   "date_seen": "2026-12-11",
+   "serves": [
+    "cinematic-site"
+   ],
+   "what_works": "One continuous three.js scene (house, door, vines with depth of field) whose camera dollies toward the door with scroll; the title reflows from a huge light serif '100' to a stacked lockup with a circular ENTER button and a sound toggle.",
+   "techniques": [
+    "T01",
+    "T02",
+    "T05",
+    "T08",
+    "T09",
+    "T13",
+    "T15"
+   ],
+   "stack_clues": "Awwwards tags WebGL, GSAP, Three.js; four full-size canvases, one GLB; 552 requests, 14.5 MB (too heavy). Site of the Day 2026-12-06.",
+   "do_not_copy": "The house scene, the Didot-like lockup and the cream-on-black palette. Learn: a single 3D scene that is the narrative, and that it needs a lite path because of its weight.",
+   "screenshots": [
+    "shots/monet-100/1440-01-first-viewport.webp",
+    "shots/monet-100/1440-02-scroll-3vh.webp"
+   ],
+   "entry": "entries/monet-100.md"
+  },
+  {
+   "id": "huxley-saga",
+   "name": "Huxley Saga",
+   "kind": "external",
+   "url": "https://www.huxleysaga.com/",
+   "date_seen": "2026-12-11",
+   "serves": [
+    "cinematic-site",
+    "marketing-site"
+   ],
+   "what_works": "Black and white only: full-bleed video hero inside a hairline frame, a grain canvas pass, product media entering as a bordered tile that scales to full screen, light technical type at +1.6 px tracking with bracketed links, heavy character splitting.",
+   "techniques": [
+    "T01",
+    "T03",
+    "T06",
+    "T07",
+    "T09",
+    "T10",
+    "T11"
+   ],
+   "stack_clues": "Studio Freight (authors of Lenis); Awwwards tags WebGL, GSAP, Vue.js; Lenis class present; 30 MB of video. Site of the Day 2026-11-26.",
+   "do_not_copy": "The product, the NB Architekt typography and the monochrome identity. Learn: restraint plus video plus split type is enough, and light tracked type on dark stays legible.",
+   "screenshots": [
+    "shots/huxley-saga/1440-01-first-viewport.webp",
+    "shots/huxley-saga/1440-02-scroll-1.5vh.webp"
+   ],
+   "entry": "entries/huxley-saga.md"
+  },
+  {
+   "id": "continuance",
+   "name": "Continuance",
+   "kind": "external",
+   "url": "https://continuance.ai/",
+   "date_seen": "2026-12-11",
+   "serves": [
+    "cinematic-site"
+   ],
+   "what_works": "A gated Enter screen with monospace HUD, barcode and scrambled-text decode over a canvas world of Draco-compressed GLBs; a full 3D world in 3.4 MB with an 834 ms load.",
+   "techniques": [
+    "T02",
+    "T03",
+    "T06",
+    "T08",
+    "T09",
+    "T13",
+    "T14"
+   ],
+   "stack_clues": "Awwwards tags Three.js, WebGL, Next.js; 13 canvases, three GLB with Draco; scroll captured by the app (document is one viewport tall). Site of the Day 2026-12-08.",
+   "do_not_copy": "The purple-on-slate identity and the HUD look as a whole. Never copy its captured scroll on a business site (it hurts keyboard users and search); take only the micro-typography, the decode effect and the asset compression.",
+   "screenshots": [
+    "shots/continuance/1440-00-enter-screen.webp",
+    "shots/continuance/1440-01-first-viewport.webp"
+   ],
+   "entry": "entries/continuance.md"
+  },
+  {
+   "id": "monument",
+   "name": "Monument",
+   "kind": "external",
+   "url": "https://monument.tv/",
+   "date_seen": "2026-12-11",
+   "serves": [
+    "cinematic-site",
+    "marketing-site"
+   ],
+   "what_works": "Looping video hero with a skewed dark-red wedge sliding in that carries a 180 px condensed headline, a vertical red rail with logo, menu and 'scroll for more', and a round PAUSE cursor follower on the video; Awwwards-level motion on WordPress.",
+   "techniques": [
+    "T03",
+    "T04",
+    "T07",
+    "T08",
+    "T10",
+    "T11",
+    "T12"
+   ],
+   "stack_clues": "Awwwards tags GSAP, WordPress; Lenis class; 12 mp4 requests, 31 MB, 6.4 s load (too heavy). Site of the Day 2026-12-10.",
+   "do_not_copy": "The wedge composition, the red-orange palette and the studio's reel. Learn: shape-led transitions, rail navigation and a contextual cursor label are the clearest signs of designed, not templated; and that the framework is not what wins.",
+   "screenshots": [
+    "shots/monument/1440-01-first-viewport.webp",
+    "shots/monument/1440-02-scroll-1.5vh.webp"
+   ],
+   "entry": "entries/monument.md"
+  },
+  {
+   "id": "visapanda-hero-preview",
+   "name": "VisaPanda hero preview (Convenium)",
+   "kind": "own-work",
+   "approval": "approved by owner on 2026-12-11 as good enough for client prototypes",
+   "url": null,
+   "local_path": "C:/Users/marij/Projects/scopg/preview",
+   "date_seen": "2026-12-11",
+   "serves": [
+    "cinematic-site",
+    "marketing-site"
+   ],
+   "what_works": "A short homepage prototype: one pinned hero (3.8 viewports, scrub 0.8) told in four chapters over a single react-three-fiber scene (a GLSL flowing-band field, a 3D passport, a stamp that presses and blooms a seal), then a clip-path window onto the mascot video with counting stat tiles, then a 'Choose your door' section of three tilt cards.",
+   "techniques": [
+    "T01",
+    "T02",
+    "T03",
+    "T05",
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T10",
+    "T11",
+    "T12",
+    "T14"
+   ],
+   "stack_clues": "Vite 8, React 19, TypeScript, GSAP 3.15 with ScrollTrigger and SplitText via @gsap/react, Lenis 1.3, three 0.187 with @react-three/fiber 9 and @react-three/drei 10 (Environment, Lightformer, HDRI studio_small_09_1k), custom GLSL shader, Gambetta (Fontshare) with Manrope and JetBrains Mono, desktop-only custom cursor, reduced-motion path.",
+   "do_not_copy": "The VisaPanda brand, the Bao mascot, the passport and stamp story and the client palette belong to that client. Reuse the setup, the chapter mechanics and the quality floor it sets.",
+   "screenshots": [
+    "shots/visapanda-hero-preview/1440-01-first-viewport.webp",
+    "shots/visapanda-hero-preview/1440-02-chapter-3-passport.webp",
+    "shots/visapanda-hero-preview/1440-03-chapter-4-window.webp",
+    "shots/visapanda-hero-preview/1440-04-doors.webp"
+   ],
+   "entry": "entries/visapanda-hero-preview.md"
+  },
+  {
+   "id": "contralabs",
+   "name": "Contra Labs",
+   "kind": "external",
+   "url": "https://contralabs.com/",
+   "date_seen": "2026-12-11",
+   "serves": [
+    "cinematic-site",
+    "marketing-site"
+   ],
+   "what_works": "One art idea everywhere: painted classical portraits of people doing modern things, with a black-and-white halftone dot as the single modern accent. The hero is one looping video with a poster, not scroll-driven and with no canvas; a preloader flashes the portraits; a pinned field of drifting portrait tiles and a giant word scrub carry the middle of the page; colour fields change per section.",
+   "techniques": [
+    "T05",
+    "T07",
+    "T09",
+    "T12",
+    "T13",
+    "T16",
+    "T17",
+    "T18"
+   ],
+   "stack_clues": "Framer site (React and the motion runtime in Framer chunks), Lenis 1.3 (lerp 0.1), three.js only for four 2x2 card canvases; no GSAP. Source Serif 4 display, GT Standard UI (commercial). About 19 MB per full scroll, 16 MB of it video.",
+   "do_not_copy": "Its paintings and subjects, text, logo, code, videos and fonts (GT Standard is commercial). Do not copy its 6 MB hero, its ignoring of reduced motion, or sending a landscape video to phones. Learn the technique; make the art your own.",
+   "screenshots": [
+    "shots/contralabs/1440-01-first-viewport.webp",
+    "shots/contralabs/1440-02-tile-field.webp",
+    "shots/contralabs/1440-03-word-scrub.webp"
+   ],
+   "entry": "entries/contralabs.md",
+   "note": "Named by the owner as the animation reference for convenium.az. Study with measurements: convenium-az/.olympus/reference/01-reference-study.md."
+  }
+ ]
 }

@@ -1026,7 +1026,8 @@ window.CONVENIUM_SHIP_DATA = {
       "access": "write",
       "skills": [
         "asset-director",
-        "brand-identity-studio"
+        "brand-identity-studio",
+        "video"
       ]
     },
     {

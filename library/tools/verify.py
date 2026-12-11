@@ -786,6 +786,23 @@ def check_plan_discipline(plan, path):
         if plan.get("unattended") is True and "local preview" not in str(p.get("stop", "")).lower():
             bad.append(f"plan {p.get('id', '?')}: in an unattended run the publish stop must say it falls back to "
                        "a local preview when Gate E or G has not passed (rule J)")
+    # collaborative runs: owner checkpoints and paid generation batches (AGENTS.md § Collaborative runs)
+    for p in ph:
+        pid, stop = p.get("id", "?"), str(p.get("stop", "")).lower()
+        if p.get("owner_checkpoint"):
+            if plan.get("unattended") is True:
+                bad.append(f"plan {pid}: an unattended run has no owner checkpoints; set unattended: false")
+            if p.get("agent") != "director" or "owner" not in stop:
+                bad.append(f"plan {pid}: an owner checkpoint is a director phase whose stop names the owner's decision")
+        if p.get("paid_batch"):
+            if p.get("agent") != "asset-producer":
+                bad.append(f"plan {pid}: a paid generation batch runs as asset-producer")
+            if not any(x.endswith("05-asset-manifest.md") for x in _paths(p, "inputs")):
+                bad.append(f"plan {pid}: a paid batch reads .olympus/05-asset-manifest.md (Gate S, the quote)")
+            if "quote" not in stop or "owner" not in stop:
+                bad.append(f"plan {pid}: a paid batch stops on a quote and the owner's yes for that batch")
+            if "S" not in (plan.get("gates") or []):
+                bad.append(f"plan {pid}: a paid batch needs Gate S in gates")
     if builds:
         dl = plan.get("deliverables")
         if not isinstance(dl, list) or not dl:

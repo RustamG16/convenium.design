@@ -38,7 +38,43 @@ stamp; make it the client's own object), and the chapter-4 film (`.vid-ph` in `s
 | Custom cursor | `src/Cursor.tsx` | `gsap.quickTo` follower with labels (SCROLL, OPEN); only on fine pointers. |
 | Magnetic button, tilt cards | `src/Hero.tsx`, `src/Next.tsx` | Elastic magnet on the primary button; "Choose your door" cards tilt and light under the pointer. |
 | Reduced-motion fallback | `src/state.ts`, `src/Hero.tsx`, `src/Scene.tsx` | `prefers-reduced-motion`: one composed frame, no Lenis, no scrub, numbers shown final, canvas renders on demand. |
+| Video-loop hero (alternative) | `src/VideoHero.tsx`, switch in `src/App.tsx` | Full-bleed loop with poster, phone crop, poster-only under reduced motion, SplitText intro, Lenis; see Two hero paths. |
 | Multi-page build | `vite.config.ts`, `about/index.html`, `src/about.tsx` | Each page is its own HTML entry and route. Add one `input` entry per page. |
+
+## Two hero paths
+
+`src/App.tsx` has one switch, `const HERO: 'scrub' | 'video'`. Both paths build; pick one per project in the
+build plan.
+
+| Path | File | When | What you supply |
+|---|---|---|---|
+| `scrub` (default) | `src/Hero.tsx` + `src/Scene.tsx` | the story is told by scrolling through a 3D object (T01, T02) | the signature object and textures |
+| `video` | `src/VideoHero.tsx` | the art is a film or animated painting; reference `contralabs` (T16) | the loop and posters below |
+
+For the video path, put the files in the project's `public/media/` (never in convenium-design):
+`hero-1920x1080.webm` and `.mp4` (8 s, seamless, 24 fps, 2.5 MB or less), `hero-1080x1350.webm` and `.mp4` (the phone
+crop, 1.5 MB or less) and an `.avif` poster for each. The component plays muted inline, gives phones the portrait crop,
+shows only the poster under reduced motion, pauses when the tab is hidden, and drifts gently as it scrolls away; the
+SplitText headline and Lenis work as in the scrub path. Keep the rest of the page (tile fields, word scrubs, pinned
+sections) on GSAP ScrollTrigger as usual. Generated loops are paid batches: quote first, owner's yes for each batch
+(`AGENTS.md` § Collaborative runs, generated media and real people).
+
+## Add a second language
+
+The build is multi-page, so each language is its own set of HTML entries and routes:
+
+1. Decide the default language with the owner (for convenium.az: Azerbaijani at `/`, English at `/en/`).
+2. Move every visible string (nav, headline, lead, buttons, steps, figures, captions, doors, `aria-label`s) out of the
+   components into `src/copy/<lang>.ts`, one object per language with the same keys; components take a `copy` prop.
+3. Add one HTML entry per language and page (`en/index.html`, `en/about/index.html`) with its own
+   `<html lang="...">`, `<title>` and meta description, each loading a small entry file that renders `<App copy={en} />`;
+   list every entry in `rollupOptions.input` in `vite.config.ts`.
+4. Add a language switch in the nav that links to the same page in the other language, and
+   `<link rel="alternate" hreflang="...">` tags in each HTML head.
+5. Check the fonts cover the language: for Azerbaijani the letters ə, ğ, ı, ö, ş, ü, ç and Ə, İ, Ö, Ş, Ü, Ç, Ğ (read the
+   font's cmap with fontTools and render a test line). Canvas text in `src/textures.ts` needs the same check.
+6. Text in a language the model may get wrong is a draft until a native speaker approves it (`AGENTS.md`); write it
+   natively, never word by word from English.
 
 ## Default stack
 
@@ -74,5 +110,5 @@ checks that they are present in the build.
 
 ## Not in the starter
 
-No VisaPanda logo, mascot, video, copy or palette. No `node_modules`, no `dist`. No backend, forms, CMS or i18n.
+No VisaPanda logo, mascot, video, copy or palette. No `node_modules`, no `dist`. No backend, forms or CMS; a second language is added by the steps above.
 Phone layout is the preview's; run Gate M on the real project.

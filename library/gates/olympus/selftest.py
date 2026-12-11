@@ -226,7 +226,32 @@ def rec(files, pid):
 
 
 # (name, mode, mutate(plan, files), expected exit, substring expected in the output when failing)
+def collaborative(plan, files=None, paid_stop=None, unattended=False):
+    """Insert owner checkpoints and paid generation batches, as in a collaborative run (convenium-az)."""
+    def owner(pid, out, stop):
+        return {"id": pid, "agent": "director", "skill": None, "inputs": [OW], "outputs": [out], "stop": stop,
+                "parallel": False, "owner_checkpoint": True}
+    def gen(pid, out, sk, cat):
+        return {"id": pid, "agent": "asset-producer", "role_file": role("asset-producer"), "skill": sk,
+                "skill_path": skill(cat, sk), "inputs": [".olympus/05-asset-manifest.md", OW], "outputs": [out],
+                "stop": paid_stop or "quote shown and the owner's yes recorded for this batch; files in the manifest",
+                "parallel": False, "paid_batch": True}
+    ph_ = plan["phases"]
+    j = [x["id"] for x in ph_].index("build-plan")
+    ph_[j:j] = [gen("mascot-1", "media/mascot-1.png", "brand-identity-studio", "04-media-generation"),
+                owner("mascot-1-ok", ".olympus/approvals/mascot-1.md", "owner approves the character"),
+                gen("hero-loop", "media/hero.webm", "video", "03-motion-3d"),
+                owner("hero-loop-ok", ".olympus/approvals/hero-loop.md", "owner approves the scene")]
+    plan["unattended"] = unattended
+
+
 CASES = [
+    ("plan: collaborative run with owner checkpoints and quoted paid batches passes", "plan",
+     lambda p, f: collaborative(p), 0, None),
+    ("plan: paid batch without a quote and the owner's yes", "plan",
+     lambda p, f: collaborative(p, paid_stop="files generated"), 1, "stops on a quote"),
+    ("plan: owner checkpoints in an unattended run", "plan",
+     lambda p, f: collaborative(p, unattended=True), 1, "has no owner checkpoints"),
     ("plan: full design plan passes", "plan", lambda p, f: None, 0, None),
     ("plan: abridged trail on a new site (D)", "plan", lambda p, f: p.update(trail="abridged"), 1, "abridged trail is only"),
     ("plan: abridged allowed for a repair of an approved design (D)", "plan",

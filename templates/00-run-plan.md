@@ -114,6 +114,10 @@ work type, trail, ship, role files and skills to put in the rows below.
 - Every trail has a phase whose outputs include `.olympus/07-mobile-probe.json` and whose stop is "mobile_gate.py exits 0" (Gate M); the finish-review phase after it lists `.olympus/07-mobile-probe.json` first in `inputs`. `verify.py --plan` fails without both. A concept-only plan with no build phase sets `"mobile_gate": "not-applicable: concept-only"` at the top level instead.
 - Every `independent-critic` phase lists `.olympus/00-owner-words.md` in its inputs and never the author's concept
   file; the finish review also lists `.olympus/11-impact-gate.json`. Gate G's inputs start with the reference study.
+- A collaborative run (`"unattended": false`) puts each owner stop in its own phase: `"agent": "director"`,
+  `"owner_checkpoint": true`, a stop naming the owner's decision. Repeat per character, scene or text as needed.
+- A paid generation batch is its own phase: `"agent": "asset-producer"`, `"paid_batch": true`, inputs include
+  `.olympus/05-asset-manifest.md`, stop "quote shown and the owner's yes recorded for this batch", and `"S"` in `gates`.
 - A publish phase sets `"publish": true`, comes after Gate G and lists `.olympus/11-impact-gate.json`; in an
   unattended run its stop says it falls back to a local preview when Gate E or G has not passed.
 - Every packet the director sends quotes this file's row for that phase and nothing from the

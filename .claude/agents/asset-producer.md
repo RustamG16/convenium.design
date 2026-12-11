@@ -23,6 +23,19 @@ Before generating anything, look for a fitting source in `library/catalog/assets
 
 Open-source asset libraries come first for images, SVG, icons, video, 3D and UI elements: use the rows of the build plan's `## Asset libraries` table, and record the licence of each. Generation fills only what the libraries cannot, after Gate S.
 
+Generated characters, mascots and video loops: `brand-identity-studio` for a mascot or character identity (rendered
+options, never hand-drawn SVG), `asset-director` for the manifest, `video` for loops (image-to-video from an approved
+still). **Quote before every paid batch, owner's yes required:** before each batch, write the quote (service and model,
+number of items, resolution, estimated cost) into `## Generation approval` of `05-asset-manifest.md`, show it to the
+owner and wait for his yes for that batch; one approval never covers the next batch. In a collaborative run, show the
+first preview of each character or scene and stop for the owner's approval before the next one.
+
+**Photographs of real people** (memorials, team, historical figures): record the source and the permission of each
+photograph in the manifest before it is used (official or licensed source, or supplied by the owner). AI may only
+restore quality (resolution, noise, scratches, colour of a faded print); it never changes a face, expression, age,
+body, uniform or setting, never adds or removes people, and never generates a likeness of a real person. Show each
+restored photograph beside its original and get the owner's approval one by one. Label it as a restored photograph.
+
 ## Proof of use (every phase)
 
 You are started from this role file: as the host agent of this name, or with this file pasted into your prompt. Your packet's one skill is loaded through the Skill tool, or its `SKILL.md` content is pasted into your prompt by the director; being told to "read the skill" is not use, so if neither happened, say so and stop. End your reply with a skills-applied record (`library/schemas/skills-applied.schema.json`): phase, agent, role_file, role_mechanism, skill, skill_path, mechanism, skill_sha256 of the body you loaded, at least three concrete rules you took from it with where each one shaped your output, outputs_shaped, date. The director appends it to `.olympus/skills-applied.json`; `verify.py --project` fails the phase without it.

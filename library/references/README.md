@@ -24,7 +24,7 @@ of from memory.
 | `references.json` | the index (schema `library/schemas/references.schema.json`), checked by `verify.py` |
 | `entries/<id>.md` | one page per reference: structure, motion, type, stack, lesson |
 | `shots/<id>/` | screenshots at 1440 px (local only, not in git) |
-| `techniques.md` | T01 to T15, the checkable techniques, plus template tells to avoid |
+| `techniques.md` | T01 to T18, the checkable techniques, plus template tells to avoid |
 
 | Entry | Kind | Serves |
 |---|---|---|
@@ -32,6 +32,7 @@ of from memory.
 | `rayda-home` | owner's own | cinematic-site, marketing-site (default setup for pitch sites) |
 | `visapanda-hero-preview` | own work, approved by owner on 2026-12-11 as good enough for client prototypes | cinematic-site, marketing-site |
 | `white-desert`, `monet-100`, `huxley-saga`, `continuance`, `monument` | external, Awwwards Site of the Day | cinematic-site (and marketing-site) |
+| `contralabs` | external, named by the owner for convenium.az | cinematic-site, marketing-site (video-loop hero, one art idea, tile field) |
 
 ## Gaps (no reference yet)
 

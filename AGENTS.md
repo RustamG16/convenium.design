@@ -88,6 +88,25 @@ from `library/starters/cinematic-site/`. The owner names skills or stack only to
 stack needs the written `### Justification against the reference` already required in `01-reference-study.md`. Each
 default skill an agent loads gets its own record in `skills-applied.json`.
 
+## Collaborative runs, generated media and real people
+
+- **Collaborative run** (`unattended: false`, the owner present): each owner stop is its own plan phase,
+  `"agent": "director"`, `"owner_checkpoint": true`, and a stop that names the owner's decision ("owner approves the
+  character"). Repeat it as often as the work needs: per character, per scene, per text. `verify.py --plan` checks it.
+- **Quote before every paid batch, owner's yes required.** A phase that spends credits or money is
+  `"agent": "asset-producer"`, `"paid_batch": true`, reads `.olympus/05-asset-manifest.md`, and stops on the quote and
+  the owner's yes for that batch; Gate S is in `gates`. One yes never covers the next batch
+  (`library/gates/assets/README.md`).
+- **Photographs of real people:** source and permission recorded in the manifest before use; AI only restores quality
+  and never alters a likeness (face, expression, age, body, uniform, setting, who is in the picture); no generated
+  likeness of a real person; the owner approves each restored photograph beside its original. Role detail:
+  `library/agents/asset-producer.md`.
+- **Languages the model may get wrong** (for example Azerbaijani, or any language other than English, German or
+  Russian unless the owner says otherwise): text written in them is a draft until a native speaker (the owner or a
+  reviewer he names) has approved it. Record each approval (who, date, which text) in `00-owner-words.md` or the
+  project's copy deck. Keep a terminology list. Write natively, never word by word from English. The finish review
+  lists any text still unapproved, and that text does not count as done.
+
 ## The owner's words
 
 `.olympus/00-owner-words.md` (from `templates/00-owner-words.md`) holds every owner instruction verbatim, appended the

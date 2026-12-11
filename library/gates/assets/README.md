@@ -37,6 +37,13 @@ manifest". One cap per service: a run that uses two services has two cap lines, 
 
 Approved media is produced in the sibling project `../convenium-mediastudio`, using its own skills (`.agents/skills/studio-blender`, `studio-edit`, `studio-commercial`, `studio-audio-captions`, `studio-qa`; `.claude/skills/spot-writer`). This repo writes the manifest and records Gate S; it does not copy those skills.
 
+## Collaborative runs: one quote per batch
+
+When the owner is present (`unattended: false`), Gate S is passed per batch, not once per run: each paid batch is its
+own plan phase (`"paid_batch": true`, agent `asset-producer`, input `05-asset-manifest.md`) whose stop is the quote
+and the owner's yes for that batch. Record each batch's quote and approval as its own block under
+`## Generation approval`. Quote before every paid batch, owner's yes required.
+
 ## Rules for the production phase
 
 1. Nothing external runs before `gate_s` is `approved` and the cost cap is written down. If a service has no cost
