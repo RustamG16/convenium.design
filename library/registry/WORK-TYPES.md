@@ -25,6 +25,7 @@ A row's default_stack and default_skills apply automatically: the director loads
 ### Cinematic marketing site, new (pinned scroll, 3D, film)
 
 - Stack: Vite, React 19, TypeScript, GSAP with ScrollTrigger and SplitText via @gsap/react, Lenis, three.js with @react-three/fiber and drei; multi-page (one HTML entry per page). Starter: `library/starters/cinematic-site`.
+- Interface reference (house default unless the owner approves another): `visapanda-hero-preview` in `library/references/`.
 - Run modes: collaborative (unattended: false, owner_checkpoint phases per character, scene and text) or unattended (stops at a local preview)
 - design-director: `frontend-design:frontend-design` (plugin), `impeccable`
 - design-engineer: `frontend-design:frontend-design` (plugin), `emil-design-eng`, `impeccable`, `gsap-core`, `gsap-scrolltrigger`, `gsap-timeline`, `gsap-react`, `gsap-performance`, `three-guide:three-guide` (plugin)
@@ -35,6 +36,7 @@ A row's default_stack and default_skills apply automatically: the director loads
 ### Company or product marketing site, new
 
 - Stack: Vite, React 19, TypeScript, GSAP with ScrollTrigger and SplitText via @gsap/react, Lenis, three.js with @react-three/fiber and drei; multi-page (one HTML entry per page). Starter: `library/starters/cinematic-site`.
+- Interface reference (house default unless the owner approves another): `visapanda-hero-preview` in `library/references/`.
 - Run modes: collaborative (unattended: false, owner_checkpoint phases per character, scene and text) or unattended (stops at a local preview)
 - design-director: `frontend-design:frontend-design` (plugin), `impeccable`
 - design-engineer: `frontend-design:frontend-design` (plugin), `emil-design-eng`, `impeccable`, `gsap-core`, `gsap-scrolltrigger`, `gsap-timeline`, `gsap-react`, `gsap-performance`, `three-guide:three-guide` (plugin)
@@ -45,6 +47,7 @@ A row's default_stack and default_skills apply automatically: the director loads
 ### Offer or pitch page (pricing, deal calculator, proposal)
 
 - Stack: Vite, React 19, TypeScript, GSAP with ScrollTrigger and SplitText via @gsap/react, Lenis, three.js with @react-three/fiber and drei; multi-page (one HTML entry per page). Starter: `library/starters/cinematic-site`.
+- Interface reference (house default unless the owner approves another): `rayda-offer` in `library/references/`.
 - Note: Own page and route, separate from any concept site (rule: separate deliverables).
 - design-director: `frontend-design:frontend-design` (plugin), `impeccable`
 - design-engineer: `frontend-design:frontend-design` (plugin), `emil-design-eng`, `impeccable`, `gsap-core`, `gsap-scrolltrigger`, `gsap-timeline`, `gsap-react`, `gsap-performance`, `three-guide:three-guide` (plugin)
@@ -53,6 +56,7 @@ A row's default_stack and default_skills apply automatically: the director loads
 ### Redesign of an existing site or page
 
 - Stack: Vite, React 19, TypeScript, GSAP with ScrollTrigger and SplitText via @gsap/react, Lenis, three.js with @react-three/fiber and drei; multi-page (one HTML entry per page). Starter: `library/starters/cinematic-site`.
+- Interface reference (house default unless the owner approves another): `visapanda-hero-preview` in `library/references/`.
 - Note: Applies when the site is rebuilt. A redesign that keeps the existing codebase keeps its stack and says so in the stack decision.
 - design-director: `frontend-design:frontend-design` (plugin), `impeccable`
 - design-engineer: `frontend-design:frontend-design` (plugin), `emil-design-eng`, `impeccable`, `gsap-core`, `gsap-scrolltrigger`, `gsap-timeline`, `gsap-react`, `gsap-performance`, `three-guide:three-guide` (plugin)

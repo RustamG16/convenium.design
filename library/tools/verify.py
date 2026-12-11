@@ -18,6 +18,11 @@ Project checks (`--project`), when the project has `.olympus/` (run discipline, 
   P6. Gate E (`04-visual-direction.json`) before build; Gate G (`11-impact-gate.json`) after build, with floors,
       presence checks and the planned asset libraries found in the build
   P7. the finish review carries the comparison; publication needs E and G; merged deliverables need the owner's quote
+  P8. Gate R (incident 2026-12-12): `03-readiness.json` dated before every completed build phase (agents, role files,
+      skill sets with load proof, tool checks, UI reference and interface direction, owner acknowledgement); every
+      default skill of the work-types row per role has a skills-applied record (plugin skills via the Skill tool);
+      every completed build or preview has an independent-critic comparison (`08-critic-comparison.json`); Gate E
+      pending blocks builds except owner-ordered previews (`preview_before_gate_e`)
 
 Library checks:
   1. every skill folder has SKILL.md whose frontmatter `name:` equals the folder name
@@ -93,6 +98,10 @@ REQUIRED_FILES = [
     "library/references/README.md", "library/references/references.json", "library/references/techniques.md",
     "library/starters/cinematic-site/README.md",
     "library/schemas/references.schema.json", "library/registry/work-types.json", "library/registry/WORK-TYPES.md",
+    "library/gates/readiness/README.md", "library/schemas/readiness.schema.json",
+    "library/schemas/critic-comparison.schema.json", "templates/03-readiness.json",
+    "templates/03-interface-direction.md", "templates/08-critic-comparison.json",
+    "library/knowledge/00-rules/incident-2026-12-12-convenium-az-preview.md",
 ]
 # shipyard/ was split into its own repo; its knowledge base is only required where the folder exists
 if os.path.isdir(os.path.join(ROOT, "shipyard")):
@@ -421,6 +430,8 @@ def check_references(refdir=None):
                 bad.append(f"references {rid}: screenshot {s_} must live under shots/")
             elif shots_local and not os.path.isfile(os.path.join(refdir, str(s_))):
                 bad.append(f"references {rid}: screenshot {s_} does not exist under library/references/")
+        if e.get("interface_reference") is True and len(str(e.get("interface_notes") or "").strip()) < 40:
+            bad.append(f"references {rid}: an interface reference describes its interface in interface_notes")
         if not os.path.isfile(os.path.join(refdir, str(e.get("entry", "")))):
             bad.append(f"references {rid}: entry page {e.get('entry')!r} does not exist")
     want = sorted(set(types) - served)
@@ -786,6 +797,7 @@ def check_plan_discipline(plan, path):
         if plan.get("unattended") is True and "local preview" not in str(p.get("stop", "")).lower():
             bad.append(f"plan {p.get('id', '?')}: in an unattended run the publish stop must say it falls back to "
                        "a local preview when Gate E or G has not passed (rule J)")
+    check_plan_readiness(plan, path, ph, design)
     # collaborative runs: owner checkpoints and paid generation batches (AGENTS.md § Collaborative runs)
     for p in ph:
         pid, stop = p.get("id", "?"), str(p.get("stop", "")).lower()
@@ -879,7 +891,7 @@ def check_skills_applied(project, plan, done):
         if not rs:
             bad.append(f"skills-applied: completed phase {pid} ({a}, skill {sk}) has no record (rules A, B)")
             continue
-        r = rs[-1]
+        r = next((x for x in rs if x.get("skill") == sk), rs[-1])
         if a == "director":
             if r.get("role_mechanism") != "main-session":
                 bad.append(f"skills-applied {pid}: a director phase has role_mechanism 'main-session'")
@@ -1086,6 +1098,313 @@ def check_impact_gate(project, plan, build_plan_txt):
     return str(ig.get("captured_at", "")) if not fails and ig.get("verdict") == "pass" else None
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Gate R: readiness before every build (incident 2026-12-12, library/gates/readiness/README.md)
+READINESS = "03-readiness.json"
+COMPARISON = "08-critic-comparison.json"
+INTERFACE_HEADINGS = ["Reference", "Ground and colours", "Type scale", "Structure", "Art framing", "Components",
+                      "Banned template tells"]
+ROW_BY_TYPE = {("new-site", "high"): "cinematic-site", ("new-site", "standard"): "marketing-site",
+               ("new-page", "high"): "offer-page", ("new-page", "standard"): "offer-page",
+               ("redesign", "high"): "redesign", ("redesign", "standard"): "redesign"}
+_PLUGIN_CACHE = {}
+
+
+def _work_types():
+    p = os.path.join(REGISTRY, "work-types.json")
+    return json.load(open(p, encoding="utf-8")) if os.path.isfile(p) else {"requests": []}
+
+
+def _row(plan):
+    """The work-types row of a run: `work_type_row` in the plan, or inferred from work_type and ambition."""
+    rid = plan.get("work_type_row") or ROW_BY_TYPE.get((plan.get("work_type"), plan.get("ambition")))
+    return next((r for r in _work_types().get("requests", []) if r.get("id") == rid), None)
+
+
+def _external_skills():
+    ext = json.load(open(os.path.join(REGISTRY, "external-skills.json"), encoding="utf-8"))
+    return set(ext.get("plugin", [])) | set(ext.get("builtin", []))
+
+
+def _plugin_roots():
+    env = os.environ.get("VERIFY_PLUGIN_ROOTS")
+    if env is not None:
+        return [r for r in env.split(os.pathsep) if r]
+    home = os.path.expanduser("~")
+    return [os.path.join(home, ".claude", "skills"), os.path.join(home, ".claude", "plugins")]
+
+
+def _installed_plugin_names():
+    """Folder names that hold a SKILL.md under the host's installed skills and plugins (cached per run)."""
+    key = tuple(_plugin_roots())
+    if key not in _PLUGIN_CACHE:
+        names = set()
+        for root in key:
+            for d, _dirs, files in os.walk(root):
+                if "SKILL.md" in files:
+                    names.add(os.path.basename(d))
+        _PLUGIN_CACHE[key] = names
+    return _PLUGIN_CACHE[key]
+
+
+def _library_skill_path(sk):
+    hits = glob.glob(os.path.join(SKILLS, "*", str(sk), "SKILL.md"))
+    return hits[0] if hits else None
+
+
+def _is_plugin_skill(sk):
+    """A plugin skill: declared external, or a library skill that is also installed as a host plugin here."""
+    sk = str(sk)
+    return ":" in sk or sk in _external_skills() or sk.split(":")[-1] in _installed_plugin_names()
+
+
+def _skill_load_ok(where, sk, mech, proof_name=None, sha=None):
+    """Plugin skills are loaded with the Skill tool; pasting is accepted only for library skills not installed as
+    plugins, with the sha256 of the SKILL.md that was pasted."""
+    if mech == "skill-tool":
+        if proof_name is not None and sk.split(":")[-1] not in str(proof_name):
+            bad.append(f"{where}: skill {sk}: loaded_as {proof_name!r} does not name the skill as the Skill tool "
+                       "returned it")
+        return
+    if mech == "prompt-included":
+        if _is_plugin_skill(sk):
+            bad.append(f"{where}: skill {sk} is installed as a plugin, so it is loaded with the Skill tool; "
+                       "'prompt-included' is not accepted for it (Gate R)")
+            return
+        lp = _library_skill_path(sk)
+        if not lp:
+            bad.append(f"{where}: skill {sk} is neither a library skill nor loadable; cannot be pasted")
+        elif sha is not None and hashlib.sha256(open(lp, "rb").read()).hexdigest() != str(sha):
+            bad.append(f"{where}: skill {sk}: sha256 does not match the library SKILL.md (not pasted in full)")
+        return
+    bad.append(f"{where}: skill {sk}: mechanism must be skill-tool or prompt-included, got {mech!r}")
+
+
+def _iso_mtime(paths):
+    ts = [os.path.getmtime(p) for p in paths if os.path.exists(p)]
+    if not ts:
+        return None
+    import datetime
+    return datetime.datetime.fromtimestamp(min(ts), datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _phase_date(project, sa_records, p):
+    """When a build phase ran: its skills-applied record date, else the oldest output's modification time."""
+    ds = [str(r.get("date")) for r in sa_records if isinstance(r, dict) and r.get("phase") == p.get("id")
+          and r.get("date")]
+    if ds:
+        return min(ds)
+    return _iso_mtime([os.path.join(project, o) for o in _paths(p, "outputs")])
+
+
+def check_plan_readiness(plan, path, ph, design):
+    """--plan: a readiness phase before every build phase (no owner checkpoint in between), and an
+    independent-critic comparison after every build before the owner sees it (next owner checkpoint or publish)."""
+    if not design:
+        return
+    rid = plan.get("work_type_row")
+    if rid is not None:
+        row = next((r for r in _work_types().get("requests", []) if r.get("id") == rid), None)
+        if not row:
+            bad.append(f"{path}: work_type_row {rid!r} is not a row of library/registry/work-types.json")
+        elif row.get("work_type") != plan.get("work_type"):
+            bad.append(f"{path}: work_type_row {rid} is for work_type {row.get('work_type')}, the plan says "
+                       f"{plan.get('work_type')}")
+    for i, p in enumerate(ph):
+        if p.get("agent") != "design-engineer":
+            continue
+        pid = p.get("id", "?")
+        ok = False
+        for j in range(i - 1, -1, -1):
+            q = ph[j]
+            if _has_out(q, READINESS):
+                ok = q.get("agent") == "director"
+                break
+            if q.get("owner_checkpoint"):
+                break
+        if not ok:
+            bad.append(f"plan {pid}: a build phase needs a director readiness phase (outputs .olympus/{READINESS}) "
+                       "before it, with no owner checkpoint in between (Gate R)")
+        nxt = next((k for k in range(i + 1, len(ph)) if ph[k].get("owner_checkpoint") or _is_publish(ph[k])), len(ph))
+        if not any(ph[k].get("agent") == "independent-critic" and
+                   (_has_out(ph[k], COMPARISON) or _has_out(ph[k], "11-impact-gate.json")) for k in range(i + 1, nxt)):
+            bad.append(f"plan {pid}: an independent-critic phase (outputs .olympus/{COMPARISON} or "
+                       "11-impact-gate.json) compares the build with the reference before the owner sees it (Gate R)")
+    pv = plan.get("preview_before_gate_e")
+    if pv is not None and (not isinstance(pv, dict) or not str(pv.get("quote", "")).strip()):
+        bad.append(f"{path}: preview_before_gate_e must quote the owner's order: {{\"quote\": \"...\"}}")
+
+
+def check_readiness(project, plan, ph, done, ow, row, sa_records):
+    """--project, Gate R: a readiness record written before every completed build phase."""
+    builds = [p for p in ph if p.get("agent") == "design-engineer" and done(p)]
+    if not builds:
+        return
+    rp = os.path.join(project, ".olympus", READINESS)
+    if not os.path.isfile(rp):
+        bad.append(f"no .olympus/{READINESS}, but build phase(s) {', '.join(str(p.get('id')) for p in builds)} "
+                   "ran: Gate R (skills, tools and UI reference confirmed before the build)")
+        return
+    rd = _load_json(rp, f".olympus/{READINESS}")
+    if not isinstance(rd, dict) or rd.get("schema") != "convenium.readiness/1" or not isinstance(rd.get("checks"), list):
+        bad.append(f"{READINESS}: schema must be convenium.readiness/1 with a checks list")
+        return
+    if not row:
+        bad.append(f"{READINESS}: no work-types row for this plan; set work_type_row in the run plan")
+        return
+    defaults = row.get("default_skills") or {}
+    refs = json.load(open(os.path.join(LIB, "references", "references.json"), encoding="utf-8"))
+    ref_by = {e["id"]: e for e in refs.get("entries", []) if isinstance(e, dict)}
+    rtypes = set(row.get("reference_types") or [])
+    pkgs = (row.get("default_stack") or {}).get("packages") or []
+    paid = any(p.get("paid_batch") for p in ph)
+    for b in builds:
+        bid = b.get("id")
+        cs = [c for c in rd["checks"] if isinstance(c, dict) and bid in (c.get("before_phases") or [])]
+        if not cs:
+            bad.append(f"{READINESS}: no readiness check lists build phase {bid} in before_phases (Gate R)")
+            continue
+        c = cs[-1]
+        bdate, cdate = _phase_date(project, sa_records, b), str(c.get("date") or "")
+        if not re.match(r"\d{4}-\d{2}-\d{2}", cdate):
+            bad.append(f"{READINESS} check for {bid}: date must be an ISO date-time")
+        elif bdate and cdate >= bdate:
+            bad.append(f"{READINESS} check for {bid}: dated {cdate}, after the build ran ({bdate}); readiness "
+                       "comes before the build (Gate R)")
+    for n, c in enumerate(rd["checks"]):
+        where = f"{READINESS} check {n + 1} ({', '.join(map(str, c.get('before_phases') or []))})"
+        agents = {a.get("agent"): a for a in (c.get("agents") or []) if isinstance(a, dict)}
+        covered = [p for p in ph if p.get("id") in (c.get("before_phases") or [])]
+        need_roles = {p.get("agent") for p in covered} | {"independent-critic", "design-director"}
+        for role in sorted(r for r in need_roles if r):
+            a = agents.get(role)
+            if not a:
+                bad.append(f"{where}: agent {role} is not listed with its role file and skill set")
+                continue
+            if role != "design-director" and not str(a.get("role_file") or "").replace("\\", "/").endswith(
+                    f"library/agents/{role}.md"):
+                bad.append(f"{where}: {role}: role_file must be library/agents/{role}.md")
+            sks = {s.get("skill"): s for s in (a.get("skills") or []) if isinstance(s, dict)}
+            want = list(defaults.get(role) or []) + [p.get("skill") for p in covered
+                                                     if p.get("agent") == role and isinstance(p.get("skill"), str)]
+            for sk in want:
+                s = sks.get(sk)
+                if not s:
+                    bad.append(f"{where}: {role}: skill {sk} (row default or phase skill) is not in the skill set")
+                    continue
+                proof = s.get("proof") if isinstance(s.get("proof"), dict) else {}
+                if s.get("mechanism") == "skill-tool" and not str(proof.get("loaded_as") or "").strip():
+                    bad.append(f"{where}: {role}: skill {sk}: proof.loaded_as (the name the Skill tool returned) "
+                               "is missing")
+                if s.get("mechanism") == "prompt-included" and not re.fullmatch(r"[0-9a-f]{64}", str(proof.get("sha256") or "")):
+                    bad.append(f"{where}: {role}: skill {sk}: proof.sha256 of the pasted SKILL.md is missing")
+                _skill_load_ok(f"{where}: {role}", sk, s.get("mechanism"), proof.get("loaded_as") or None,
+                               proof.get("sha256") if s.get("mechanism") == "prompt-included" else None)
+        tools = {t.get("name"): t for t in (c.get("tools") or []) if isinstance(t, dict)}
+        for tn in ["node", "npm", "browser"] + [f"npm:{k}" for k in pkgs] + (["generation-connector"] if paid else []):
+            t = tools.get(tn)
+            if not t:
+                bad.append(f"{where}: tool {tn} has no check (command and result)")
+            elif not str(t.get("command") or "").strip() or not str(t.get("result") or "").strip():
+                bad.append(f"{where}: tool {tn}: command and result are both required")
+            elif t.get("ok") is not True:
+                bad.append(f"{where}: tool {tn} is not working ({str(t.get('result'))[:80]}); fix it before the build")
+        ui = c.get("ui_reference") if isinstance(c.get("ui_reference"), dict) else {}
+        ids = [e for e in (ui.get("entries") or []) if isinstance(e, str)]
+        good = [e for e in ids if ref_by.get(e, {}).get("interface_reference") is True
+                and rtypes & set(ref_by[e].get("serves") or [])]
+        if not good:
+            bad.append(f"{where}: ui_reference.entries needs a library entry marked interface_reference that serves "
+                       f"{sorted(rtypes)} (house default for cinematic sites: visapanda-hero-preview); got {ids}")
+        ip = _resolve(project, ui.get("interface_direction") or "")
+        if not ip:
+            bad.append(f"{where}: ui_reference.interface_direction {ui.get('interface_direction')!r} does not exist "
+                       "(templates/03-interface-direction.md)")
+        else:
+            txt = read(ip)
+            for h in INTERFACE_HEADINGS:
+                body = _section(txt, h)
+                if body is None or len(body.strip()) < 20:
+                    bad.append(f"{os.path.relpath(ip, project)}: section '## {h}' is missing or empty (interface "
+                               "direction)")
+        for sc in (c.get("starter_changes") or []):
+            if not isinstance(sc, dict) or len(str(sc.get("replaced_by") or "").strip()) < 10:
+                bad.append(f"{where}: starter part {sc.get('part') if isinstance(sc, dict) else sc!r} is removed "
+                           "without saying what replaces it")
+        if plan.get("unattended") is True:
+            if not str((c.get("director_confirmed") or {}).get("date") or "").strip():
+                bad.append(f"{where}: an unattended run records director_confirmed with a date")
+        else:
+            so = c.get("shown_to_owner") if isinstance(c.get("shown_to_owner"), dict) else {}
+            q = str(so.get("quote") or "").strip()
+            if not q or _norm(q) not in _norm(ow):
+                bad.append(f"{where}: shown_to_owner.quote must be the owner's acknowledgement, verbatim in "
+                           "00-owner-words.md (collaborative run)")
+
+
+def check_default_skills(project, ph, done, row, sa_records):
+    """--project: each default skill of the row, per role that worked, has a skills-applied record with an
+    accepted mechanism and >= 3 rules."""
+    if not row or not any(p.get("agent") == "design-engineer" and done(p) for p in ph):
+        return
+    roles = {"design-engineer", "design-director"}
+    if any(p.get("agent") == "independent-critic" and done(p) for p in ph):
+        roles.add("independent-critic")
+    for role, sks in (row.get("default_skills") or {}).items():
+        if role not in roles:
+            continue
+        agent = "director" if role == "design-director" else role
+        for sk in sks:
+            rs = [r for r in sa_records if isinstance(r, dict) and r.get("agent") == agent and r.get("skill") == sk]
+            if not rs:
+                bad.append(f"skills-applied: default skill {sk} of role {role} (row {row.get('id')}) has no record; "
+                           "the row's defaults are loaded without being named (Gate R)")
+                continue
+            r = rs[-1]
+            _skill_load_ok(f"skills-applied {r.get('phase')}", sk, r.get("mechanism"), None,
+                           r.get("skill_sha256") if r.get("mechanism") == "prompt-included" else None)
+            rules = [x for x in (r.get("rules_applied") or []) if isinstance(x, dict)
+                     and len(str(x.get("rule", ""))) >= 20 and str(x.get("applied_to", "")).strip()]
+            if len(rules) < 3:
+                bad.append(f"skills-applied: default skill {sk} of role {role}: at least 3 concrete rules with where "
+                           f"each was applied (found {len(rules)})")
+
+
+def check_critic_comparisons(project, ph, done, sa_records):
+    """--project: every completed build or preview was compared with the reference by an independent critic."""
+    builds = [p for p in ph if p.get("agent") == "design-engineer" and done(p)]
+    if not builds:
+        return
+    has_g = os.path.isfile(os.path.join(project, ".olympus", "11-impact-gate.json"))
+    cp = os.path.join(project, ".olympus", COMPARISON)
+    cmp_ = (_load_json(cp, f".olympus/{COMPARISON}") if os.path.isfile(cp) else None) or {}
+    rows = [c for c in (cmp_.get("comparisons") or []) if isinstance(c, dict)]
+    for b in builds:
+        bid = b.get("id")
+        cs = [c for c in rows if bid in (c.get("phases") or [])]
+        if not cs:
+            if not has_g:
+                bad.append(f"build phase {bid} has no critic comparison record (.olympus/{COMPARISON}): an "
+                           "independent critic compares every preview and build with the reference before the "
+                           "owner sees it (Gate R)")
+            continue
+        c = cs[-1]
+        if c.get("critic") != "independent-critic":
+            bad.append(f"{COMPARISON} {bid}: critic must be independent-critic (an agent that did not build)")
+        if not (c.get("references") or []):
+            bad.append(f"{COMPARISON} {bid}: name the reference(s) compared against")
+        shots = [s for s in (c.get("build_screenshots") or []) if _resolve(project, s)]
+        rshots = [s for s in (c.get("reference_screenshots") or []) if _resolve(project, s) or os.path.isfile(str(s))]
+        if not shots or not rshots:
+            bad.append(f"{COMPARISON} {bid}: build and reference screenshots that exist are required")
+        if c.get("verdict") not in ("pass", "fail"):
+            bad.append(f"{COMPARISON} {bid}: verdict pass or fail")
+        bdate = _phase_date(project, sa_records, b)
+        if bdate and str(c.get("date") or "") < bdate:
+            bad.append(f"{COMPARISON} {bid}: the comparison is dated before the build it compares")
+# ---------------------------------------------------------------------------------------------------------------
+
+
 def check_run(project):
     """Run discipline for a project with `.olympus/` (rules A to K of the incident record)."""
     ol = os.path.join(project, ".olympus")
@@ -1120,6 +1439,14 @@ def check_run(project):
         return p.get("id") in hashes or bool(outs) and all(os.path.exists(os.path.join(project, o)) for o in outs)
 
     check_skills_applied(project, plan, done)
+    sap = os.path.join(ol, "skills-applied.json")
+    sa = (_load_json(sap, ".olympus/skills-applied.json") if os.path.isfile(sap) else None) or {}
+    sa_records = sa.get("records") if isinstance(sa.get("records"), list) else []
+    if design:
+        row = _row(plan)
+        check_readiness(project, plan, ph, done, ow, row, sa_records)
+        check_default_skills(project, ph, done, row, sa_records)
+        check_critic_comparisons(project, ph, done, sa_records)
     refs = plan.get("references") if isinstance(plan.get("references"), list) else []
     design_done = any(done(p) for p in ph if p.get("agent") == "design-engineer"
                       or any(_has_out(p, s) for s in ("DESIGN.md", "06-build-plan.md", "02-concepts.md")))
@@ -1131,8 +1458,17 @@ def check_run(project):
         check_build_plan(project, design)
     builds = [p for p in ph if p.get("agent") == "design-engineer"]
     e_date = g_date = None
-    if design and builds and any(done(p) for p in builds):
+    pv = plan.get("preview_before_gate_e") if isinstance(plan.get("preview_before_gate_e"), dict) else {}
+    pv_ok = bool(str(pv.get("quote", "")).strip()) and _norm(pv.get("quote")) in _norm(ow)
+    if pv and not pv_ok:
+        bad.append("run plan: preview_before_gate_e must quote the owner's order verbatim from 00-owner-words.md")
+    gated = [p for p in builds if done(p) and not (pv_ok and p.get("preview"))]
+    if design and gated:
         e_date = check_visual_direction(project, plan, ow)
+        if run.get("gate_e") == "pending":
+            bad.append("run.json: gate_e is pending, but build phase(s) "
+                       + ", ".join(str(p.get("id")) for p in gated) + " ran (rule E; a preview before Gate E needs "
+                       "preview: true and the owner's order in preview_before_gate_e)")
     if design and builds and all(done(p) for p in builds):
         g_date = check_impact_gate(project, plan, bp)
     fr = os.path.join(ol, "10-finish-review.md")

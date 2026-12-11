@@ -1,0 +1,80 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "convenium-design/critic-comparison.schema.json",
+ "title": "Critic comparison of a preview or build (<project>/.olympus/08-critic-comparison.json)",
+ "description": "An independent critic (an agent that did not build) compares every preview and build with the reference before the owner sees it. verify.py --project fails a completed build phase without an entry, unless 11-impact-gate.json (Gate G) exists.",
+ "type": "object",
+ "required": [
+  "schema",
+  "comparisons"
+ ],
+ "properties": {
+  "schema": {
+   "const": "convenium.critic-comparison/1"
+  },
+  "comparisons": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "phases",
+     "critic",
+     "references",
+     "build_screenshots",
+     "reference_screenshots",
+     "verdict",
+     "date"
+    ],
+    "properties": {
+     "phases": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "critic": {
+      "const": "independent-critic"
+     },
+     "references": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "library ids or project reference slugs, the interface reference first"
+     },
+     "build_screenshots": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "reference_screenshots": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "scores": {
+      "type": "object",
+      "description": "optional; the six Gate G axes, build and reference"
+     },
+     "findings": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "verdict": {
+      "enum": [
+       "pass",
+       "fail"
+      ]
+     },
+     "date": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

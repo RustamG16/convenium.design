@@ -1,0 +1,215 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "convenium-design/readiness.schema.json",
+ "title": "Gate R readiness record (<project>/.olympus/03-readiness.json)",
+ "description": "Written by the director before the first build phase and again before every later build phase (one entry in checks per build or group of builds with no owner checkpoint between). verify.py --project fails a completed build phase without a check dated before it. Gate doc: library/gates/readiness/README.md.",
+ "type": "object",
+ "required": [
+  "schema",
+  "run",
+  "checks"
+ ],
+ "properties": {
+  "schema": {
+   "const": "convenium.readiness/1"
+  },
+  "run": {
+   "type": "string"
+  },
+  "checks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "before_phases",
+     "date",
+     "row",
+     "agents",
+     "tools",
+     "ui_reference",
+     "starter_changes"
+    ],
+    "properties": {
+     "before_phases": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "ids of the build phases this check covers"
+     },
+     "date": {
+      "type": "string",
+      "description": "ISO date-time; earlier than the first covered build ran"
+     },
+     "row": {
+      "type": "string",
+      "description": "work-types row id, for example cinematic-site"
+     },
+     "agents": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "agent",
+        "role_file",
+        "skills"
+       ],
+       "properties": {
+        "agent": {
+         "type": "string",
+         "description": "library agent id, or design-director for the director"
+        },
+        "role_file": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "skills": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "skill",
+           "source",
+           "mechanism",
+           "proof"
+          ],
+          "properties": {
+           "skill": {
+            "type": "string"
+           },
+           "source": {
+            "enum": [
+             "row-default",
+             "phase"
+            ]
+           },
+           "kind": {
+            "enum": [
+             "plugin",
+             "library"
+            ],
+            "description": "plugin = installed as a host plugin (loaded with the Skill tool); library = bundled body not installed as a plugin (may be pasted)"
+           },
+           "mechanism": {
+            "enum": [
+             "skill-tool",
+             "prompt-included"
+            ]
+           },
+           "proof": {
+            "type": "object",
+            "properties": {
+             "loaded_as": {
+              "type": "string",
+              "description": "skill-tool: the skill name exactly as the Skill tool returned it"
+             },
+             "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "description": "prompt-included: sha256 of the SKILL.md pasted in full"
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "tools": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "name",
+        "command",
+        "result",
+        "ok"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "description": "node, npm, browser, npm:<package> for every default-stack package, generation-connector when paid batches are planned"
+        },
+        "command": {
+         "type": "string"
+        },
+        "result": {
+         "type": "string"
+        },
+        "ok": {
+         "type": "boolean"
+        }
+       }
+      }
+     },
+     "ui_reference": {
+      "type": "object",
+      "required": [
+       "entries",
+       "interface_direction"
+      ],
+      "properties": {
+       "entries": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "library ids with interface_reference true that serve the row's reference type"
+       },
+       "interface_direction": {
+        "type": "string",
+        "description": "path of the written interface direction (templates/03-interface-direction.md)"
+       }
+      }
+     },
+     "starter_changes": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "part",
+        "replaced_by"
+       ],
+       "properties": {
+        "part": {
+         "type": "string"
+        },
+        "replaced_by": {
+         "type": "string"
+        }
+       }
+      },
+      "description": "every part of the starter the build brief removes (shader, canvas, motion system...) and what replaces it; [] when nothing is removed"
+     },
+     "shown_to_owner": {
+      "type": "object",
+      "properties": {
+       "quote": {
+        "type": "string"
+       },
+       "date": {
+        "type": "string"
+       }
+      },
+      "description": "collaborative run: the owner's acknowledgement of the readiness table, verbatim in 00-owner-words.md"
+     },
+     "director_confirmed": {
+      "type": "object",
+      "properties": {
+       "date": {
+        "type": "string"
+       },
+       "note": {
+        "type": "string"
+       }
+      },
+      "description": "unattended run"
+     }
+    }
+   }
+  }
+ }
+}

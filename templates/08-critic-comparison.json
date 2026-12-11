@@ -1,0 +1,27 @@
+{
+  "schema": "convenium.critic-comparison/1",
+  "comparisons": [
+    {
+      "phases": [
+        "<build or preview phase id>"
+      ],
+      "critic": "independent-critic",
+      "references": [
+        "visapanda-hero-preview",
+        "<owner-named reference>"
+      ],
+      "build_screenshots": [
+        ".olympus/08-critic/<phase>--1440-000.png"
+      ],
+      "reference_screenshots": [
+        "<library or project reference screenshot>"
+      ],
+      "scores": {},
+      "findings": [
+        "<what falls short of the reference, concretely>"
+      ],
+      "verdict": "pass",
+      "date": "<ISO, after the build, before the owner sees it>"
+    }
+  ]
+}

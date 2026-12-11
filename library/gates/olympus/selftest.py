@@ -54,6 +54,9 @@ def base_plan():
             {"id": "build-plan", "agent": "director", "skill": "impeccable",
              "skill_path": skill("01-design-direction", "impeccable"), "inputs": [OW, REF],
              "outputs": [".olympus/06-build-plan.md", "DESIGN.md"], "stop": "no TBD", "parallel": False},
+            {"id": "readiness", "agent": "director", "skill": None, "inputs": [OW, REF],
+             "outputs": [".olympus/03-readiness.json", ".olympus/03-interface-direction.md"],
+             "stop": "Gate R: readiness table shown and acknowledged by the owner", "parallel": False},
             {"id": "build", "agent": "design-engineer", "role_file": role("design-engineer"),
              "skill": "emil-design-eng", "skill_path": skill("01-design-direction", "emil-design-eng"),
              "inputs": [".olympus/06-build-plan.md"], "outputs": ["src/index.html"], "stop": "built", "parallel": False},
@@ -74,6 +77,54 @@ def base_plan():
         ],
         "gates": ["A", "B", "E", "S", "M", "G", "C"],
     }
+
+
+DEFAULTS = {"design-director": ["frontend-design:frontend-design", "impeccable"],
+            "design-engineer": ["frontend-design:frontend-design", "emil-design-eng", "impeccable", "gsap-core",
+                                "gsap-scrolltrigger", "gsap-timeline", "gsap-react", "gsap-performance",
+                                "three-guide:three-guide"],
+            "independent-critic": ["web-design-pro:web-design-pro", "design:design-critique",
+                                   "design:accessibility-review"]}
+PHASE_OF = {"design-director": "build-plan", "design-engineer": "build", "independent-critic": "impact-gate"}
+RD = ".olympus/03-readiness.json"
+IFD = ".olympus/03-interface-direction.md"
+CC = ".olympus/08-critic-comparison.json"
+
+
+def drec(rl, sk, mech="skill-tool", n_rules=3):
+    """A skills-applied record for one default skill of the row."""
+    agent = "director" if rl == "design-director" else rl
+    return {"phase": PHASE_OF[rl], "agent": agent, "role_file": None if agent == "director" else role(agent), "skill": sk,
+            "role_mechanism": "main-session" if agent == "director" else "subagent-type", "mechanism": mech,
+            "rules_applied": [{"rule": f"Rule {i} taken from the {sk} body, stated concretely",
+                               "applied_to": "src/index.html#hero"} for i in range(n_rules)],
+            "outputs_shaped": ["src/index.html#hero"], "date": "2026-12-11T10:00:00Z"}
+
+
+def readiness():
+    agents = [{"agent": r, "role_file": None if r == "design-director" else role(r),
+               "skills": [{"skill": sk, "source": "row-default", "mechanism": "skill-tool",
+                           "proof": {"loaded_as": sk if ":" in sk else f"{sk}:{sk}"}} for sk in sks]}
+              for r, sks in DEFAULTS.items()]
+    agents[1]["skills"].append({"skill": "emil-design-eng", "source": "phase", "mechanism": "skill-tool",
+                                "proof": {"loaded_as": "emil-design-eng:emil-design-eng"}})
+    agents[1]["skills"].append({"skill": "visual-qa", "source": "phase", "mechanism": "skill-tool",
+                                "proof": {"loaded_as": "visual-qa"}})
+    pk = ["vite", "react", "react-dom", "typescript", "gsap", "@gsap/react", "lenis", "three", "@react-three/fiber",
+          "@react-three/drei"]
+    tools = [{"name": n, "command": f"{n} --version", "result": "ok 1.0", "ok": True} for n in ("node", "npm", "browser")]
+    tools += [{"name": f"npm:{k}", "command": f"npm ls {k} --depth=0", "result": f"{k}@1.0.0", "ok": True} for k in pk]
+    return {"schema": "convenium.readiness/1", "run": "selftest", "checks": [{
+        "before_phases": ["build", "qa"], "date": "2026-12-11T09:30:00Z", "row": "cinematic-site",
+        "agents": agents, "tools": tools,
+        "ui_reference": {"entries": ["visapanda-hero-preview"], "interface_direction": IFD},
+        "starter_changes": [{"part": "field shader", "replaced_by": "depth-map parallax canvas with one grade pass"}],
+        "shown_to_owner": {"quote": "Ready, go ahead.", "date": "2026-12-11T09:40:00Z"}}]}
+
+
+INTERFACE = "# 03 Interface direction\n\n" + "".join(
+    f"## {h}\n\n{h}: concrete values for the selftest, long enough to count as written.\n\n" for h in
+    ("Reference", "Ground and colours", "Type scale", "Structure", "Art framing", "Components", "Banned template tells"))
 
 
 def record(phase, agent, sk=None, cat=None):
@@ -161,7 +212,14 @@ def base_files():
         **{n: f"# {n}\n\nselftest\n" for n in ("PRD.md", "ARCHITECTURE.md", "ARCHITECTURE-ESSENTIALS.md",
                                               "AGENTS.md", "CODEX.md", "PROGRESS-AND-DECISIONS.md")},
         OW: "# Owner's words\n\n## 2026-12-11 09:00 - chat\n\n> Make it impressive, like ref-a.\n\n"
+            "## 2026-12-11 09:40 - chat\n\n> Ready, go ahead.\n\n"
             "## 2026-12-11 11:00 - chat\n\n> Approved, build it.\n",
+        RD: readiness(), IFD: INTERFACE,
+        CC: {"schema": "convenium.critic-comparison/1", "comparisons": [{
+            "phases": ["build", "qa"], "critic": "independent-critic", "references": ["visapanda-hero-preview", "ref-a"],
+            "build_screenshots": [".olympus/11-impact/home--1440.png"],
+            "reference_screenshots": [".olympus/11-impact/ref-ref-a--1440.png"], "verdict": "pass",
+            "date": "2026-12-11T10:30:00Z"}]},
         ".olympus/BRAND.md": "# Brand\n", REF: REF_STUDY,
         ".olympus/reference/ref-a--390.png": PNG, ".olympus/reference/ref-a--1440.png": PNG,
         ".olympus/direction/board-1.png": PNG, ".olympus/direction/board-2.png": PNG,
@@ -197,7 +255,8 @@ def base_files():
             record("build", "design-engineer", "emil-design-eng", "01-design-direction"),
             record("qa", "design-engineer", "visual-qa", "08-qa-review"),
             record("impact-gate", "independent-critic"),
-            record("finish-review", "independent-critic", "visual-qa", "08-qa-review")]},
+            record("finish-review", "independent-critic", "visual-qa", "08-qa-review")]
+            + [drec(r, sk) for r, sks in DEFAULTS.items() for sk in sks]},
     }
     return f
 
@@ -243,6 +302,121 @@ def collaborative(plan, files=None, paid_stop=None, unattended=False):
                 gen("hero-loop", "media/hero.webm", "video", "03-motion-3d"),
                 owner("hero-loop-ok", ".olympus/approvals/hero-loop.md", "owner approves the scene")]
     plan["unattended"] = unattended
+
+
+def rcheck(f):
+    return f[RD]["checks"][0]
+
+
+def ragent(f, name):
+    return next(a for a in rcheck(f)["agents"] if a["agent"] == name)
+
+
+def paste_emil(f, installed):
+    for sk in ragent(f, "design-engineer")["skills"]:
+        if sk["skill"] == "emil-design-eng":
+            sk.update(mechanism="prompt-included",
+                      proof={"sha256": sha(skill("01-design-direction", "emil-design-eng"))})
+    if installed:
+        f["_plugins/emil-design-eng/SKILL.md"] = "---\nname: emil-design-eng\n---\n"
+
+
+def preview_before_e(p, f, quote):
+    f.pop(".olympus/04-visual-direction.json"); f.pop("published.txt"); f[".olympus/run.json"] = {}
+    for x in p["phases"]:
+        if x["id"] in ("build", "qa"):
+            x["preview"] = True
+    p["preview_before_gate_e"] = {"quote": quote}
+
+
+def owner_stop(pid):
+    return {"id": pid, "agent": "director", "skill": None, "inputs": [OW], "outputs": [f".olympus/{pid}.md"],
+            "stop": "owner approves", "parallel": False, "owner_checkpoint": True}
+
+
+def insert_after(p, after, phase):
+    i = [x["id"] for x in p["phases"]].index(after)
+    p["phases"].insert(i + 1, phase)
+
+
+def drop_drec(f, agent, sk):
+    f[".olympus/skills-applied.json"]["records"] = [
+        r for r in f[".olympus/skills-applied.json"]["records"] if not (r["agent"] == agent and r["skill"] == sk)]
+
+
+def find_drec(f, agent, sk):
+    return next(r for r in f[".olympus/skills-applied.json"]["records"] if r["agent"] == agent and r["skill"] == sk)
+
+
+GATE_R_CASES = [
+    ("Gate R: build ran without a readiness record", "project", lambda p, f: f.pop(RD), 1,
+     "no .olympus/03-readiness.json"),
+    ("Gate R: readiness dated after the build", "project",
+     lambda p, f: rcheck(f).update(date="2026-12-11T10:05:00Z"), 1, "after the build ran"),
+    ("Gate R: skill set misses a row default skill", "project",
+     lambda p, f: ragent(f, "design-engineer").update(skills=[
+         x for x in ragent(f, "design-engineer")["skills"] if x["skill"] != "gsap-core"]), 1,
+     "skill gsap-core (row default or phase skill) is not in the skill set"),
+    ("Gate R: plugin skill pasted instead of loaded with the Skill tool", "project",
+     lambda p, f: ragent(f, "independent-critic")["skills"][0].update(
+         mechanism="prompt-included", proof={"sha256": "0" * 64}), 1, "is installed as a plugin"),
+    ("Gate R: library skill installed as a plugin here, pasted", "project",
+     lambda p, f: paste_emil(f, True), 1, "emil-design-eng is installed as a plugin"),
+    ("Gate R: library skill not installed as a plugin, pasted in full, passes", "project",
+     lambda p, f: paste_emil(f, False), 0, None),
+    ("Gate R: skill-tool load without the returned name", "project",
+     lambda p, f: ragent(f, "design-engineer")["skills"][3].update(proof={}), 1, "proof.loaded_as"),
+    ("Gate R: a tool is not working", "project",
+     lambda p, f: rcheck(f)["tools"][0].update(ok=False, result="command not found"), 1, "is not working"),
+    ("Gate R: a default-stack package is not checked", "project",
+     lambda p, f: rcheck(f).update(tools=[t for t in rcheck(f)["tools"] if t["name"] != "npm:lenis"]), 1,
+     "tool npm:lenis has no check"),
+    ("Gate R: paid batches planned but no generation connector check", "project",
+     lambda p, f: collaborative(p), 1, "tool generation-connector has no check"),
+    ("Gate R: UI reference is not an interface reference", "project",
+     lambda p, f: rcheck(f)["ui_reference"].update(entries=["contralabs"]), 1, "interface_reference"),
+    ("Gate R: interface direction file missing", "project", lambda p, f: f.pop(IFD), 1,
+     "interface_direction"),
+    ("Gate R: interface direction without a type scale", "project",
+     lambda p, f: f.update({IFD: INTERFACE.replace("## Type scale", "## Type")}), 1, "'## Type scale'"),
+    ("Gate R: starter part removed without a replacement", "project",
+     lambda p, f: rcheck(f)["starter_changes"][0].update(replaced_by=""), 1, "without saying what replaces it"),
+    ("Gate R: readiness table not acknowledged by the owner", "project",
+     lambda p, f: rcheck(f)["shown_to_owner"].update(quote="Looks fine to me."), 1, "shown_to_owner.quote"),
+    ("Gate R: unattended run confirmed by the director passes", "project",
+     lambda p, f: (p.update(unattended=True), rcheck(f).pop("shown_to_owner"),
+                   rcheck(f).update(director_confirmed={"date": "2026-12-11T09:40:00Z"})), 0, None),
+    ("Gate R: a row default skill never loaded (no record)", "project",
+     lambda p, f: drop_drec(f, "design-engineer", "frontend-design:frontend-design"), 1,
+     "default skill frontend-design:frontend-design of role design-engineer"),
+    ("Gate R: a default skill record with two rules", "project",
+     lambda p, f: find_drec(f, "design-engineer", "gsap-timeline").update(
+         rules_applied=find_drec(f, "design-engineer", "gsap-timeline")["rules_applied"][:2]), 1,
+     "default skill gsap-timeline of role design-engineer: at least 3"),
+    ("Gate R: a plugin default skill recorded as pasted", "project",
+     lambda p, f: find_drec(f, "independent-critic", "design:design-critique").update(mechanism="prompt-included"),
+     1, "design:design-critique is installed as a plugin"),
+    ("Gate R: a build no critic compared", "project", lambda p, f: (f.pop(CC), f.pop(IG)), 1,
+     "no critic comparison record"),
+    ("Gate R: the builder compared its own build", "project",
+     lambda p, f: f[CC]["comparisons"][0].update(critic="design-engineer"), 1, "critic must be independent-critic"),
+    ("Gate R: build ran while Gate E is pending", "project",
+     lambda p, f: f[".olympus/run.json"].update(gate_e="pending"), 1, "gate_e is pending"),
+    ("Gate R: preview before Gate E on the owner's order passes", "project",
+     lambda p, f: preview_before_e(p, f, "Make it impressive, like ref-a."), 0, None),
+    ("Gate R: preview before Gate E without the owner's order", "project",
+     lambda p, f: preview_before_e(p, f, "make a quick preview first"), 1, "preview_before_gate_e must quote"),
+    ("Gate R plan: build without a readiness phase", "plan",
+     lambda p, f: p.update(phases=[x for x in p["phases"] if x["id"] != "readiness"]), 1,
+     "needs a director readiness phase"),
+    ("Gate R plan: owner checkpoint between readiness and build", "plan",
+     lambda p, f: insert_after(p, "readiness", owner_stop("stop-art")), 1, "needs a director readiness phase"),
+    ("Gate R plan: owner sees a build before any critic", "plan",
+     lambda p, f: insert_after(p, "build", owner_stop("stop-preview")), 1,
+     "compares the build with the reference before the owner sees it"),
+    ("Gate R plan: unknown work_type_row", "plan", lambda p, f: p.update(work_type_row="cinema"), 1,
+     "is not a row"),
+]
 
 
 CASES = [
@@ -412,8 +586,9 @@ def run_case(mode, mutate):
     try:
         write(tmp, files, plan)
         target = ["--plan", os.path.join(tmp, ".olympus", "00-run-plan.md")] if mode == "plan" else ["--project", tmp]
+        env = dict(os.environ, VERIFY_PLUGIN_ROOTS=os.path.join(tmp, "_plugins"))
         r = subprocess.run([sys.executable, VERIFY] + target, capture_output=True, text=True, encoding="utf-8",
-                           errors="replace")
+                           errors="replace", env=env)
         return r.returncode, r.stdout + r.stderr
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -446,6 +621,8 @@ def main(argv):
     verbose = "-v" in argv
     failed = 0
     from concurrent.futures import ThreadPoolExecutor
+    global CASES
+    CASES = CASES + GATE_R_CASES
     with ThreadPoolExecutor(max_workers=8) as pool:       # each case is its own process and temp folder
         results = list(pool.map(lambda c: run_case(c[1], c[2]), CASES))
     for (name, mode, mutate, want, needle), (code, out) in zip(CASES, results):

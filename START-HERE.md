@@ -162,6 +162,16 @@ Nothing in `DESIGN.md` may read "TBD" when implementation starts.
 
 Ask for approval of expensive, external, or irreversible generation. Paid or metered generation needs Gate S: `library/gates/assets/README.md`. Asset production starts only after it.
 
+### Gate R — readiness, before every build
+
+Before the first build and before every later build (previews included): write `.olympus/03-readiness.json` and
+**print the readiness table to the owner**: agents, role files, skill sets (row defaults plus phase skills) with how
+each is loaded and the proof, tool and package checks, the UI reference and `03-interface-direction.md`, starter parts
+removed and what replaces them. Plugin skills are loaded with the Skill tool; pasting only for library skills not
+installed as plugins. Collaborative run: the owner acknowledges it. Fix anything not working first.
+`library/gates/readiness/README.md`. After each build, the independent critic compares it with the reference
+(`08-critic-comparison.json`) before the owner sees it.
+
 ### 4. Implement — from the plan, in a fresh session
 
 **Start a new session and build from `06-build-plan.md` and `DESIGN.md`.** Why:

@@ -43,7 +43,9 @@
     "shots/rayda-offer/1440-02-audit-data.webp",
     "shots/rayda-offer/1440-03-calculator.webp"
    ],
-   "entry": "entries/rayda-offer.md"
+   "entry": "entries/rayda-offer.md",
+   "interface_reference": true,
+   "interface_notes": "Owner's own offer-page interface: data as UI, stat tiles, sticky selection card, calculator rows."
   },
   {
    "id": "rayda-home",
@@ -69,7 +71,9 @@
     "shots/rayda-home/1440-01-first-viewport.webp",
     "shots/rayda-home/1440-02-globe.webp"
    ],
-   "entry": "entries/rayda-home.md"
+   "entry": "entries/rayda-home.md",
+   "interface_reference": true,
+   "interface_notes": "Owner's own pitch-site interface: designed ground, structured sections, the owner's default setup for pitch sites."
   },
   {
    "id": "white-desert",
@@ -99,7 +103,8 @@
     "shots/white-desert/1440-01-first-viewport.webp",
     "shots/white-desert/1440-02-scroll-3vh.webp"
    ],
-   "entry": "entries/white-desert.md"
+   "entry": "entries/white-desert.md",
+   "interface_reference": false
   },
   {
    "id": "monet-100",
@@ -126,7 +131,8 @@
     "shots/monet-100/1440-01-first-viewport.webp",
     "shots/monet-100/1440-02-scroll-3vh.webp"
    ],
-   "entry": "entries/monet-100.md"
+   "entry": "entries/monet-100.md",
+   "interface_reference": false
   },
   {
    "id": "huxley-saga",
@@ -154,7 +160,8 @@
     "shots/huxley-saga/1440-01-first-viewport.webp",
     "shots/huxley-saga/1440-02-scroll-1.5vh.webp"
    ],
-   "entry": "entries/huxley-saga.md"
+   "entry": "entries/huxley-saga.md",
+   "interface_reference": false
   },
   {
    "id": "continuance",
@@ -181,7 +188,8 @@
     "shots/continuance/1440-00-enter-screen.webp",
     "shots/continuance/1440-01-first-viewport.webp"
    ],
-   "entry": "entries/continuance.md"
+   "entry": "entries/continuance.md",
+   "interface_reference": false
   },
   {
    "id": "monument",
@@ -209,7 +217,8 @@
     "shots/monument/1440-01-first-viewport.webp",
     "shots/monument/1440-02-scroll-1.5vh.webp"
    ],
-   "entry": "entries/monument.md"
+   "entry": "entries/monument.md",
+   "interface_reference": false
   },
   {
    "id": "visapanda-hero-preview",
@@ -246,7 +255,9 @@
     "shots/visapanda-hero-preview/1440-03-chapter-4-window.webp",
     "shots/visapanda-hero-preview/1440-04-doors.webp"
    ],
-   "entry": "entries/visapanda-hero-preview.md"
+   "entry": "entries/visapanda-hero-preview.md",
+   "interface_reference": true,
+   "interface_notes": "House default interface for cinematic sites: dark stage, glass panels, large light capitals, hairline structure (rails, index numerals, mono micro-labels), one accent colour, art and objects placed in the stage, never used as wallpaper."
   },
   {
    "id": "contralabs",
@@ -277,7 +288,8 @@
     "shots/contralabs/1440-03-word-scrub.webp"
    ],
    "entry": "entries/contralabs.md",
-   "note": "Named by the owner as the animation reference for convenium.az. Study with measurements: convenium-az/.olympus/reference/01-reference-study.md."
+   "note": "Named by the owner as the animation reference for convenium.az. Study with measurements: convenium-az/.olympus/reference/01-reference-study.md.",
+   "interface_reference": false
   }
  ]
 }

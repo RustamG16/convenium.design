@@ -34,6 +34,15 @@ activate a specialist or skill only when its routing condition in `library/regis
 
 ## Before every phase (incident 2026-12-11)
 
+- **Gate R before every build** (`library/gates/readiness/README.md`): write `.olympus/03-readiness.json` and print
+  the readiness table to the owner at the start of the run and before each build: agents, role files, skill sets
+  (the row's default skills plus phase skills) with mechanism and load proof, tool and package checks, UI reference
+  and interface direction, removed starter parts with their replacements. Load plugin skills with the Skill tool;
+  paste only library skills not installed as plugins. Write `03-interface-direction.md` from the approved UI
+  reference (house default for cinematic sites: `visapanda-hero-preview`); the owner's scene and art directions are
+  not an interface direction. A build brief that removes a starter part says what replaces it. Send every preview
+  and build to the independent critic for a comparison with the reference before the owner sees it. No build while
+  Gate E is pending unless the owner ordered a preview (quote it in `preview_before_gate_e`).
 - **Classify the request before planning:** its row in `library/registry/WORK-TYPES.md` gives work type, trail, ship,
   role files, skills and reference types; tell the owner about a `partial` or `gap` row; ask when no row fits.
 - **Re-read `.olympus/00-owner-words.md`** at the start of every phase and after any context summary, before the task

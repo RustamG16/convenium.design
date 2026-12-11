@@ -107,6 +107,29 @@ default skill an agent loads gets its own record in `skills-applied.json`.
   project's copy deck. Keep a terminology list. Write natively, never word by word from English. The finish review
   lists any text still unapproved, and that text does not count as done.
 
+## Gate R: readiness before every build
+
+Owner, 12 Dec 2026: "Agent should tell his skill set and how it's connected, and confirm before the build that all
+the skills and the tools are working correctly." Gate doc: `library/gates/readiness/README.md`.
+
+- **Before the first build and before every later build** (any `design-engineer` phase, previews included), the
+  director writes `.olympus/03-readiness.json` and **prints the readiness table to the owner**: each agent, its role
+  file, its skill set (the row's default skills plus the phase skills), how each skill is loaded and the proof; each
+  tool and stack package with its check command and result; the UI reference and the interface direction; the starter
+  parts removed and what replaces them. In a collaborative run the owner acknowledges it (quoted); in an unattended
+  run the director confirms it. Anything not working is fixed before the build.
+- **Plugin skills are loaded with the Skill tool.** Pasting a SKILL.md is accepted only for a library skill that is
+  not installed as a plugin; "prompt-included" for an installable plugin skill fails `verify.py --project`.
+- **A build brief that removes parts of the starter** (shader, canvas, motion system) says what replaces each one.
+- **The interface look comes from the approved UI reference.** Scene or art directions from the owner (what the
+  paintings, characters or films show) are not an interface direction. For cinematic sites the house default is
+  `visapanda-hero-preview` (dark stage, glass panels, large light capitals, hairline structure, one accent) unless
+  the owner approves another. Write it down in `03-interface-direction.md` (`templates/`) before the build.
+- **An independent critic compares every preview and build with the reference before the owner sees it**
+  (`.olympus/08-critic-comparison.json`); previews are not exempt.
+- **No build while Gate E is pending.** An owner-ordered preview before Gate E is marked `"preview": true` with his
+  order quoted in `preview_before_gate_e`; readiness and the critic comparison still apply.
+
 ## The owner's words
 
 `.olympus/00-owner-words.md` (from `templates/00-owner-words.md`) holds every owner instruction verbatim, appended the
@@ -285,8 +308,8 @@ The default is a single Design Director (the main session) using focused skills.
 ## Token control — two-stage skill loading
 
 - Route from `library/registry/ROUTING-DIGEST.md` — one line per pipeline-active skill.
-- Load a `SKILL.md` body only after the routing decision is made — by its absolute path from the run plan, through the Skill tool or pasted whole into the agent's prompt (never "go read it"); agents preload nothing; each loaded body leaves a skills-applied record.
-- Never load more than one `SKILL.md` body per phase.
+- Load a `SKILL.md` body only after the routing decision is made — through the Skill tool, or pasted whole into the agent's prompt only for a library skill that is not installed as a plugin (never "go read it"); agents preload nothing; each loaded body leaves a skills-applied record.
+- One phase skill per phase, plus the work-types row's default skills for that role (Gate R lists them); nothing else.
 - Share file paths and concise phase packets, not the whole conversation.
 - A critic identifies defects and scores work; it does not secretly redesign it.
 - Stop and ask when a missing choice would materially alter direction, cost, rights, or technical risk.

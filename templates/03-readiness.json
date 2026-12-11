@@ -1,0 +1,261 @@
+{
+  "schema": "convenium.readiness/1",
+  "run": "<run>",
+  "checks": [
+    {
+      "before_phases": [
+        "<build phase id>"
+      ],
+      "date": "<ISO date-time, before the build>",
+      "row": "cinematic-site",
+      "agents": [
+        {
+          "agent": "design-director",
+          "role_file": null,
+          "skills": [
+            {
+              "skill": "frontend-design:frontend-design",
+              "source": "row-default",
+              "kind": "plugin",
+              "mechanism": "skill-tool",
+              "proof": {
+                "loaded_as": "frontend-design:frontend-design"
+              }
+            },
+            {
+              "skill": "impeccable",
+              "source": "row-default",
+              "kind": "plugin",
+              "mechanism": "skill-tool",
+              "proof": {
+                "loaded_as": "impeccable:impeccable"
+              }
+            }
+          ]
+        },
+        {
+          "agent": "design-engineer",
+          "role_file": "<convenium-design>/library/agents/design-engineer.md",
+          "skills": [
+            {
+              "skill": "frontend-design:frontend-design",
+              "source": "row-default",
+              "kind": "plugin",
+              "mechanism": "skill-tool",
+              "proof": {
+                "loaded_as": "frontend-design:frontend-design"
+              }
+            },
+            {
+              "skill": "emil-design-eng",
+              "source": "row-default",
+              "kind": "plugin",
+              "mechanism": "skill-tool",
+              "proof": {
+                "loaded_as": "emil-design-eng:emil-design-eng"
+              }
+            },
+            {
+              "skill": "impeccable",
+              "source": "row-default",
+              "kind": "plugin",
+              "mechanism": "skill-tool",
+              "proof": {
+                "loaded_as": "impeccable:impeccable"
+              }
+            },
+            {
+              "skill": "gsap-core",
+              "source": "row-default",
+              "kind": "plugin",
+              "mechanism": "skill-tool",
+              "proof": {
+                "loaded_as": "gsap-core:gsap-core"
+              }
+            },
+            {
+              "skill": "gsap-scrolltrigger",
+              "source": "row-default",
+              "kind": "plugin",
+              "mechanism": "skill-tool",
+              "proof": {
+                "loaded_as": "gsap-scrolltrigger:gsap-scrolltrigger"
+              }
+            },
+            {
+              "skill": "gsap-timeline",
+              "source": "row-default",
+              "kind": "plugin",
+              "mechanism": "skill-tool",
+              "proof": {
+                "loaded_as": "gsap-timeline:gsap-timeline"
+              }
+            },
+            {
+              "skill": "gsap-react",
+              "source": "row-default",
+              "kind": "plugin",
+              "mechanism": "skill-tool",
+              "proof": {
+                "loaded_as": "gsap-react:gsap-react"
+              }
+            },
+            {
+              "skill": "gsap-performance",
+              "source": "row-default",
+              "kind": "plugin",
+              "mechanism": "skill-tool",
+              "proof": {
+                "loaded_as": "gsap-performance:gsap-performance"
+              }
+            },
+            {
+              "skill": "three-guide:three-guide",
+              "source": "row-default",
+              "kind": "plugin",
+              "mechanism": "skill-tool",
+              "proof": {
+                "loaded_as": "three-guide:three-guide"
+              }
+            }
+          ]
+        },
+        {
+          "agent": "independent-critic",
+          "role_file": "<convenium-design>/library/agents/independent-critic.md",
+          "skills": [
+            {
+              "skill": "web-design-pro:web-design-pro",
+              "source": "row-default",
+              "kind": "plugin",
+              "mechanism": "skill-tool",
+              "proof": {
+                "loaded_as": "web-design-pro:web-design-pro"
+              }
+            },
+            {
+              "skill": "design:design-critique",
+              "source": "row-default",
+              "kind": "plugin",
+              "mechanism": "skill-tool",
+              "proof": {
+                "loaded_as": "design:design-critique"
+              }
+            },
+            {
+              "skill": "design:accessibility-review",
+              "source": "row-default",
+              "kind": "plugin",
+              "mechanism": "skill-tool",
+              "proof": {
+                "loaded_as": "design:accessibility-review"
+              }
+            }
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "name": "node",
+          "command": "node --version",
+          "result": "v24.x",
+          "ok": true
+        },
+        {
+          "name": "npm",
+          "command": "npm --version",
+          "result": "11.x",
+          "ok": true
+        },
+        {
+          "name": "browser",
+          "command": "npx playwright --version (or the browser tool's screenshot of localhost)",
+          "result": "Version 1.x",
+          "ok": true
+        },
+        {
+          "name": "npm:vite",
+          "command": "npm ls vite --depth=0 (in the build folder)",
+          "result": "vite@x.y.z",
+          "ok": true
+        },
+        {
+          "name": "npm:react",
+          "command": "npm ls react --depth=0 (in the build folder)",
+          "result": "react@x.y.z",
+          "ok": true
+        },
+        {
+          "name": "npm:react-dom",
+          "command": "npm ls react-dom --depth=0 (in the build folder)",
+          "result": "react-dom@x.y.z",
+          "ok": true
+        },
+        {
+          "name": "npm:typescript",
+          "command": "npm ls typescript --depth=0 (in the build folder)",
+          "result": "typescript@x.y.z",
+          "ok": true
+        },
+        {
+          "name": "npm:gsap",
+          "command": "npm ls gsap --depth=0 (in the build folder)",
+          "result": "gsap@x.y.z",
+          "ok": true
+        },
+        {
+          "name": "npm:@gsap/react",
+          "command": "npm ls @gsap/react --depth=0 (in the build folder)",
+          "result": "@gsap/react@x.y.z",
+          "ok": true
+        },
+        {
+          "name": "npm:lenis",
+          "command": "npm ls lenis --depth=0 (in the build folder)",
+          "result": "lenis@x.y.z",
+          "ok": true
+        },
+        {
+          "name": "npm:three",
+          "command": "npm ls three --depth=0 (in the build folder)",
+          "result": "three@x.y.z",
+          "ok": true
+        },
+        {
+          "name": "npm:@react-three/fiber",
+          "command": "npm ls @react-three/fiber --depth=0 (in the build folder)",
+          "result": "@react-three/fiber@x.y.z",
+          "ok": true
+        },
+        {
+          "name": "npm:@react-three/drei",
+          "command": "npm ls @react-three/drei --depth=0 (in the build folder)",
+          "result": "@react-three/drei@x.y.z",
+          "ok": true
+        },
+        {
+          "name": "generation-connector",
+          "command": "<connector balance or cost-estimate call; only when paid batches are planned>",
+          "result": "<balance>",
+          "ok": true
+        }
+      ],
+      "ui_reference": {
+        "entries": [
+          "visapanda-hero-preview"
+        ],
+        "interface_direction": ".olympus/03-interface-direction.md"
+      },
+      "starter_changes": [
+        {
+          "part": "<starter part removed, e.g. field shader>",
+          "replaced_by": "<what replaces it, e.g. depth-map parallax canvas with grade pass>"
+        }
+      ],
+      "shown_to_owner": {
+        "quote": "<owner's acknowledgement, verbatim>",
+        "date": "<ISO>"
+      }
+    }
+  ]
+}

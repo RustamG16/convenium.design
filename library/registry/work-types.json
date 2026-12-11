@@ -88,7 +88,8 @@
     "real_people": "Photographs of real people: source and permission recorded; AI only restores quality and never alters a likeness; owner approves each.",
     "languages": "Text in a language the model may get wrong (for example Azerbaijani) is a draft until a native speaker approves it."
    },
-   "run_modes": "collaborative (unattended: false, owner_checkpoint phases per character, scene and text) or unattended (stops at a local preview)"
+   "run_modes": "collaborative (unattended: false, owner_checkpoint phases per character, scene and text) or unattended (stops at a local preview)",
+   "interface_default": "visapanda-hero-preview"
   },
   {
    "id": "marketing-site",
@@ -175,7 +176,8 @@
     "real_people": "Photographs of real people: source and permission recorded; AI only restores quality and never alters a likeness; owner approves each.",
     "languages": "Text in a language the model may get wrong (for example Azerbaijani) is a draft until a native speaker approves it."
    },
-   "run_modes": "collaborative (unattended: false, owner_checkpoint phases per character, scene and text) or unattended (stops at a local preview)"
+   "run_modes": "collaborative (unattended: false, owner_checkpoint phases per character, scene and text) or unattended (stops at a local preview)",
+   "interface_default": "visapanda-hero-preview"
   },
   {
    "id": "offer-page",
@@ -242,7 +244,8 @@
      "design:design-critique",
      "design:accessibility-review"
     ]
-   }
+   },
+   "interface_default": "rayda-offer"
   },
   {
    "id": "redesign",
@@ -311,7 +314,8 @@
      "design:design-critique",
      "design:accessibility-review"
     ]
-   }
+   },
+   "interface_default": "visapanda-hero-preview"
   },
   {
    "id": "app-ui",

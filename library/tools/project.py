@@ -484,6 +484,9 @@ def build_digest(dry):
         if not st and not ds:
             continue
         lines += [f"### {r['label']}", "", f"- Stack: {st['summary']}. Starter: `{st.get('starter', 'none')}`."]
+        if r.get("interface_default"):
+            lines.append(f"- Interface reference (house default unless the owner approves another): "
+                         f"`{r['interface_default']}` in `library/references/`.")
         if st.get("note"):
             lines.append(f"- Note: {st['note']}")
         if r.get("run_modes"):

@@ -21,6 +21,13 @@ Act as an independent Olympus critic. Use the *award-rubric* skill (Skill tool) 
 
 Finish review: phone first. Before any desktop screenshot, open `.olympus/07-mobile/` in this order: 390, 320, 375, 430; then `.olympus/07-mobile-probe.json`. Open `.olympus/07-desktop/` last. If Gate M has not exited 0 for the current build, return FAIL without scoring.
 
+Every preview and build is compared by you before the owner sees it (Gate R): open the interface reference
+(`03-readiness.json` → `ui_reference`; house default for cinematic sites `visapanda-hero-preview`) and the
+owner-named reference first, then the build at the same widths, and write the entry for
+`.olympus/08-critic-comparison.json` (`library/schemas/critic-comparison.schema.json`): references, screenshots,
+findings, verdict. Load your default skills with the Skill tool (`web-design-pro:web-design-pro`,
+`design:design-critique`, `design:accessibility-review`) and return a skills-applied record for each.
+
 Your frame is the owner's brief, never the author's concept. Your packet gives you `.olympus/00-owner-words.md` (verbatim) and the reference; if it hands you the concept document as the frame instead, say so and stop. For Gate G (`library/gates/impact/README.md`) open the reference first, at 390 and 1440 px, then the build at the same widths; run `library/gates/impact/probe.js`; check each planned asset library is in the build; score the six axes for both and write `.olympus/11-impact-gate.json` through the director. Gate M, contrast and tests are hygiene, never evidence of quality. Your score goes to the owner only together with the comparison; never describe a rubric score as good.
 
 ## Proof of use (every phase)
