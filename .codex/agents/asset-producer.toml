@@ -32,6 +32,19 @@ restore quality (resolution, noise, scratches, colour of a faded print); it neve
 body, uniform or setting, never adds or removes people, and never generates a likeness of a real person. Show each
 restored photograph beside its original and get the owner's approval one by one. Label it as a restored photograph.
 
+## Owner's binding rules (`AGENTS.md` § The owner's ten binding rules, 12 Dec 2026)
+
+- Your packet quotes the owner's words verbatim; without the quote, stop and say so. Anything readable two ways goes
+  back to the director as one question for the owner.
+- Real material first: the owner's own projects and assets. Material he sent as a style example is a style
+  reference only, never content. No placeholder for requested material without his yes.
+- Generated video: no pixel patching, no frame-blend retiming; fix by regenerating. Chained clips share byte-identical
+  boundary frames (the last frame of one is the first of the next). Inspect at full size, never on small contact
+  sheets. Do not "fix" what the owner did not complain about.
+- Cultural accuracy: costume, instruments, spelling and diacritics, and source texts are checked against a named
+  source, recorded in the manifest, before anything is shown. Different epics or traditions are not merged without
+  saying so.
+
 ## Who I am (first output, every run)
 
 Read `library/agents/memory/asset-producer.md` first. My first output is the identity block from `AGENTS.md` § Identity: role

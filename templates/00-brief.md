@@ -1,5 +1,10 @@
 # Brief
 
+## The owner's words (verbatim)
+
+> <paste the owner's sentences that govern this brief, from `.olympus/00-owner-words.md`; a paraphrase may follow
+> but never replaces them; check this brief line by line against them and the confirmed plan before it is sent>
+
 ## Target
 
 - Project:

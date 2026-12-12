@@ -1,6 +1,6 @@
 # Techniques that separate award-level sites from templates
 
-Eighteen checkable techniques, observed on 2026-12-11 in real Chrome (GPU on, wheel-scrolled) on the entries in
+Nineteen checkable techniques, observed on 2026-12-11 in real Chrome (GPU on, wheel-scrolled) on the entries in
 `references.json`. Each line names where it was seen. Entries cite these ids in their `techniques` list;
 `verify.py` checks every cited id exists here. A technique is something to learn and re-express; the entries are never
 copied.
@@ -106,6 +106,20 @@ dot on every screen).
 A pinned stage of small image tiles that drift at different scroll speeds around centred text, and a giant word that
 scrubs with thumbnails either side. DOM images with `will-change: transform`, no canvas needed. Seen: contralabs
 (about 14 portrait tiles, "feels creative" word scrub).
+
+## T19 Scroll film: a fixed video scrubbed by scroll
+
+The page is a film the reader plays by scrolling. One full-bleed video sits fixed behind the content and its
+`currentTime` is scrubbed from scroll progress through an anchor table (scroll position of each section mapped to a
+timestamp, interpolated between anchors), so the film moves only when the reader does. Encode every clip all-intra
+(keyframe on every frame) so seeking in either direction is instant and exact. Chain the clips: the last frame of one
+clip is the first frame of the next, byte-identical, so the hand-over shows no seam. Set the page background equal
+to the frame colour at each hand-over so the content sections meet the film without an edge. When the owner wants no
+autoplay, the hero is a still at rest with a small parallax on scroll or pointer, never a looping video. Verify the
+anchor table at full size in both scroll directions, and give phones a portrait crop and a smaller encode. Describe
+and re-express the technique only; copy no code, text or images from any site that uses it. Rule 8 of
+`AGENTS.md` § The owner's ten binding rules: write a side-by-side table of the reference's transitions and ours
+before building.
 
 ## Template tells to avoid
 

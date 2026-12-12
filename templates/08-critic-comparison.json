@@ -16,6 +16,10 @@
       "reference_screenshots": [
         "<library or project reference screenshot>"
       ],
+      "score": 0,
+      "pass_threshold": 8,
+      "open_not_ready": 0,
+      "owner_words_checked": false,
       "scores": {},
       "findings": [
         "<what falls short of the reference, concretely>"

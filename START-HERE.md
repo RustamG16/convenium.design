@@ -16,7 +16,9 @@ For a web row its `default_stack` and `default_skills` apply automatically; neve
 to use. Start the build from `library/starters/cinematic-site/`. The owner names skills or stack only to override;
 leaving the default stack needs the written justification in `01-reference-study.md`.
 
-**Read the brief first, and check it against the brief-reading rules in `AGENTS.md`.**
+**Read the brief first, and check it against the brief-reading rules in `AGENTS.md`.** Then hold every brief, plan and
+builder packet to `AGENTS.md` § The owner's ten binding rules: the owner's words are quoted verbatim, anything
+readable two ways is asked once, and a confirmed plan is built exactly, with no stand-in unless he says yes.
 
 If it grants explicit creative freedom, refuses alternatives, or tells you not to ask — do
 not run the intake round (`AGENTS.md` § Reading the brief, rule 1). Resolve these fields from
@@ -74,7 +76,10 @@ abridged trail on a new brand meant nobody saw the VisaPanda design until it was
 plan's `work_type` and `ambition`.
 
 **Before anything else**, start `.olympus/00-owner-words.md` from `templates/00-owner-words.md` with the brief
-verbatim; append every later owner message; re-read it at each phase start and after any context summary.
+verbatim; append every later owner message; re-read it at each phase start and after any context summary. List his
+standing rules under `## Standing rules` and re-check them after every round. Every builder packet quotes the
+owner's words verbatim; the critic runs before he sees any section and again after every fix round (pass: 8 of 10,
+no open "not ready" item).
 
 **A scoped repair request on an implemented site is abridged, not a redesign.** "Rebuild the
 mobile resolution", "the phone pages are too long", "optimize mobile" means: kick off from

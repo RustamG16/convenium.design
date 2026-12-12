@@ -54,6 +54,22 @@
        "type": "string"
       }
      },
+     "score": {
+      "type": "number",
+      "description": "the critic's overall score out of 10, told to the owner with the comparison"
+     },
+     "pass_threshold": {
+      "type": "number",
+      "description": "the score a section must reach to be shown; at least 8"
+     },
+     "open_not_ready": {
+      "type": "integer",
+      "description": "number of open 'not ready' items; a pass needs 0"
+     },
+     "owner_words_checked": {
+      "type": "boolean",
+      "description": "true when the critic checked the build against the owner's verbatim words and standing rules"
+     },
      "scores": {
       "type": "object",
       "description": "optional; the six Gate G axes, build and reference"

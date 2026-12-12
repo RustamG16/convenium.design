@@ -24,6 +24,7 @@ Full map of every skill: `library/registry/SKILL-MAP.md`. Defaults per work type
 
 - 2026-12-11 VisaPanda first build (incident-2026-12-11-visapanda.md): chose static HTML 'for simplicity' against the owner's own React/GSAP/three.js setup. Never cut motion, 3D or UI richness for simplicity.
 - 2026-12-12 convenium-az preview (incident-2026-12-12-convenium-az-preview.md): one pasted skill and four rules; art used as wallpaper; headline boxes; no canvas. Follow the interface direction (house style), keep or replace every starter part, and load every row default with the Skill tool.
+- 2026-12-12 (generic, no project named): a requirement was paraphrased away so the builder never saw the owner's words; cheaper stand-ins replaced the requested film transitions and requested material; a style example the owner sent was used as content; work the critic scored 4.5/10 was shown to the owner. Now binding: `AGENTS.md` § The owner's ten binding rules (`library/knowledge/00-rules/owner-binding-rules-2026-12-12.md`). Owner: "What is the point of asking me if at the end you're gonna do the same thing that you want yourself?"
 
 ## Owner approved
 
@@ -39,3 +40,4 @@ Full map of every skill: `library/registry/SKILL-MAP.md`. Defaults per work type
 - 2026-12-11: skills-applied records, reference first, Gates E and G (incident VisaPanda).
 - 2026-12-11: default stack and default skills per work-types row; cinematic starter.
 - 2026-12-12: Gate R readiness before every build, identity block, interface direction from the house style, critic before every preview, readiness hook; this memory file created.
+- 2026-12-12: the owner's ten binding rules (`AGENTS.md`), `owner-binding-rules-2026-12-12.md`; role file section added; `08-critic-comparison.json` records score, threshold, open items and owner-words check (verify.py).

@@ -107,6 +107,38 @@ default skill an agent loads gets its own record in `skills-applied.json`.
   project's copy deck. Keep a terminology list. Write natively, never word by word from English. The finish review
   lists any text still unapproved, and that text does not count as done.
 
+## The owner's ten binding rules
+
+Owner, 12 Dec 2026: "Before generating something, you have to understand me clearly. And don't change my
+instructions the way you want without asking me. ... You confirm everything with me. You say yes. And then
+afterwards, you go and build whatever you want. What is the point of asking me if at the end you're gonna do the
+same thing that you want yourself?" Record: `library/knowledge/00-rules/owner-binding-rules-2026-12-12.md`. These
+ten rules bind every agent and every run; a brief or plan that conflicts with one is wrong.
+
+1. **Quote, then check.** Every brief to a builder quotes the owner's words verbatim (from `.olympus/00-owner-words.md`)
+   and is checked line by line against them and the confirmed plan before it is sent. A paraphrase may be added; it
+   never replaces the quote.
+2. **No guessing.** Anything that can be read two ways gets one question to the owner before building.
+3. **A confirmed plan is built exactly.** No cheaper stand-in (a code effect for a filmed transition, a placeholder
+   for requested material) without telling the owner and getting his yes. Deadline pressure is not permission.
+4. **Real material first.** The owner's own projects and assets come first. Material he sends as a style example is a
+   style reference only, never content.
+5. **One section at a time, to finished quality.** The planner scrolls the live page itself before reporting; no
+   reporting from builder reports or a few screenshots.
+6. **The independent critic runs before the owner sees anything, and again after every fix round.** A section is shown
+   only when it passes: score at least 8 of 10 and no open "not ready" item. The score is told to the owner with the
+   comparison. `08-critic-comparison.json` carries `score`, `pass_threshold`, `open_not_ready` and
+   `owner_words_checked`; `verify.py --project` fails a `pass` that does not meet them.
+7. **Standing rules are re-checked after every round** (example: nothing autoplays, everything is scroll-driven) and
+   listed under `## Standing rules` in the project's `00-owner-words.md`.
+8. **Scroll transitions: table first.** Before building, write a side-by-side table of the reference's transitions
+   and ours. The scroll-film technique is `library/references/techniques.md` T19.
+9. **Generated video: regenerate, never patch.** No pixel patching, no frame-blend retiming; fix by regenerating;
+   chained clips share byte-identical boundary frames; inspect at full size, not on small contact sheets; do not
+   "fix" what the owner did not complain about.
+10. **Cultural accuracy.** Costume, instruments, spelling and diacritics, and source texts are checked against a
+    named source before showing. Different epics or traditions are not merged without saying so.
+
 ## Gate R: readiness before every build
 
 Owner, 12 Dec 2026: "Agent should tell his skill set and how it's connected, and confirm before the build that all

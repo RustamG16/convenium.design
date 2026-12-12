@@ -23,6 +23,7 @@ Full map of every skill: `library/registry/SKILL-MAP.md`. Defaults per work type
 - 2026-12-11 VisaPanda first build (incident-2026-12-11-visapanda.md): an unattended run published a static page; skills were 'read', not loaded; no reference study, no comparison. Since then: reference first, Gates E and G, skills-applied records.
 - 2026-12-12 convenium-az preview (incident-2026-12-12-convenium-az-preview.md): the preview brief carried scene and timing directions but no interface direction, removed the starter's shader and 3D, and no critic saw the preview. Since then: Gate R before every build, interface direction from the house style, critic before the owner.
 - 2026-12-12: the owner wants agents to use all required skills by themselves and to say who they are before a build; a fresh chat must not depend on memory of earlier chats.
+- 2026-12-12 (generic, no project named): a requirement was paraphrased away so the builder never saw the owner's words; cheaper stand-ins replaced the requested film transitions and requested material; a style example the owner sent was used as content; work the critic scored 4.5/10 was shown to the owner. Now binding: `AGENTS.md` § The owner's ten binding rules (`library/knowledge/00-rules/owner-binding-rules-2026-12-12.md`). Owner: "What is the point of asking me if at the end you're gonna do the same thing that you want yourself?"
 
 ## Owner approved
 
@@ -38,3 +39,4 @@ Full map of every skill: `library/registry/SKILL-MAP.md`. Defaults per work type
 - 2026-12-11: skills-applied records, reference first, Gates E and G (incident VisaPanda).
 - 2026-12-11: default stack and default skills per work-types row; cinematic starter.
 - 2026-12-12: Gate R readiness before every build, identity block, interface direction from the house style, critic before every preview, readiness hook; this memory file created.
+- 2026-12-12: the owner's ten binding rules (`AGENTS.md`), `owner-binding-rules-2026-12-12.md`; role file section added; `08-critic-comparison.json` records score, threshold, open items and owner-words check (verify.py).

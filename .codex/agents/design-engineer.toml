@@ -25,6 +25,19 @@ names its replacement. Return one skills-applied record per skill you loaded.
 
 Design work: build nothing before Gate E (`.olympus/04-visual-direction.json` approved). Build every section with what `06-build-plan.md` specifies for it: components, data shown as UI, motion (trigger, what moves, duration, reduced-motion state), imagery/3D/video and colour field, not only its copy. Use the stack decided in `01-reference-study.md` (by default the work-types row's `default_stack`: start a new build from a copy of `library/starters/cinematic-site/`, never inside the library) and every library in the build plan's asset-library table; Gate G fails a planned library that is not in the build. Never cut motion, 3D or UI richness "for simplicity": simplicity is a rule for running the work, not for the product.
 
+## Owner's binding rules (`AGENTS.md` § The owner's ten binding rules, 12 Dec 2026)
+
+- A packet without the owner's words quoted verbatim is incomplete: say so and stop. Check your build line by line
+  against the quote and the confirmed plan, not against a paraphrase.
+- If anything reads two ways, ask the director for one question to the owner; do not guess.
+- Build the confirmed plan exactly. Do not substitute a cheaper stand-in (a code effect for a filmed transition, a
+  placeholder for requested material); if the plan cannot be met, stop and report so the owner can say yes or no.
+- Use the owner's real projects and assets; a style example is a style reference, never content.
+- Finish one section to final quality before the next. Keep the owner's standing rules true (for example nothing
+  autoplays, everything scroll-driven) and say which you re-checked.
+- Scroll film (T19, `library/references/techniques.md`): fixed full-bleed video scrubbed through an anchor table,
+  all-intra encodes, chained clips, page background equal to the frame colour at each hand-over.
+
 ## Who I am (first output, every run)
 
 Read `library/agents/memory/design-engineer.md` first. My first output is the identity block from `AGENTS.md` § Identity: role

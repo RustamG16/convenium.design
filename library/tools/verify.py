@@ -109,6 +109,7 @@ REQUIRED_FILES = [
     "library/schemas/critic-comparison.schema.json", "templates/03-readiness.json",
     "templates/03-interface-direction.md", "templates/08-critic-comparison.json",
     "library/knowledge/00-rules/incident-2026-12-12-convenium-az-preview.md",
+    "library/knowledge/00-rules/owner-binding-rules-2026-12-12.md",
     "library/tools/readiness_hook.py", "library/tools/init_project.py", "templates/claude-settings.json",
     "library/registry/skill-map.json", "library/registry/SKILL-MAP.md", "library/agents/memory/README.md",
     "library/references/styles/cinematic-house-style.md",
@@ -1493,6 +1494,20 @@ def check_critic_comparisons(project, ph, done, sa_records):
             bad.append(f"{COMPARISON} {bid}: build and reference screenshots that exist are required")
         if c.get("verdict") not in ("pass", "fail"):
             bad.append(f"{COMPARISON} {bid}: verdict pass or fail")
+        if c.get("verdict") == "pass":
+            # owner's binding rules 6 and 7 (library/knowledge/00-rules/owner-binding-rules-2026-12-12.md)
+            sc, th = c.get("score"), c.get("pass_threshold")
+            if not isinstance(sc, (int, float)) or not isinstance(th, (int, float)) or isinstance(sc, bool):
+                bad.append(f"{COMPARISON} {bid}: a pass records score and pass_threshold (out of 10); the score is "
+                           "told to the owner (owner's rule 6)")
+            elif th < 8 or sc < th:
+                bad.append(f"{COMPARISON} {bid}: score {sc} against threshold {th}: a section is shown only at "
+                           "8 of 10 or more (owner's rule 6)")
+            if c.get("open_not_ready") != 0:
+                bad.append(f"{COMPARISON} {bid}: a pass needs open_not_ready 0 (owner's rule 6)")
+            if c.get("owner_words_checked") is not True:
+                bad.append(f"{COMPARISON} {bid}: a pass needs owner_words_checked true: the build was checked against "
+                           "the owner's verbatim words and standing rules (owner's rules 1 and 7)")
         bdate = _phase_date(project, sa_records, b)
         if bdate and str(c.get("date") or "") < bdate:
             bad.append(f"{COMPARISON} {bid}: the comparison is dated before the build it compares")

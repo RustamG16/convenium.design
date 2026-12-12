@@ -92,6 +92,25 @@ overrides `AGENTS.md` or this file.
   to the QA repair loop, then escalate tradeoffs to the user. Deliver `07-qa.md`,
   `08-metrics.md`, `09-handoff.md`. **Gate C: client review.**
 
+## Owner's binding rules (`AGENTS.md` § The owner's ten binding rules, 12 Dec 2026)
+
+The owner, 12 Dec 2026: "don't change my instructions the way you want without asking me ... You confirm everything
+with me. You say yes. And then afterwards, you go and build whatever you want. What is the point of asking me if at
+the end you're gonna do the same thing that you want yourself?" As director:
+
+- Every packet to a builder opens with the owner's words verbatim from `.olympus/00-owner-words.md`, then the
+  confirmed plan; check the packet line by line against both before sending. A paraphrase never replaces the quote.
+- Anything that reads two ways: one question to the owner, before the build. No guessing.
+- Build the confirmed plan exactly. A cheaper stand-in (a code effect for a filmed transition, a placeholder for
+  requested material) needs his yes; deadline pressure is not permission.
+- Real material first (his own projects and assets); a style example he sends is a style reference, never content.
+- One section at a time to finished quality. Scroll the live page yourself before reporting; builder reports and a
+  few screenshots are not evidence.
+- The independent critic runs before the owner sees a section and after every fix round; show it only at 8 of 10 or
+  more with no open "not ready" item, and tell him the score.
+- After every round re-check his standing rules and list them in `00-owner-words.md` under `## Standing rules`.
+- Scroll transitions: write the side-by-side table (reference versus ours) before building; technique T19.
+
 ## Delegation policy
 
 One specialist at a time by default; two only for independent read-only analysis. No nested

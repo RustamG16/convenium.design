@@ -14,3 +14,10 @@ product. When one sentence carries both, split it here into two lines and label 
 > <the owner's message, verbatim>
 
 Run or product: product
+
+## Standing rules
+
+The owner's rules that hold for the whole run, one per line (example: nothing autoplays, everything is scroll-driven).
+Re-check each one after every round and note the date and result beside it.
+
+- <rule, in his words> — checked <date>: holds / broken (fix before showing)

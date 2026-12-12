@@ -35,6 +35,7 @@ moved to `unused/library/knowledge/` on 2026-10-08.
 | The rule that now applies to every new project | [00-rules/six-files-before-code.md](00-rules/six-files-before-code.md) |
 | Know why skill records, the reference study and Gates E and G exist | [00-rules/incident-2026-12-11-visapanda.md](00-rules/incident-2026-12-11-visapanda.md) |
 | Know why Gate R (readiness, default skills, UI reference, critic before every preview) exists | [00-rules/incident-2026-12-12-convenium-az-preview.md](00-rules/incident-2026-12-12-convenium-az-preview.md) |
+| Know the owner's ten binding rules (quote his words, no guessing, no stand-ins, critic before he sees anything) | [00-rules/owner-binding-rules-2026-12-12.md](00-rules/owner-binding-rules-2026-12-12.md) |
 
 ## Conventions
 
