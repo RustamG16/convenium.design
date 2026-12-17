@@ -19,7 +19,7 @@ fails, it prints a warning and allows (fail open, exit 0).
 
     echo '{"cwd": "...", "tool_name": "Write", "tool_input": {"file_path": ".../src/App.tsx"}}' | python readiness_hook.py
 """
-import json, os, re, sys
+import hashlib, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BUILD_DIRS = re.compile(r"^(preview[^/]*|app|src)(/|$)", re.I)
@@ -77,7 +77,15 @@ def problems(root):
     if os.path.isfile(pp) and os.path.getmtime(rp) < os.path.getmtime(pp):
         out.append(".olympus/03-readiness.json is older than the last change to .olympus/00-run-plan.md; "
                    "re-run the readiness check for the changed plan")
-    row = verify._row(plan_json(pp))
+    plan = plan_json(pp)
+    if not isinstance(plan, dict) or not plan.get("phases"):
+        return ["Gate R needs a readable 00-run-plan.md with phases before a build"]
+    row = verify._row(plan)
+    if verify.story_gate.required(plan):
+        if not plan.get("brief_sha256") or plan["brief_sha256"] != verify.brief_id(root):
+            out.append("missing or stale project decisions, reconcile the plan")
+        out.extend(verify.story_gate.phase_errors(plan))
+        out.extend(verify.story_gate.check(root, plan=plan))
     c = rd["checks"][-1] if isinstance(rd["checks"][-1], dict) else {}
     agents = {a.get("agent"): a for a in (c.get("agents") or []) if isinstance(a, dict)}
     for role, sks in ((row or {}).get("default_skills") or {}).items():
@@ -90,8 +98,18 @@ def problems(root):
         have = {s.get("skill"): s for s in (a.get("skills") or []) if isinstance(s, dict)}
         for sk in sks:
             s = have.get(sk)
+            if s:
+                proof = s.get("proof") if isinstance(s.get("proof"), dict) else {}
+                err = verify.body_error(sk, proof.get("sha256"))
+                if err:
+                    out.append(f"{role}: {err}")
+                name = str(proof.get("loaded_as", ""))
+                if s.get("mechanism") == "skill-tool" and name != sk and (":" in sk or name.split(":")[-1] != sk):
+                    out.append(f"{role}: incorrect loaded_as for {sk}")
             if not s:
                 out.append(f"{role}: default skill {sk} is not in the latest readiness check")
+            elif s.get("mechanism") == "codex-file" and verify._library_skill_path(sk):
+                continue
             elif s.get("mechanism") == "skill-tool":
                 if not str((s.get("proof") or {}).get("loaded_as") or "").strip():
                     out.append(f"{role}: {sk} has no proof.loaded_as (the name the Skill tool returned)")
@@ -112,6 +130,24 @@ def main():
     data = json.loads(sys.stdin.read() or "{}")
     tool, ti = data.get("tool_name", ""), data.get("tool_input") or {}
     cwd = data.get("cwd") or os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
+    if tool == "apply_patch":
+        # Codex sends the complete patch in tool_input.command. Check every target, including renames.
+        paths = re.findall(r"^\*\*\* (?:Add File|Update File|Delete File|Move to): (.+)$",
+                           str(ti.get("command", "")), re.M)
+        roots = set()
+        for path in paths:
+            fp = os.path.abspath(os.path.join(cwd, path.strip()))
+            root = project_root(os.path.dirname(fp))
+            if root and BUILD_DIRS.match(os.path.relpath(fp, root).replace("\\", "/")):
+                roots.add(root)
+        for root in sorted(roots):
+            import subprocess
+            run = subprocess.run([sys.executable, "-B", "-X", "utf8", os.path.join(HERE, "verify.py"),
+                                  "--before-build", root], capture_output=True, encoding="utf-8", errors="replace")
+            if run.returncode:
+                sys.stderr.write("Gate R blocked the project edit. " + (run.stdout + run.stderr)[:2000])
+                return 2
+        return 0
     if tool in ("Agent", "Task"):
         if not is_build_agent(ti):
             return 0
@@ -146,12 +182,20 @@ def selftest():
     proj, bare = os.path.join(tmp, "proj"), os.path.join(tmp, "bare")
     for d in (os.path.join(proj, ".olympus"), os.path.join(proj, "src"), bare):
         os.makedirs(d, exist_ok=True)
-    plan = {"work_type": "new-site", "ambition": "high", "work_type_row": "cinematic-site", "phases": []}
+    plan = {"work_type": "new-site", "ambition": "high", "work_type_row": "cinematic-site", "phases": [
+        {"id": "story", "agent": "director", "skill": "cinematic-copy-handoff",
+         "outputs": [".olympus/02-story.json"]}]}
+    fixture = os.path.join(HERE, "..", "gates", "olympus", "story-fixture.json")
+    story = os.path.join(proj, ".olympus", "02-story.json")
     pp, rp = os.path.join(proj, ".olympus", "00-run-plan.md"), os.path.join(proj, ".olympus", "03-readiness.json")
     open(pp, "w", encoding="utf-8").write("# Run plan\n\n```json\n" + json.dumps(plan) + "\n```\n")
     sys.path.insert(0, HERE)
     import verify
     row = verify._row(plan)
+    for name in ("PROGRESS-AND-DECISIONS.md", ".olympus/00-owner-words.md"):
+        open(os.path.join(proj, name), "w", encoding="utf-8").write("sample decisions")
+    plan["brief_sha256"] = verify.brief_id(proj)
+    open(pp, "w", encoding="utf-8").write("# Run plan\n\n```json\n" + json.dumps(plan) + "\n```\n")
 
     def readiness(drop=None, mech=None):
         agents = []
@@ -160,6 +204,10 @@ def selftest():
                 continue
             skills = [{"skill": sk, "mechanism": mech if (mech == "prompt-included" and sk == "frontend-design:frontend-design")
                        else "skill-tool", "proof": {"loaded_as": sk}} for sk in sks if sk != drop]
+            for item in skills:
+                path = verify._library_skill_path(item["skill"])
+                if path:
+                    item["proof"]["sha256"] = hashlib.sha256(open(path, "rb").read()).hexdigest()
             agents.append({"agent": role, "model": "" if mech == "noid" else "opus",
                            "memory_file": f"library/agents/memory/{role}.md", "skills": skills})
         ui = {"style": "library/references/styles/cinematic-house-style.md"}
@@ -177,6 +225,11 @@ def selftest():
     W = lambda path, cwd=proj: {"cwd": cwd, "tool_name": "Write", "tool_input": {"file_path": path, "content": "x"}}
     A = lambda **ti: {"cwd": proj, "tool_name": "Agent", "tool_input": ti}
     cases = [
+        ("block: Codex multiple files including nested preview", None,
+         {"cwd": proj, "tool_name": "apply_patch", "tool_input": {"command":
+          "*** Update File: README.md\n*** Update File: preview-v2/continuous-preview/site.js\n"}}, 2),
+        ("pass: Codex evidence only", None, {"cwd": proj, "tool_name": "apply_patch", "tool_input":
+          {"command": "*** Add File: .olympus/02-story.json\n"}}, 0),
         ("block: write src/ with no readiness record", None, W(os.path.join(proj, "src", "App.tsx")), 2),
         ("block: design-engineer subagent with no readiness record", None,
          A(subagent_type="design-engineer", description="hero", prompt="Make the hero"), 2),
@@ -187,6 +240,7 @@ def selftest():
         ("pass: write outside build folders", None, W(os.path.join(proj, "README.md")), 0),
         ("pass: write in a folder without .olympus", None, W(os.path.join(bare, "src", "a.ts"), bare), 0),
         ("pass: read tool", None, {"cwd": proj, "tool_name": "Read", "tool_input": {"file_path": "src/App.tsx"}}, 0),
+        ("block: cinematic build without a story", "missing-story", W("src/App.tsx"), 2),
         ("pass: complete readiness record, write src/", "ok", W("src/App.tsx"), 0),
         ("pass: complete readiness record, design-engineer", "ok", A(subagent_type="design-engineer", prompt="x"), 0),
         ("block: readiness older than the run plan", "stale", W("src/App.tsx"), 2),
@@ -199,7 +253,11 @@ def selftest():
     for name, state, event, want in cases:
         if os.path.exists(rp):
             os.remove(rp)
-        if state == "ok":
+        shutil.copyfile(fixture, story)
+        if state == "missing-story":
+            readiness()
+            os.remove(story)
+        elif state == "ok":
             readiness()
         elif state == "stale":
             readiness()

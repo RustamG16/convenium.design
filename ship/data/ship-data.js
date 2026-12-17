@@ -421,6 +421,17 @@ window.CONVENIUM_SHIP_DATA = {
             "label": "Gate A — brief approved"
           },
           {
+            "id": "story",
+            "label": "Cinematic work · visitor question, service proof and copy before concepts",
+            "phase": "direct",
+            "artifacts": [
+              "02-story.json"
+            ],
+            "crew": [
+              "captain"
+            ]
+          },
+          {
             "id": "direction",
             "label": "One direction + critique",
             "phase": "direct",
@@ -454,7 +465,7 @@ window.CONVENIUM_SHIP_DATA = {
           },
           {
             "id": "plan",
-            "label": "Build plan (the design document)",
+            "label": "Build plan (the design document, including copy and shot cues for cinematic sites)",
             "phase": "prepare",
             "artifacts": [
               "06-build-plan.md"
@@ -502,11 +513,11 @@ window.CONVENIUM_SHIP_DATA = {
           },
           {
             "id": "verify",
-            "label": "QA + independent finish review",
+            "label": "QA and rendered-only comprehension check for cinematic work",
             "phase": "verify",
             "artifacts": [
               "07-qa.md",
-              "10-finish-review.md",
+              "08-story-review.json",
               "08-metrics.md"
             ],
             "crew": [
@@ -521,6 +532,17 @@ window.CONVENIUM_SHIP_DATA = {
           {
             "gate": "G",
             "label": "Gate G — build side by side with the reference: six axes, hard floors, presence checks"
+          },
+          {
+            "id": "finish-review",
+            "label": "Review evidence after mobile and impact checks",
+            "phase": "verify",
+            "artifacts": [
+              "10-finish-review.md"
+            ],
+            "crew": [
+              "critic"
+            ]
           },
           {
             "gate": "C",
@@ -1100,6 +1122,15 @@ window.CONVENIUM_SHIP_DATA = {
     }
   ],
   "skills": [
+    {
+      "id": "cinematic-copy-handoff",
+      "name": "Cinematic Copy Handoff",
+      "phase": "direct",
+      "group": "Content",
+      "defaultOn": false,
+      "routed": true,
+      "line": "Define visitor questions, offer and service demonstrations before art direction"
+    },
     {
       "id": "threejs-build",
       "name": "Three.js Build",
@@ -1931,10 +1962,10 @@ window.CONVENIUM_SHIP_DATA = {
     {
       "id": "cinematic-scroll-storytelling",
       "name": "Cinematic Scroll Storytelling",
-      "phase": "unrouted",
+      "phase": "build",
       "group": "Motion",
       "defaultOn": false,
-      "routed": false,
+      "routed": true,
       "line": "Create cinematic scroll-driven landing pages with Lenis smooth scrolling, GSAP ScrollTrigger, scroll-linked progression, staggered text reveals, sticky card sta"
     },
     {
@@ -2044,6 +2075,42 @@ window.CONVENIUM_SHIP_DATA = {
       "defaultOn": false,
       "routed": true,
       "line": "Produce a professional brand identity and logo with AI image generation plus an open-source vector pipeline: brief, moodboard, 20+ rendered options from a vecto"
+    },
+    {
+      "id": "grill-me",
+      "name": "grill-me",
+      "phase": "unrouted",
+      "group": "Engineering Workflow",
+      "defaultOn": false,
+      "routed": false,
+      "line": "Start a user-invoked requirements interview without writing project documentation."
+    },
+    {
+      "id": "grilling",
+      "name": "grilling",
+      "phase": "unrouted",
+      "group": "Engineering Workflow",
+      "defaultOn": false,
+      "routed": false,
+      "line": "Run a decision-tree interview in rounds, checking facts before asking for decisions."
+    },
+    {
+      "id": "grill-with-docs",
+      "name": "grill-with-docs",
+      "phase": "unrouted",
+      "group": "Engineering Workflow",
+      "defaultOn": false,
+      "routed": false,
+      "line": "Start a user-invoked codebase interview with grilling and domain-modeling."
+    },
+    {
+      "id": "domain-modeling",
+      "name": "domain-modeling",
+      "phase": "unrouted",
+      "group": "Engineering Workflow",
+      "defaultOn": false,
+      "routed": false,
+      "line": "Align terms with the codebase and record settled vocabulary and architectural decisions when writes are permitted."
     }
   ],
   "doctrines": [

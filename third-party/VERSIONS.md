@@ -22,4 +22,8 @@ These upstream skill folders are copied into `.agents/skills/` so `convenium-des
 
 Vendored on 2026-08-09 (Impeccable, GSAP). Review upstream releases, diffs, and licenses before updating. Do not auto-update during a client project.
 
+| Package | Source | Commit |
+|---|---|---|
+| Matt Pocock's `grill-me`, `grilling`, `grill-with-docs` and `domain-modeling` | [mattpocock/skills](https://github.com/mattpocock/skills), under `skills/productivity/` and `skills/engineering/`. MIT license in [MATTPOCOCK-SKILLS-LICENSE.txt](MATTPOCOCK-SKILLS-LICENSE.txt). Unmodified skill directories under `library/skills/09-engineering-workflow/`. | `665a2d04a818b88e57e5f535f958794134857c25` |
+
 Compatibility note: the vendored Impeccable `SKILL.md` omits upstream’s top-level `version` frontmatter key because the current Codex skill validator accepts version data only through supported metadata. The pinned upstream commit and package version remain recorded here.

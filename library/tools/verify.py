@@ -3,6 +3,9 @@
 
     python library/tools/verify.py                    # library + system checks
     python library/tools/verify.py --project <path>   # a website project's six context files
+    python library/tools/verify.py --routes <path>    # selected roles, skills and intended outputs
+    python library/tools/verify.py --before-build <path>  # prerequisites, even before first code exists
+    python library/tools/verify.py --story <path> [--finish]  # ordered proof and optional blind review
     python library/tools/verify.py --mobile <path>    # Gate M: phone evidence of a website project
     python library/tools/verify.py --plan <run plan>  # a 00-run-plan.md before the first spawn
 
@@ -58,6 +61,9 @@ System checks (formerly scripts/validate-system.ps1):
 import glob, hashlib, json, os, re, subprocess, sys
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
+if TOOLS not in sys.path:
+    sys.path.insert(0, TOOLS)
+import story_gate
 LIB = os.path.dirname(TOOLS)
 ROOT = os.path.dirname(LIB)
 SKILLS = os.path.join(LIB, "skills")
@@ -507,6 +513,13 @@ def check_work_types(reg, ref_types):
             if sk not in ids:
                 bad.append(f"work-types.json {rid}: skill {sk} is not in the registry")
         ds = r.get("default_skills")
+        if rid == "cinematic-site":
+            routed = {s["id"] for s in reg if s.get("enabled") and s.get("phase") != "unrouted"}
+            for role, sk in (("design-director", story_gate.SKILL),
+                             ("design-engineer", "cinematic-scroll-storytelling")):
+                if (sk not in routed or sk not in (r.get("skills") or []) or not isinstance(ds, dict)
+                        or sk not in (ds.get(role) or [])):
+                    bad.append(f"cinematic-site: required route missing for {role} / {sk}")
         if r.get("default_stack") is not None or ds is not None:
             st = r.get("default_stack")
             if not isinstance(st, dict) or not isinstance(st.get("packages"), list) or len(st["packages"]) < 3:
@@ -654,6 +667,14 @@ def check_plan(path):
     if not plan.get("phases"):
         bad.append(f"{path}: no phases")
     check_plan_discipline(plan, path)
+    requested = plan.get("requested_skills", [])
+    if not isinstance(requested, list) or not all(isinstance(s, str) for s in requested):
+        bad.append("requested_skills must list skill IDs")
+    elif requested and not bad:
+        selected = {sk for _, sk, _ in routed_skills(plan)}
+        for sk in sorted(set(requested) - selected):
+            bad.append(f"requested skill {sk} has no role default or phase in this run")
+    bad.extend("Story: " + error for error in story_gate.phase_errors(plan))
     return plan
 
 
@@ -914,25 +935,32 @@ def check_skills_applied(project, plan, done):
                            "a generic agent under a role label is not the role (rule B)")
         if not isinstance(sk, str):
             continue
+        if r.get("agent") != a:
+            bad.append(f"skills-applied {pid}: the agent does not match the plan")
         if r.get("skill") != sk:
             bad.append(f"skills-applied {pid}: record names skill {r.get('skill')!r}, the plan names {sk!r}")
-        if r.get("mechanism") not in ("skill-tool", "prompt-included"):
+        if r.get("mechanism") not in ("skill-tool", "prompt-included", "codex-file"):
             bad.append(f"skills-applied {pid}: mechanism must be skill-tool or prompt-included; "
                        "telling an agent to read a skill is not use (rule A)")
         sha = str(r.get("skill_sha256") or "")
         if not re.fullmatch(r"[0-9a-f]{64}", sha):
             bad.append(f"skills-applied {pid}: skill_sha256 must be the sha256 of the SKILL.md that was loaded")
         else:
-            local = str(r.get("skill_path") or p.get("skill_path") or "")
+            local = _library_skill_path(sk) or str(p.get("skill_path") or "")
             if os.path.isfile(local) and hashlib.sha256(open(local, "rb").read()).hexdigest() != sha:
                 bad.append(f"skills-applied {pid}: skill_sha256 does not match {local} (the body changed since, or "
                            "it was not the body loaded); re-load and re-record")
         rules = r.get("rules_applied") if isinstance(r.get("rules_applied"), list) else []
         good = [x for x in rules if isinstance(x, dict) and len(str(x.get("rule", ""))) >= 20
                 and str(x.get("applied_to", "")).strip()]
+        if len(good) >= 3 and len({_norm(str(x["rule"])) for x in good}) < 3:
+            bad.append(f"skills-applied {pid}: document three distinct rules")
         if len(good) < 3:
             bad.append(f"skills-applied {pid}: at least 3 concrete rules from the skill, each with where it was "
                        f"applied (found {len(good)})")
+        if sk == story_gate.SKILL and not any(str(o).split("#")[0].replace(chr(92), "/") == ".olympus/" + story_gate.FILE
+                for o in (r.get("outputs_shaped") or [])):
+            bad.append("story handoff must identify its actual 02-story.json output")
         shaped = r.get("outputs_shaped") if isinstance(r.get("outputs_shaped"), list) else []
         if not shaped:
             bad.append(f"skills-applied {pid}: outputs_shaped is empty")
@@ -1169,11 +1197,26 @@ def _is_plugin_skill(sk):
     return ":" in sk or sk in _external_skills() or sk.split(":")[-1] in _installed_plugin_names()
 
 
+def body_error(sk, digest):
+    local = _library_skill_path(sk)
+    if local and hashlib.sha256(open(local, "rb").read()).hexdigest() != digest:
+        return f"{sk}: missing or stale body hash for the bundled SKILL.md"
+    return ""
+
+
 def _skill_load_ok(where, sk, mech, proof_name=None, sha=None):
     """Plugin skills are loaded with the Skill tool; pasting is accepted only for library skills not installed as
     plugins, with the sha256 of the SKILL.md that was pasted."""
+    error = body_error(sk, sha)
+    if error:
+        bad.append(f"{where}: {error}")
+    if mech == "codex-file":
+        if not _library_skill_path(sk):
+            bad.append(f"{where}: {sk} has no bundled body for codex-file")
+        return
     if mech == "skill-tool":
-        if proof_name is not None and sk.split(":")[-1] not in str(proof_name):
+        if proof_name is not None and not (str(proof_name) == sk or
+                (":" not in sk and str(proof_name).split(":")[-1] == sk)):
             bad.append(f"{where}: skill {sk}: loaded_as {proof_name!r} does not name the skill as the Skill tool "
                        "returned it")
         return
@@ -1310,7 +1353,7 @@ def check_readiness(project, plan, ph, done, ow, row, sa_records):
                 if s.get("mechanism") == "prompt-included" and not re.fullmatch(r"[0-9a-f]{64}", str(proof.get("sha256") or "")):
                     bad.append(f"{where}: {role}: skill {sk}: proof.sha256 of the pasted SKILL.md is missing")
                 _skill_load_ok(f"{where}: {role}", sk, s.get("mechanism"), proof.get("loaded_as") or None,
-                               proof.get("sha256") if s.get("mechanism") == "prompt-included" else None)
+                               proof.get("sha256"))
         tools = {t.get("name"): t for t in (c.get("tools") or []) if isinstance(t, dict)}
         for tn in ["node", "npm", "browser"] + [f"npm:{k}" for k in pkgs] + (["generation-connector"] if paid else []):
             t = tools.get(tn)
@@ -1457,9 +1500,14 @@ def check_default_skills(project, ph, done, row, sa_records):
                 continue
             r = rs[-1]
             _skill_load_ok(f"skills-applied {r.get('phase')}", sk, r.get("mechanism"), None,
-                           r.get("skill_sha256") if r.get("mechanism") == "prompt-included" else None)
+                           r.get("skill_sha256"))
+            shaped = r.get("outputs_shaped")
+            if not isinstance(shaped, list) or not shaped or any(not _resolve(project, x) for x in shaped):
+                bad.append(f"default skill {sk}: identify the real output shaped by the skill")
             rules = [x for x in (r.get("rules_applied") or []) if isinstance(x, dict)
                      and len(str(x.get("rule", ""))) >= 20 and str(x.get("applied_to", "")).strip()]
+            if len(rules) >= 3 and len({_norm(str(x["rule"])) for x in rules}) < 3:
+                bad.append(f"default skill {sk}: document three distinct rules")
             if len(rules) < 3:
                 bad.append(f"skills-applied: default skill {sk} of role {role}: at least 3 concrete rules with where "
                            f"each was applied (found {len(rules)})")
@@ -1514,6 +1562,17 @@ def check_critic_comparisons(project, ph, done, sa_records):
 # ---------------------------------------------------------------------------------------------------------------
 
 
+def brief_id(project):
+    """Stable across CRLF/LF checkouts. Covers project decisions, never global role lessons."""
+    h = hashlib.sha256()
+    for rel in ("PROGRESS-AND-DECISIONS.md", ".olympus/00-owner-words.md"):
+        path = os.path.join(project, rel)
+        if not os.path.isfile(path):
+            return None
+        h.update(rel.encode() + b"\0" + read(path).encode("utf-8") + b"\0")
+    return h.hexdigest()
+
+
 def check_run(project):
     """Run discipline for a project with `.olympus/` (rules A to K of the incident record)."""
     ol = os.path.join(project, ".olympus")
@@ -1536,6 +1595,8 @@ def check_run(project):
         return
     ph = [p for p in (plan.get("phases") or []) if isinstance(p, dict)]
     design = _is_design_work(plan)
+    if "brief_sha256" in plan and (not plan["brief_sha256"] or plan["brief_sha256"] != brief_id(project)):
+        bad.append("stale project decisions: reconcile owner words and PROGRESS-AND-DECISIONS.md before revising the plan")
     if ow and AMBITION_WORDS.search(ow) and plan.get("ambition") != "high":
         bad.append("00-owner-words.md asks for impressive work (" + AMBITION_WORDS.search(ow).group(0)
                    + "); the run plan must say ambition 'high' (rule D)")
@@ -1562,6 +1623,11 @@ def check_run(project):
                       or any(_has_out(p, s) for s in ("DESIGN.md", "06-build-plan.md", "02-concepts.md")))
     if (refs or design) and (design_done or os.path.isfile(os.path.join(ol, "01-reference-study.md"))):
         check_reference_study(project, refs)
+    if story_gate.required(plan) and (design_done or any(os.path.exists(os.path.join(ol, name)) for name in
+            (story_gate.FILE, READINESS, "04-visual-direction.json", "05-asset-manifest.md", "06-build-plan.md"))):
+        finished = os.path.isfile(os.path.join(ol, "10-finish-review.md")) or any(
+            done(p) and _is_publish(p) for p in ph)
+        bad.extend("Story: " + error for error in story_gate.check(project, finished, plan))
     bpp = os.path.join(ol, "06-build-plan.md")
     bp = read(bpp) if os.path.isfile(bpp) else ""
     if bp:
@@ -1599,7 +1665,121 @@ def check_run(project):
         bad.append("run plan: merge_approved_by_owner must quote 00-owner-words.md verbatim (rule K)")
 
 
+def routed_skills(plan):
+    row = _row(plan) or {}
+    for role, skills in (row.get("default_skills") or {}).items():
+        agent = "director" if role == "design-director" else role
+        if not any(p.get("agent") == agent for p in plan["phases"]):
+            continue
+        for sk in skills:
+            yield agent, sk, "default"
+    for p in plan["phases"]:
+        if p.get("skill"):
+            yield p["agent"], p["skill"], p["id"]
+
+
+def route_report(plan):
+    catalog = json.load(open(os.path.join(REGISTRY, "skill-map.json"), encoding="utf-8"))
+    makes = {s["skill"]: s["produces"] for s in catalog["skills"]}
+    print("Selected by plan only. No activation or application inferred.")
+    handoff = plan.get("copy_handoff")
+    if handoff:
+        print(f"writer / upstream / {handoff['skill_path']} -> {handoff['output']}")
+    for role, sk, source in routed_skills(plan):
+        path = _library_skill_path(sk)
+        origin = "bundled" if path else "external, host evidence required"
+        print(f"{role} / {source} / {sk} [{origin}] -> {makes.get(sk, 'unknown output')}")
+    optional = set((_row(plan) or {}).get("skills", [])) - {s for _,s,_ in routed_skills(plan)}
+    print("Optional, not selected:", ", ".join(sorted(optional)) or "none")
+
+
+def before_build(project):
+    from readiness_hook import plan_json
+    project = check_project(project)
+    ol = os.path.join(project, ".olympus")
+    pp = os.path.join(ol, "00-run-plan.md")
+    if not os.path.isfile(pp):
+        bad.append("missing .olympus/00-run-plan.md before build")
+        return
+    check_run(project)
+    plan = plan_json(pp)
+    if bad or not isinstance(plan, dict):
+        return
+    ph = plan["phases"]
+    builds = [p for p in ph if p.get("agent") == "design-engineer"]
+    if not builds:
+        bad.append("no design-engineer build phase scheduled")
+        return
+    if story_gate.required(plan):
+        if not plan.get("brief_sha256"):
+            bad.append("cinematic plan needs brief_sha256 from --brief-id after reconciling project decisions")
+        bad.extend("Story: " + e for e in story_gate.check(project, plan=plan))
+        for phase in ph:
+            if phase.get("skill") == story_gate.SKILL:
+                for output in _paths(phase, "outputs"):
+                    if not _resolve(project, output):
+                        bad.append(f"story prerequisite missing: {output}")
+    rp = os.path.join(ol, READINESS)
+    if os.path.isfile(rp):
+        for name in ("00-run-plan.md", "00-owner-words.md", story_gate.FILE, "06-build-plan.md"):
+            path = os.path.join(ol, name)
+            if os.path.isfile(path) and os.path.getmtime(path) > os.path.getmtime(rp):
+                bad.append(f"readiness is older than {name}")
+    ow = read(os.path.join(ol, "00-owner-words.md"))
+    # Validate the upcoming build even when there are no build outputs to trigger --project.
+    if os.path.isfile(rp):
+        current = next((p for p in builds if not all(_resolve(project, out) for out in _paths(p, "outputs"))), builds[-1])
+        check_readiness(project, plan, ph, lambda p: p is current, ow, _row(plan), [])
+    else:
+        bad.append(f"missing {READINESS} before build")
+    if _is_design_work(plan):
+        for name in ("01-reference-study.md", "06-build-plan.md"):
+            if not os.path.isfile(os.path.join(ol, name)):
+                bad.append(f"missing {name} before build")
+        if not (all(p.get("preview") for p in builds) and plan.get("preview_before_gate_e")):
+            if os.path.isfile(os.path.join(ol, "04-visual-direction.json")):
+                check_visual_direction(project, plan, ow)
+            else:
+                bad.append("missing rendered direction approval before build")
+
+
 def main(argv):
+    if argv[:1] == ["--brief-id"]:
+        digest = brief_id(argv[1]) if len(argv) == 2 else None
+        print(digest or "Missing owner words or decision history")
+        return int(not digest)
+    if argv[:1] in (["--routes"], ["--before-build"]):
+        if len(argv) != 2:
+            print("usage: verify.py --routes|--before-build <project>")
+            return 2
+        if argv[0] == "--routes":
+            pp = os.path.join(argv[1], ".olympus", "00-run-plan.md")
+            if not os.path.isfile(pp):
+                print("FAIL  Missing run plan")
+                return 1
+            plan = check_plan(pp)
+            if not bad:
+                route_report(plan)
+        else:
+            before_build(argv[1])
+            if not bad:
+                print("PASS  Build prerequisites. No quality, spend or publication approval implied.")
+        for issue in dict.fromkeys(bad):
+            print("FAIL ", issue)
+        return int(bool(bad))
+    if argv[:1] == ["--story"]:
+        if len(argv) not in (2, 3) or (len(argv) == 3 and argv[2] != "--finish"):
+            print("usage: verify.py --story <project> [--finish]")
+            return 2
+        from readiness_hook import plan_json
+        plan = plan_json(os.path.join(argv[1], ".olympus", "00-run-plan.md"))
+        issues = story_gate.check(argv[1], "--finish" in argv, plan)
+        for error in issues:
+            print("FAIL  Story:", error)
+        if not issues:
+            print("PASS  Story structure" + (" and review evidence" if "--finish" in argv else "") +
+                  ". This does not certify the quality of the writing or approve a release.")
+        return int(bool(issues))
     if argv[:1] == ["--plan"]:
         if len(argv) < 2:
             print(__doc__)

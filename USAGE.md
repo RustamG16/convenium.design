@@ -72,6 +72,19 @@ the handoff if a new task becomes necessary.
 
 ## Follow-up commands (either host)
 
+For Matt Pocock's requirements interviews from `Convenium.World`, start Claude Code with
+`claude --add-dir .\convenium-design` and invoke `/grill-me` or `/grill-with-docs`.
+This uses the project skill names expected by the upstream dependencies. If the
+Convenium.Design plugin is already enabled, use one loading route per session to avoid
+duplicate entries. In Codex, pick `convenium-design:grill-me` or
+`convenium-design:grill-with-docs` when working inside `convenium-design`.
+From a sibling project, explicitly load the named skill from
+`convenium-design/.agents/skills/<id>/SKILL.md`. In Codex, load dependencies by their skill
+name or read their projected `SKILL.md` files when upstream calls for the Skill tool.
+Both wrappers use `grilling`. `grill-with-docs` also uses `domain-modeling` and its bundled
+glossary and ADR templates. In Plan Mode, defer persistent glossary and ADR updates until
+writes are permitted.
+
 - "Gate A approved. Detail the one direction from the brief; do not implement."
 - "Run the independent critique against the frozen direction."
 - "Gate B approved with these changes: … Prepare the asset manifest and build plan."

@@ -64,6 +64,10 @@ Convenium.Design folder above, not to this project.
   from `{h}/library/registry/ROUTING-DIGEST.md`; specialists are described in
   `{h}/library/agents/<name>.md`.
 
+## Validate selection and use
+
+Run `python "{h}/library/tools/verify.py" --routes .` for planned skills, and `python "{h}/library/tools/verify.py" --before-build .` before editing the site. Follow START-HERE step 0 for project hook setup. A plan alone cannot establish skill use.
+
 ## Defaults for this project
 
 The default loadout (skills, three-subagent cap, six context files first) is `{h}/AGENTS.md` § Default loadout.

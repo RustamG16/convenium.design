@@ -1,0 +1,49 @@
+{
+  "schema": "convenium.story/1",
+  "locales": [
+    "en"
+  ],
+  "audience": "A workshop owner who needs a recognisable online presence",
+  "question": "What is being built?",
+  "promise": "A named guide and a working service selector",
+  "why_together": "The guide asks the question that routes the visitor to a service.",
+  "next_action": "Try the selector",
+  "beats": [
+    {
+      "id": "intro",
+      "question": "What is being built?",
+      "visible": "The mechanic points to two service choices.",
+      "learns": "The same character appears in the shop and online.",
+      "cue": "Opening frame",
+      "copy": {
+        "en": "Meet your workshop guide."
+      },
+      "fallback": "Named guide beside two buttons",
+      "because": "The visitor needs to choose a service before seeing availability.",
+      "leads_to": "What can the guide do?"
+    },
+    {
+      "id": "choose",
+      "question": "What can the guide do?",
+      "visible": "The visitor picks fitting and the mechanic indicates the required dimensions.",
+      "learns": "The selector remembers the choice and asks for missing information.",
+      "cue": "After selecting fitting",
+      "copy": {
+        "en": "What size are your tyres?"
+      },
+      "fallback": "Labelled size field",
+      "leads_to": "Try the selector"
+    }
+  ],
+  "services": [
+    {
+      "id": "selector",
+      "proof_type": "interaction",
+      "beat": "choose",
+      "need": "Find the next step for fitting",
+      "deliverable": "An interactive enquiry form with an illustrated guide",
+      "action": "Select fitting",
+      "result": "A size field appears with fitting selected"
+    }
+  ]
+}

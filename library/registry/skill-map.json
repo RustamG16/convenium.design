@@ -13,6 +13,16 @@
  ],
  "skills": [
   {
+   "skill": "cinematic-copy-handoff",
+   "source": "library",
+   "category": "05-content-copy",
+   "phase": "direct",
+   "produces": "A visitor story with service demonstrations before direction, localized cues and a rendered review.",
+   "good_for": ["cinematic-site", "motion"],
+   "not_for": "keyword discovery or asset generation",
+   "agents": ["design-director", "design-engineer"]
+  },
+  {
    "skill": "apple-design",
    "source": "library",
    "category": "01-design-direction",
@@ -485,14 +495,14 @@
    "skill": "cinematic-scroll-storytelling",
    "source": "library",
    "category": "03-motion-3d",
-   "phase": "unrouted",
+   "phase": "build",
    "produces": "Create cinematic scroll-driven landing pages with Lenis smooth scrolling, GSAP ScrollTrigger, scroll-linked progression, staggered text reveals, sticky card sta",
    "good_for": [
     "cinematic-site",
     "motion"
    ],
    "not_for": "static documents and plain app UI that does not need motion",
-   "agents": []
+   "agents": ["design-engineer"]
   },
   {
    "skill": "find-animation-opportunities",
@@ -1634,6 +1644,46 @@
    "agents": [
     "independent-critic"
    ]
+  },
+  {
+   "skill": "grill-me",
+   "source": "library",
+   "category": "09-engineering-workflow",
+   "phase": "-",
+   "produces": "a shared understanding of an idea or plan through a user-invoked interview",
+   "good_for": [],
+   "not_for": "persistent glossary or decision records",
+   "agents": []
+  },
+  {
+   "skill": "grilling",
+   "source": "library",
+   "category": "09-engineering-workflow",
+   "phase": "-",
+   "produces": "rounds of decision questions with recommended answers and codebase facts",
+   "good_for": [],
+   "not_for": "implementation or automatic decision-making",
+   "agents": []
+  },
+  {
+   "skill": "grill-with-docs",
+   "source": "library",
+   "category": "09-engineering-workflow",
+   "phase": "-",
+   "produces": "a user-invoked codebase interview with glossary and decision records",
+   "good_for": [],
+   "not_for": "writing project documents during a read-only session",
+   "agents": []
+  },
+  {
+   "skill": "domain-modeling",
+   "source": "library",
+   "category": "09-engineering-workflow",
+   "phase": "-",
+   "produces": "project vocabulary and architecture decision records",
+   "good_for": [],
+   "not_for": "routine reading of an existing glossary",
+   "agents": []
   },
   {
    "skill": "three-guide:three-guide",

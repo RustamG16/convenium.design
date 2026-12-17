@@ -97,6 +97,7 @@
            "mechanism": {
             "enum": [
              "skill-tool",
+             "codex-file",
              "prompt-included"
             ]
            },
@@ -110,7 +111,7 @@
              "sha256": {
               "type": "string",
               "pattern": "^[0-9a-f]{64}$",
-              "description": "prompt-included: sha256 of the SKILL.md pasted in full"
+              "description": "Required for every bundled skill, including skill-tool. SHA256 of the loaded SKILL.md bytes."
              }
             }
            }

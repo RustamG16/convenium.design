@@ -27,8 +27,8 @@
           "skill": { "type": ["string", "null"], "description": "The registry skill id the plan names, or null." },
           "skill_path": { "type": ["string", "null"], "description": "Absolute path of the SKILL.md that was loaded." },
           "mechanism": {
-            "enum": ["skill-tool", "prompt-included"],
-            "description": "skill-tool: loaded through the host's skill mechanism. prompt-included: the director pasted the SKILL.md content into the agent's prompt. 'Told to read it' is not a value: it is not use."
+            "enum": ["skill-tool", "prompt-included", "codex-file"],
+            "description": "codex-file: bundled body read in full in Codex. skill-tool: loaded through the host's skill mechanism. prompt-included: the director pasted the SKILL.md content into the agent's prompt. 'Told to read it' is not a value: it is not use."
           },
           "skill_sha256": {
             "type": "string",

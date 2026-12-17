@@ -9,7 +9,7 @@ skills-applied records, reference study, build plan, Gate E and Gate G records, 
 per case and runs `verify.py --plan` or `verify.py --project`. A case passes when the exit code is the expected one
 and, for a failing case, verify.py's output names the broken rule. stdlib only; the temporary folders are removed.
 """
-import hashlib, json, os, shutil, subprocess, sys, tempfile
+import glob, hashlib, json, os, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
@@ -32,6 +32,7 @@ def sha(path):
 
 OW = ".olympus/00-owner-words.md"
 REF = ".olympus/01-reference-study.md"
+STORY = ".olympus/02-story.json"
 IG = ".olympus/11-impact-gate.json"
 
 
@@ -49,19 +50,22 @@ def base_plan():
             {"id": "reference-study", "agent": "visual-analyst", "role_file": role("visual-analyst"),
              "skill": "reference-deconstruction", "skill_path": skill("01-design-direction", "reference-deconstruction"),
              "inputs": [OW], "outputs": [REF], "stop": "screenshots and stack decision written", "parallel": False},
-            {"id": "visual-direction", "agent": "director", "skill": None, "inputs": [OW, REF],
+            {"id": "story", "agent": "director", "skill": "cinematic-copy-handoff",
+             "skill_path": skill("05-content-copy", "cinematic-copy-handoff"), "inputs": [OW, REF],
+             "outputs": [STORY], "stop": "Check story", "parallel": False},
+            {"id": "visual-direction", "agent": "director", "skill": None, "inputs": [OW, REF, STORY],
              "outputs": [".olympus/04-visual-direction.json"], "stop": "Gate E approved by the owner", "parallel": False},
             {"id": "build-plan", "agent": "director", "skill": "impeccable",
-             "skill_path": skill("01-design-direction", "impeccable"), "inputs": [OW, REF],
+             "skill_path": skill("01-design-direction", "impeccable"), "inputs": [OW, REF, STORY],
              "outputs": [".olympus/06-build-plan.md", "DESIGN.md"], "stop": "no TBD", "parallel": False},
-            {"id": "readiness", "agent": "director", "skill": None, "inputs": [OW, REF],
+            {"id": "readiness", "agent": "director", "skill": None, "inputs": [OW, REF, STORY],
              "outputs": [".olympus/03-readiness.json", ".olympus/03-interface-direction.md"],
              "stop": "Gate R: readiness table shown and acknowledged by the owner", "parallel": False},
             {"id": "build", "agent": "design-engineer", "role_file": role("design-engineer"),
              "skill": "emil-design-eng", "skill_path": skill("01-design-direction", "emil-design-eng"),
-             "inputs": [".olympus/06-build-plan.md"], "outputs": ["src/index.html"], "stop": "built", "parallel": False},
+             "inputs": [".olympus/06-build-plan.md", STORY], "outputs": ["src/index.html"], "stop": "built", "parallel": False},
             {"id": "qa", "agent": "design-engineer", "role_file": role("design-engineer"),
-             "skill": "visual-qa", "skill_path": skill("08-qa-review", "visual-qa"), "inputs": ["src/"],
+             "skill": "visual-qa", "skill_path": skill("08-qa-review", "visual-qa"), "inputs": ["src/", STORY],
              "outputs": [".olympus/07-qa.md", ".olympus/07-mobile-probe.json"], "stop": "mobile_gate.py exits 0",
              "parallel": False},
             {"id": "impact-gate", "agent": "independent-critic", "role_file": role("independent-critic"),
@@ -79,10 +83,10 @@ def base_plan():
     }
 
 
-DEFAULTS = {"design-director": ["frontend-design:frontend-design", "impeccable"],
+DEFAULTS = {"design-director": ["frontend-design:frontend-design", "impeccable", "cinematic-copy-handoff"],
             "design-engineer": ["frontend-design:frontend-design", "emil-design-eng", "impeccable", "gsap-core",
                                 "gsap-scrolltrigger", "gsap-timeline", "gsap-react", "gsap-performance",
-                                "three-guide:three-guide"],
+                                "cinematic-scroll-storytelling", "three-guide:three-guide"],
             "independent-critic": ["web-design-pro:web-design-pro", "design:design-critique",
                                    "design:accessibility-review"]}
 PHASE_OF = {"design-director": "build-plan", "design-engineer": "build", "independent-critic": "impact-gate"}
@@ -91,11 +95,16 @@ IFD = ".olympus/03-interface-direction.md"
 CC = ".olympus/08-critic-comparison.json"
 
 
+def skill_hash(sk):
+    files = glob.glob(os.path.join(ROOT, "library", "skills", "*", sk, "SKILL.md"))
+    return sha(files[0]) if files else None
+
+
 def drec(rl, sk, mech="skill-tool", n_rules=3):
     """A skills-applied record for one default skill of the row."""
     agent = "director" if rl == "design-director" else rl
     return {"phase": PHASE_OF[rl], "agent": agent, "role_file": None if agent == "director" else role(agent), "skill": sk,
-            "role_mechanism": "main-session" if agent == "director" else "subagent-type", "mechanism": mech,
+            "role_mechanism": "main-session" if agent == "director" else "subagent-type", "mechanism": mech, "skill_sha256": skill_hash(sk),
             "rules_applied": [{"rule": f"Rule {i} taken from the {sk} body, stated concretely",
                                "applied_to": "src/index.html#hero"} for i in range(n_rules)],
             "outputs_shaped": ["src/index.html#hero"], "date": "2026-12-11T10:00:00Z"}
@@ -105,12 +114,12 @@ def readiness():
     agents = [{"agent": r, "role_file": None if r == "design-director" else role(r), "model": "opus",
                "memory_file": f"library/agents/memory/{r}.md",
                "skills": [{"skill": sk, "source": "row-default", "mechanism": "skill-tool",
-                           "proof": {"loaded_as": sk if ":" in sk else f"{sk}:{sk}"}} for sk in sks]}
+                           "proof": {"loaded_as": sk, "sha256": skill_hash(sk)}} for sk in sks]}
               for r, sks in DEFAULTS.items()]
     agents[1]["skills"].append({"skill": "emil-design-eng", "source": "phase", "mechanism": "skill-tool",
-                                "proof": {"loaded_as": "emil-design-eng:emil-design-eng"}})
+                                "proof": {"loaded_as": "emil-design-eng:emil-design-eng", "sha256": skill_hash("emil-design-eng")}})
     agents[1]["skills"].append({"skill": "visual-qa", "source": "phase", "mechanism": "skill-tool",
-                                "proof": {"loaded_as": "visual-qa"}})
+                                "proof": {"loaded_as": "visual-qa", "sha256": skill_hash("visual-qa")}})
     pk = ["vite", "react", "react-dom", "typescript", "gsap", "@gsap/react", "lenis", "three", "@react-three/fiber",
           "@react-three/drei"]
     tools = [{"name": n, "command": f"{n} --version", "result": "ok 1.0", "ok": True} for n in ("node", "npm", "browser")]
@@ -139,6 +148,8 @@ def record(phase, agent, sk=None, cat=None):
                   "rules_applied": [{"rule": f"Rule {i} taken from the {sk} body, stated concretely",
                                      "applied_to": "src/index.html#hero"} for i in range(3)],
                   "outputs_shaped": ["src/index.html#hero"]})
+    if sk == "cinematic-copy-handoff":
+        r["outputs_shaped"] = [STORY]
     return r
 
 
@@ -217,6 +228,11 @@ def base_files():
             "## 2026-12-11 09:40 - chat\n\n> Ready, go ahead.\n\n"
             "## 2026-12-11 11:00 - chat\n\n> Approved, build it.\n",
         RD: readiness(), IFD: INTERFACE,
+        STORY: json.load(open(os.path.join(HERE, "story-fixture.json"), encoding="utf-8")),
+        ".olympus/08-story-review.json": {"scope": "rendered-only", "first_impression": "Service guide",
+            "understood_offer": "An illustrated selector", "understood_connection": "The guide chooses a field",
+            "next_step": "Try fitting", "evidence": "Fitting opens size", "verdict": "pass",
+            "observations": {"selector": "Fitting revealed the size input"}},
         CC: {"schema": "convenium.critic-comparison/1", "comparisons": [{
             "phases": ["build", "qa"], "critic": "independent-critic", "references": ["visapanda-hero-preview", "ref-a"],
             "build_screenshots": [".olympus/11-impact/home--1440.png"],
@@ -254,6 +270,7 @@ def base_files():
                                               "approved_by": "owner", "at": "2026-12-11T12:00:00Z"}},
         ".olympus/skills-applied.json": {"schema": "convenium.skills-applied/1", "run": "selftest", "records": [
             record("reference-study", "visual-analyst", "reference-deconstruction", "01-design-direction"),
+            record("story", "director", "cinematic-copy-handoff", "05-content-copy"),
             record("build-plan", "director", "impeccable", "01-design-direction"),
             record("build", "design-engineer", "emil-design-eng", "01-design-direction"),
             record("qa", "design-engineer", "visual-qa", "08-qa-review"),
@@ -288,6 +305,17 @@ def rec(files, pid):
 
 
 # (name, mode, mutate(plan, files), expected exit, substring expected in the output when failing)
+def writing_case(p, f, stale=False):
+    output = ".olympus/01-copy.json"
+    path = skill("05-content-copy", "cinematic-copy-handoff")
+    p["copy_handoff"] = {"skill_path": path, "output": output}
+    ph(p, "brand-dna")["outputs"].append(output)
+    ph(p, "story")["inputs"].append(output)
+    f[output] = {"skill_sha256": "0"*64 if stale else sha(path), "buyer_intent": "Book fitting",
+                 "query_evidence": "Sample fixture query", "claim_source": "Workshop brief",
+                 "review_status": "Draft", "copy": {"en": "Choose a fitting time"}}
+
+
 def collaborative(plan, files=None, paid_stop=None, unattended=False):
     """Insert owner checkpoints and paid generation batches, as in a collaborative run (convenium-az)."""
     def owner(pid, out, stop):
@@ -295,7 +323,7 @@ def collaborative(plan, files=None, paid_stop=None, unattended=False):
                 "parallel": False, "owner_checkpoint": True}
     def gen(pid, out, sk, cat):
         return {"id": pid, "agent": "asset-producer", "role_file": role("asset-producer"), "skill": sk,
-                "skill_path": skill(cat, sk), "inputs": [".olympus/05-asset-manifest.md", OW], "outputs": [out],
+                "skill_path": skill(cat, sk), "inputs": [".olympus/05-asset-manifest.md", OW, STORY], "outputs": [out],
                 "stop": paid_stop or "quote shown and the owner's yes recorded for this batch; files in the manifest",
                 "parallel": False, "paid_batch": True}
     ph_ = plan["phases"]
@@ -352,6 +380,16 @@ def find_drec(f, agent, sk):
 
 
 GATE_R_CASES = [
+    ("Gate R: name alone is not evidence", "project",
+     lambda p,f: ragent(f,"design-director")["skills"][1]["proof"].pop("sha256"), 1, "body hash"),
+    ("Gate R: wrong skill with similar name", "project",
+     lambda p,f: ragent(f,"design-director")["skills"][1]["proof"].update(loaded_as="impeccable-fake"), 1, "loaded_as"),
+    ("Gate R: stale default body", "project",
+     lambda p,f: find_drec(f,"design-engineer","gsap-core").update(skill_sha256="0"*64), 1, "body hash"),
+    ("Gate R: default applied to missing output", "project",
+     lambda p,f: find_drec(f,"design-engineer","gsap-core").update(outputs_shaped=["missing.css"]), 1, "real output"),
+    ("Gate R: repeated rule", "project",
+     lambda p,f: find_drec(f,"design-engineer","gsap-core").update(rules_applied=[{"rule":"Repeated rule in every slot", "applied_to":"a"}]*3), 1, "distinct rules"),
     ("Gate R: build ran without a readiness record", "project", lambda p, f: f.pop(RD), 1,
      "no .olympus/03-readiness.json"),
     ("Gate R: readiness dated after the build", "project",
@@ -445,6 +483,30 @@ GATE_R_CASES = [
 
 
 CASES = [
+    ("plan: requested skill never scheduled", "plan",
+     lambda p,f: p.update(requested_skills=["taste-skill"]), 1, "has no role default"),
+    ("preflight: Codex bundled body", "preflight",
+     lambda p,f: ragent(f,"design-director")["skills"][1].update(mechanism="codex-file"), 0, "PASS"),
+    ("preflight: external plugin masquerading as bundled", "preflight",
+     lambda p,f: ragent(f,"design-director")["skills"][0].update(mechanism="codex-file"), 1, "no bundled body"),
+    ("story: unrelated output", "project", lambda p,f: rec(f,"story").update(outputs_shaped=["src/index.html"]), 1, "actual 02-story"),
+    ("preflight: stale project decisions", "preflight",
+     lambda p,f: p.update(brief_sha256="1"*64), 1, "stale project decisions"),
+    ("preflight: complete evidence", "preflight", lambda p,f: None, 0, "PASS  Build prerequisites"),
+    ("preflight: missing declared locale", "preflight", lambda p,f: p.update(locales=["az","en"]), 1, "locales must cover"),
+    ("preflight: hidden service", "preflight", lambda p,f: p.update(service_ids=["selector","video"]), 1, "service_ids must cover"),
+    ("story: no handoff phase", "plan", lambda p,f: p["phases"].remove(ph(p,"story")), 1, "schedule one director"),
+    ("story: inputs skipped", "plan", lambda p,f: ph(p,"build")["inputs"].remove(STORY), 1, "needs .olympus/02-story"),
+    ("story: missing", "project", lambda p,f: f.pop(STORY), 1, "story evidence missing"),
+    ("story: scenery only", "project", lambda p,f: f[STORY]["services"][0].update(proof_type="background"), 1, "scenery alone"),
+    ("story: writer handoff", "project", writing_case, 0, None),
+    ("story: stale writing skill", "project", lambda p,f: writing_case(p,f,True), 1, "writing skill body hash"),
+    ("story: unrelated change", "project", lambda p,f: f[STORY]["beats"][0].update(leads_to="Who?"), 1, "question does not follow"),
+    ("story: empty outcome", "project", lambda p,f: f[STORY]["services"][0].update(result="TODO"), 1, "missing result"),
+    ("story: repeat", "project", lambda p,f: f[STORY]["services"].append(f[STORY]["services"][0]), 1, "distinct observable"),
+    ("story: missing locale", "project", lambda p,f: f[STORY]["locales"].append("az"), 1, "missing az"),
+    ("story: no review", "project", lambda p,f: f.pop(".olympus/08-story-review.json"), 1, "story evidence missing"),
+    ("story: comprehension failed", "project", lambda p,f: f[".olympus/08-story-review.json"].update(verdict="fail"), 1, "comprehension unresolved"),
     ("plan: collaborative run with owner checkpoints and quoted paid batches passes", "plan",
      lambda p, f: collaborative(p), 0, None),
     ("plan: paid batch without a quote and the owner's yes", "plan",
@@ -663,6 +725,16 @@ def run_case(mode, mutate):
     try:
         write(tmp, files, plan)
         target = ["--plan", os.path.join(tmp, ".olympus", "00-run-plan.md")] if mode == "plan" else ["--project", tmp]
+        if mode == "preflight":
+            sys.path.insert(0, os.path.dirname(VERIFY))
+            import verify
+            plan.setdefault("brief_sha256", verify.brief_id(tmp))
+            write(tmp, {}, plan)
+            target = ["--before-build", tmp]
+            rp = os.path.join(tmp, RD)
+            if os.path.isfile(rp):
+                import time
+                os.utime(rp, (time.time()+1,)*2)
         env = dict(os.environ, VERIFY_PLUGIN_ROOTS=os.path.join(tmp, "_plugins"))
         r = subprocess.run([sys.executable, VERIFY] + target, capture_output=True, text=True, encoding="utf-8",
                            errors="replace", env=env)
@@ -723,6 +795,9 @@ def main(argv):
             for b in found:
                 print("        FAIL  " + b)
     wts = [("work types: the real classification table is valid", lambda w: None, None),
+           ("work types: a new library generation drops the writing default",
+            lambda w: w["requests"][0]["default_skills"]["design-director"].remove("cinematic-copy-handoff"),
+            "required route missing"),
            ("work types: a row names a skill that is not in the registry",
             lambda w: w["requests"][0]["skills"].append("no-such-skill"), "skill no-such-skill"),
            ("work types: a new site routed to the abridged trail",

@@ -264,6 +264,8 @@ Greenfield work has an entry: with no existing page the run starts at the questi
 
 ## Activation protocol — plan first, agents on demand, one skill each
 
+Record explicitly requested skills in `requested_skills` and check `verify.py --routes <project>` before claiming coverage. A library entry, a selected route, a loaded body and a demonstrated change are four separate facts. Only report application with concrete rules and existing affected outputs. For Codex full reads of bundled skills use `codex-file` with the actual SHA256. A host-only plugin requires a genuine host load. Run `verify.py --before-build <project>` even when no automatic hook is active. For cinematic projects validate the story before concepts and require the separate rendered comprehension result at finish. See `library/gates/readiness/README.md`.
+
 The system is lazy by construction, and this is the order that keeps it so. It is enforced by
 a file and a check, not by prose:
 

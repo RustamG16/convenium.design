@@ -37,6 +37,8 @@ Full map of every skill: `library/registry/SKILL-MAP.md`. Defaults per work type
 
 ## Change log
 
+- 2026-12-16 The cinematic route now includes scroll storytelling and consumes the director's visitor story. The build preflight checks both planned scope and bundled skill versions.
+
 - 2026-12-11: skills-applied records, reference first, Gates E and G (incident VisaPanda).
 - 2026-12-11: default stack and default skills per work-types row; cinematic starter.
 - 2026-12-12: Gate R readiness before every build, identity block, interface direction from the house style, critic before every preview, readiness hook; this memory file created.

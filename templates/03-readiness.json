@@ -32,7 +32,17 @@
               "kind": "plugin",
               "mechanism": "skill-tool",
               "proof": {
-                "loaded_as": "impeccable:impeccable"
+                "loaded_as": "impeccable:impeccable",
+                "sha256": "<SHA256 of the actual loaded body>"
+              }
+            },
+            {
+              "skill": "cinematic-copy-handoff",
+              "source": "row-default",
+              "kind": "library",
+              "mechanism": "codex-file",
+              "proof": {
+                "sha256": "<SHA256 of the actual loaded body>"
               }
             }
           ]
@@ -60,7 +70,8 @@
               "kind": "plugin",
               "mechanism": "skill-tool",
               "proof": {
-                "loaded_as": "emil-design-eng:emil-design-eng"
+                "loaded_as": "emil-design-eng:emil-design-eng",
+                "sha256": "<SHA256 of the actual loaded body>"
               }
             },
             {
@@ -69,7 +80,8 @@
               "kind": "plugin",
               "mechanism": "skill-tool",
               "proof": {
-                "loaded_as": "impeccable:impeccable"
+                "loaded_as": "impeccable:impeccable",
+                "sha256": "<SHA256 of the actual loaded body>"
               }
             },
             {
@@ -78,7 +90,8 @@
               "kind": "plugin",
               "mechanism": "skill-tool",
               "proof": {
-                "loaded_as": "gsap-core:gsap-core"
+                "loaded_as": "gsap-core:gsap-core",
+                "sha256": "<SHA256 of the actual loaded body>"
               }
             },
             {
@@ -87,7 +100,8 @@
               "kind": "plugin",
               "mechanism": "skill-tool",
               "proof": {
-                "loaded_as": "gsap-scrolltrigger:gsap-scrolltrigger"
+                "loaded_as": "gsap-scrolltrigger:gsap-scrolltrigger",
+                "sha256": "<SHA256 of the actual loaded body>"
               }
             },
             {
@@ -96,7 +110,8 @@
               "kind": "plugin",
               "mechanism": "skill-tool",
               "proof": {
-                "loaded_as": "gsap-timeline:gsap-timeline"
+                "loaded_as": "gsap-timeline:gsap-timeline",
+                "sha256": "<SHA256 of the actual loaded body>"
               }
             },
             {
@@ -105,7 +120,8 @@
               "kind": "plugin",
               "mechanism": "skill-tool",
               "proof": {
-                "loaded_as": "gsap-react:gsap-react"
+                "loaded_as": "gsap-react:gsap-react",
+                "sha256": "<SHA256 of the actual loaded body>"
               }
             },
             {
@@ -114,7 +130,8 @@
               "kind": "plugin",
               "mechanism": "skill-tool",
               "proof": {
-                "loaded_as": "gsap-performance:gsap-performance"
+                "loaded_as": "gsap-performance:gsap-performance",
+                "sha256": "<SHA256 of the actual loaded body>"
               }
             },
             {
@@ -124,6 +141,15 @@
               "mechanism": "skill-tool",
               "proof": {
                 "loaded_as": "three-guide:three-guide"
+              }
+            },
+            {
+              "skill": "cinematic-scroll-storytelling",
+              "source": "row-default",
+              "kind": "library",
+              "mechanism": "codex-file",
+              "proof": {
+                "sha256": "<SHA256 of the actual loaded body>"
               }
             }
           ]

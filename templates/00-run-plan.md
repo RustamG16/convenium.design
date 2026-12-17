@@ -39,6 +39,11 @@ work type, trail, ship, role files and skills to put in the rows below.
     {"slug": "<slug>", "name": "<name>", "url": "<live url>", "local_path": "<folder or null>", "owner_own": true}
   ],
   "three_d_planned": true,
+  "work_type_row": "cinematic-site",
+  "requested_skills": [],
+  "brief_sha256": "<verify.py --brief-id after reconciling owner words and project decisions>",
+  "locales": ["en"],
+  "service_ids": ["<service id>"],
   "deliverables": [
     {"name": "concept site", "route": "/"},
     {"name": "offer", "route": "/offer/"}
@@ -79,10 +84,20 @@ work type, trail, ship, role files and skills to put in the rows below.
       "parallel": false
     },
     {
+      "id": "story",
+      "agent": "director",
+      "skill": "cinematic-copy-handoff",
+      "skill_path": "<convenium_design>/library/skills/05-content-copy/cinematic-copy-handoff/SKILL.md",
+      "inputs": [".olympus/00-owner-words.md", ".olympus/01-reference-study.md"],
+      "outputs": [".olympus/02-story.json"],
+      "stop": "Verify visitor questions, proof, locale copy and the next step before concepts",
+      "parallel": false
+    },
+    {
       "id": "visual-direction",
       "agent": "director",
       "skill": null,
-      "inputs": [".olympus/00-owner-words.md", ".olympus/01-reference-study.md"],
+      "inputs": [".olympus/00-owner-words.md", ".olympus/01-reference-study.md", ".olympus/02-story.json"],
       "outputs": [".olympus/04-visual-direction.json", ".olympus/direction/"],
       "stop": "Gate E: rendered boards approved by the owner (quote in 00-owner-words.md), or in an unattended run passed by the comparison against the reference",
       "parallel": false
@@ -103,6 +118,8 @@ work type, trail, ship, role files and skills to put in the rows below.
 ```
 
 ## Notes
+
+- Adapt work_type_row, locales, service_ids and requested_skills to the actual brief. Cinematic concepts, visual direction, asset production, build planning, readiness, engineering and QA take `.olympus/02-story.json` as input. Use a URL-only reviewer before recording `.olympus/08-story-review.json`. Keep the separate reference comparison outside that blind review.
 
 - `loadout` is the default from `AGENTS.md` § Default loadout. Keep what the brief uses, delete the rest, and give
   each kept skill its own phase row below: the loadout names defaults, it opens nothing. At most three subagents —

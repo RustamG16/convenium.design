@@ -220,6 +220,10 @@ MANUAL_CLAUDE_SKILLS = {
     "prototype",                    # multiple UI variants behind a picker
     "pick-ui-library",              # choose the right frontend library
     "garden-web-design-engineer",   # polished HTML/CSS/JS artifacts
+    "grill-me",                     # user-invoked requirements interview
+    "grill-with-docs",              # user-invoked interview with domain records
+    "grilling",                     # shared interview used by both wrappers
+    "domain-modeling",              # glossary and ADR workflow for grill-with-docs
 }
 
 

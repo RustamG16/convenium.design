@@ -46,10 +46,12 @@ DNA, which decides what this run makes — and explicitly ask for Gate A approva
 
 ### 0. Initialize
 
-**Install the readiness hook first:** `python <Convenium.Design>/library/tools/init_project.py <project>`. It merges a
+For Codex, run `python library/tools/init_project.py <project> --codex` from Convenium.Design and review the project hook in Codex. It checks patch edits in the attached project. Shell writes and other hosts require the explicit preflight below.
+
+**Claude Code setup:** `python <Convenium.Design>/library/tools/init_project.py <project>`. It merges a
 PreToolUse hook into `<project>/.claude/settings.json` (other keys kept) that blocks a build subagent or a write under
 `preview*/`, `app/` or `src/` until `.olympus/03-readiness.json` is complete and newer than the run plan
-(`library/gates/readiness/README.md` § The hook). It holds in a fresh chat that only names the task.
+(`library/gates/readiness/README.md` § The hook). Confirm that the host actually loaded it.
 
 **Say who you are** (the identity block, `AGENTS.md` § Identity) and read your memory file
 `library/agents/memory/design-director.md`; every agent you start does the same as its first output.
@@ -121,6 +123,10 @@ The analyst delivers the evidence (observed vs inferred, per route and width); t
 
 Resolve the direction block in `00-brief.md` from `.olympus/brand-dna.json` (doctrine match, taste, voice, constraints), the intake answers and the supplied references. If taste is still unresolved, have the strategist run `$convenium-design-taste-interview` or `$convenium-design-style-picker` now; the result goes into `brand-dna.json → taste`. Then show the interpreted problem, audience, constraints, success signal, missing assets, and the frozen direction. Wait for approval or corrections.
 
+### 1.5 Cinematic story
+
+After Gate A and before concepts, follow `library/skills/05-content-copy/cinematic-copy-handoff/SKILL.md`. Record the audience, promise, ordered visitor questions, localized copy and service demonstrations. Check `verify.py --story <project>`. New requests revise only conflicting decisions. Reconcile the current offer, preserved choices, rejected ideas with reasons and open tasks in the project decision log. Compare it with the owner words before each handoff. After reconciling, store the output of `verify.py --brief-id <project>` as `brief_sha256` in the cinematic plan. Never refresh a stale fingerprint without resolving changes. Keep this project record out of blind reviews.
+
 ### 2. Create the direction
 
 Use `$concept-studio` to produce **one** direction — the one the brief's direction block
@@ -176,6 +182,8 @@ Nothing in `DESIGN.md` may read "TBD" when implementation starts.
 Ask for approval of expensive, external, or irreversible generation. Paid or metered generation needs Gate S: `library/gates/assets/README.md`. Asset production starts only after it.
 
 ### Gate R — readiness, before every build
+
+Use `verify.py --routes <project>` to display planned roles and outputs. A selection is never reported as usage. After preparing the evidence below, require `verify.py --before-build <project>` to pass before implementation. Missing external tools stay unresolved. The cinematic finish check requires the unbriefed response via `verify.py --story <project> --finish`.
 
 Before the first build and before every later build (previews included): write `.olympus/03-readiness.json` and
 **print the readiness table to the owner**, headed by each agent's identity block: agents, role files, model, memory

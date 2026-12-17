@@ -18,11 +18,14 @@
    ],
    "skills": [
     "product-marketing",
+    "cinematic-copy-handoff",
     "reference-deconstruction",
     "concept-studio",
     "asset-director",
     "impeccable",
     "mobile-web-app",
+    "cinematic-scroll-storytelling",
+    "scroll-scrubbed-visual-sequence",
     "cinematic-gsap-lenis-motion-system",
     "webgl-experience",
     "threejs-build",
@@ -56,12 +59,14 @@
    "default_skills": {
     "design-director": [
      "frontend-design:frontend-design",
-     "impeccable"
+     "impeccable",
+     "cinematic-copy-handoff"
     ],
     "design-engineer": [
      "frontend-design:frontend-design",
      "emil-design-eng",
      "impeccable",
+     "cinematic-scroll-storytelling",
      "gsap-core",
      "gsap-scrolltrigger",
      "gsap-timeline",

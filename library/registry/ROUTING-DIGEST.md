@@ -1,7 +1,7 @@
 # Routing digest
 
 One line per pipeline-active skill. Route from this table, then follow the two-stage skill-loading rule in `AGENTS.md`.
-Unrouted skills (57) are in `UNROUTED.md` — capabilities, invoked explicitly, not part of the pipeline.
+Unrouted skills (60) are in `UNROUTED.md` — capabilities, invoked explicitly, not part of the pipeline.
 
 **default** marks the default loadout (`AGENTS.md` § Default loadout).
 
@@ -17,6 +17,7 @@ Unrouted skills (57) are in `UNROUTED.md` — capabilities, invoked explicitly, 
 | `ux-evidence-audit` | diagnose | Diagnoses source, browser, responsive, accessibility, and content evidence. |
 | `apple-design` | direct | Applies Apple-inspired purpose, agency, familiarity, simplicity, typography, material restraint, and fluid … |
 | `award-rubric` | direct | Independently critique and score the single frozen website direction against an approved brief using design… |
+| `cinematic-copy-handoff` | direct | Define visitor questions, offer and service demonstrations before art direction |
 | `concept-studio` | direct | Produce the one website redesign direction the approved brief specifies — in full: layout, typography, medi… |
 | `convenium-design-style-picker` | direct | Path B of the taste-profile system |
 | `convenium-design-taste-interview` | direct | Path A of the taste-profile system |
@@ -36,6 +37,7 @@ Unrouted skills (57) are in `UNROUTED.md` — capabilities, invoked explicitly, 
 | `better-colors` **default** | build | Build and check a colour system: palettes, tokens, contrast. |
 | `better-typography` **default** | build | Set and review type: scale, spacing, wrapping, features. |
 | `cinematic-gsap-lenis-motion-system` **default** | build | Create premium cinematic web motion with GSAP, ScrollTrigger and Lenis smooth scroll |
+| `cinematic-scroll-storytelling` | build | Create cinematic scroll-driven landing pages with Lenis smooth scrolling, GSAP ScrollTrigger, scroll-linked… |
 | `copywriting` | build | Write the interface's copy against the approved direction and primary action - headline, subheads, body, CT… |
 | `emil-design-eng` **default** | build | Polishes component feel, interaction feedback, animation decisions, easing, performance, and invisible inte… |
 | `gsap-frameworks` **default** | build | Scopes Vue, Nuxt, Svelte, and SvelteKit animation lifecycle. |

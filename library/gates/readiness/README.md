@@ -9,6 +9,16 @@ Gate R sits before the first build phase and before every later build phase (any
 included). No build starts until the director has written `.olympus/03-readiness.json`
 (`library/schemas/readiness.schema.json`, template `templates/03-readiness.json`) and shown the readiness table.
 
+## Cross-host preflight
+
+Use `verify.py --routes <project>` after planning. Mark named skills in the plan's `requested_skills` list. Adding a skill to the catalog makes it discoverable. Put it in an applicable phase or a role default to select it. Document its output in the skill map, regenerate with `project.py all` and run the library checks. Do not auto-load the whole catalog.
+
+Every bundled skill needs the SHA256 of the file actually read, even when the host loads it by name. Use `proof.sha256` for readiness and `skill_sha256` for the application record. Codex can read a full bundled body by path with mechanism `codex-file`. A name or digest alone cannot establish application. Record three distinct rules and the corresponding real outputs. External plugins require the exact returned name. Report unavailable plugins as missing.
+
+Run `verify.py --before-build <project>` before editing a site, including shell-driven edits. Codex installation uses `init_project.py <project> --codex`. Review the hook in Codex, open the target project as the workspace and confirm it is trusted. The project hook intercepts apply_patch under preview*, src and app. It does not intercept arbitrary scripts, other workspaces or spending. Gate S remains separate.
+
+For cinematic projects use `verify.py --story <project>` before concepts. The fixture at `library/gates/olympus/story-fixture.json` illustrates the fields. Declare plan locales and service_ids to prevent silent omissions. Use proof_type interaction, comparison, artifact, walkthrough or excerpt for each demonstration. A cross-library copy_handoff declares skill_path and a project-relative JSON output. Schedule that output before the story and pass it into the story phase. It contains skill_sha256 of the loaded writer skill, buyer_intent, query_evidence, claim_source, review_status and a copy object with one draft per locale. Keep assumptions and pending reviews explicit. Before finishing, record the independent URL-only response in `.olympus/08-story-review.json` with scope rendered-only, first_impression, understood_offer, understood_connection, next_step, evidence, observations keyed by service ID and verdict. Get the responses before mapping them to IDs. A failure stays open. Run `verify.py --story <project> --finish`. Never manufacture observations, approvals or historical skill use.
+
 ## What the director checks and records
 
 One entry in `checks` per build, or per group of builds with no owner checkpoint between them:

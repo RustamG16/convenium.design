@@ -1,5 +1,18 @@
 [
   {
+    "id": "cinematic-copy-handoff",
+    "name": "Cinematic Copy Handoff",
+    "phase": "direct",
+    "group": "Content",
+    "defaultOn": false,
+    "description": "Define visitor questions, offer and service demonstrations before art direction. Carry localized copy and cues through to the rendered review.",
+    "runtimePrompt": "Before visual concepts, connect each question to visible proof and a next step in 02-story.json. Carry these same beats through build and review.",
+    "category": "05-content-copy",
+    "hosts": ["claude", "codex", "studio"],
+    "status": "active",
+    "enabled": true
+  },
+  {
     "id": "threejs-build",
     "name": "Three.js Build",
     "phase": "build",
@@ -1595,11 +1608,11 @@
   {
     "id": "cinematic-scroll-storytelling",
     "name": "Cinematic Scroll Storytelling",
-    "phase": "unrouted",
+    "phase": "build",
     "group": "Motion",
     "defaultOn": false,
     "description": "Create cinematic scroll-driven landing pages with Lenis smooth scrolling, GSAP ScrollTrigger, scroll-linked progression, staggered text reveals, sticky card stacks, parallax backgrounds, scroll-scrubbed transitions, footer reveals, and immersive preloaders. Use when analyzing or building premium editorial scroll experiences, sticky project stacks, kinetic typography, or section-by-section storytelling.",
-    "runtimePrompt": "",
+    "runtimePrompt": "Map approved beats to reversible scroll states with visible cause and effect. Omit any motion that obscures a service or repeats a takeaway.",
     "category": "03-motion-3d",
     "hosts": [
       "claude",
@@ -1607,7 +1620,7 @@
       "studio"
     ],
     "status": "active",
-    "enabled": false
+    "enabled": true
   },
   {
     "id": "cinematic-gsap-lenis-motion-system",
@@ -1815,5 +1828,65 @@
     ],
     "status": "active",
     "enabled": true
+  },
+  {
+    "id": "grill-me",
+    "name": "grill-me",
+    "phase": "unrouted",
+    "group": "Engineering Workflow",
+    "defaultOn": false,
+    "description": "Start a user-invoked requirements interview without writing project documentation.",
+    "category": "09-engineering-workflow",
+    "hosts": [
+      "claude",
+      "codex"
+    ],
+    "status": "active",
+    "enabled": false
+  },
+  {
+    "id": "grilling",
+    "name": "grilling",
+    "phase": "unrouted",
+    "group": "Engineering Workflow",
+    "defaultOn": false,
+    "description": "Run a decision-tree interview in rounds, checking facts before asking for decisions.",
+    "category": "09-engineering-workflow",
+    "hosts": [
+      "claude",
+      "codex"
+    ],
+    "status": "active",
+    "enabled": false
+  },
+  {
+    "id": "grill-with-docs",
+    "name": "grill-with-docs",
+    "phase": "unrouted",
+    "group": "Engineering Workflow",
+    "defaultOn": false,
+    "description": "Start a user-invoked codebase interview with grilling and domain-modeling.",
+    "category": "09-engineering-workflow",
+    "hosts": [
+      "claude",
+      "codex"
+    ],
+    "status": "active",
+    "enabled": false
+  },
+  {
+    "id": "domain-modeling",
+    "name": "domain-modeling",
+    "phase": "unrouted",
+    "group": "Engineering Workflow",
+    "defaultOn": false,
+    "description": "Align terms with the codebase and record settled vocabulary and architectural decisions when writes are permitted.",
+    "category": "09-engineering-workflow",
+    "hosts": [
+      "claude",
+      "codex"
+    ],
+    "status": "active",
+    "enabled": false
   }
 ]

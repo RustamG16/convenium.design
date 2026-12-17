@@ -31,6 +31,7 @@ current decision needs them.
   `AGENTS.md` § Classify the request first.
 - **Reference first.** A named reference (or any new brand/site/page/redesign) gets a reference study, starting from
   `library/references/`, before any stack or design decision. `AGENTS.md` § Reference first.
+- **Selection and use are separate.** `verify.py --routes <project>` lists the plan. Cinematic work needs a checked visitor story before concepts. Require `verify.py --before-build <project>` before code and a rendered comprehension check before finish. See `START-HERE.md` steps 1.5 and Gate R.
 - **Skills and roles are evidenced.** Each phase starts its agent from the role file and loads its skill through the
   host mechanism or pasted in; `.olympus/skills-applied.json` records it. `AGENTS.md` § Activation protocol.
 - **One direction, decided at intake.** Alternatives only on request.
