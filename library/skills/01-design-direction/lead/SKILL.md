@@ -22,6 +22,7 @@ Paths are relative to the Convenium.Design folder: `${CLAUDE_PLUGIN_ROOT}` when 
 - Project state lives in `<project>/.olympus/`, never in this repository: `CLAUDE.md` § State.
 - Models: planner `opus`, builder `sonnet`, reader `haiku`; a build never starts in the session that wrote the plan: `AGENTS.md` § The model rule.
 - Never invent analytics, research, asset rights or browser checks; no secrets in the repository: `CLAUDE.md` § Always.
+- Explaining to the owner (a choice, a result, a plan): explain it visually, as a table, a diagram or a rendered picture, with an analogy. Not for every short reply (owner, 17 Dec 2026).
 
 ## Default workflow
 
