@@ -1,6 +1,6 @@
 ---
 name: cinematic-gsap-lenis-motion-system
-description: Create premium cinematic web motion systems with GSAP, ScrollTrigger, and Lenis. Use for luxury editorial websites, creative studio portfolios, Awwwards-style interactions, smooth scroll reveals, staggered text, parallax, pinned sections, magnetic hover states, custom cursors, and mouse-reactive layered movement.
+description: "Use when a premium editorial motion system must be built with GSAP, ScrollTrigger and Lenis: reveals, parallax, pinned sections, cursors."
 license: MIT
 ---
 

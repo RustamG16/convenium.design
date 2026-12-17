@@ -1,6 +1,6 @@
 ---
 name: better-accessibility
-description: Reviews and fixes keyboard and focus behavior, ARIA, accessible names, forms, screen-reader announcements, motion and zoom in your project against WCAG 2.2.
+description: "Use when keyboard and focus, ARIA, names, forms, announcements, motion and zoom must be reviewed and fixed against WCAG 2.2."
 license: MIT
 ---
 

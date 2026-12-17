@@ -1,6 +1,6 @@
 ---
 name: remotion-interactivity
-description: Structure Remotion markup for interactivity
+description: "Use when Remotion markup must be structured for interactivity."
 version: 4.0.506
 ---
 

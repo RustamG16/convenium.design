@@ -1,6 +1,6 @@
 ---
 name: static-site-apache-deploy
-description: Deploy a static site (Next.js `output export`, Astro, Vite, plain HTML) to Apache shared hosting such as GoDaddy/cPanel — security audit, root-served build, a .htaccess with redirects, headers, CSP, caching and compression, a GitHub Actions rsync-over-SSH pipeline, and an email-safe DNS cutover with AutoSSL. Use for "deploy to cPanel", "GoDaddy hosting", "write the .htaccess", "security headers on Apache", "move off GitHub Pages", "DNS cutover without breaking email".
+description: "Use when a static site must be deployed to Apache shared hosting such as cPanel: security audit, .htaccess, headers, caching, deploy workflow."
 ---
 
 # Static site → Apache (cPanel) deploy

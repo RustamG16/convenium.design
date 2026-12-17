@@ -1,6 +1,6 @@
 ---
 name: ethical-gamification-systems
-description: Design ethical gamification for Convenium.Design Studio and similar creative-work products. Use when defining missions, progression, rewards, mastery, collections, playbooks, creative milestones, token or credit spending, status signals, or retention loops, especially when safeguards are needed against coercion, dark patterns, excessive spend, misleading achievement claims, or accidental complexity.
+description: "Use when missions, progression, rewards, streaks or retention loops must be designed with safeguards against manipulation."
 ---
 
 # Ethical Gamification Systems

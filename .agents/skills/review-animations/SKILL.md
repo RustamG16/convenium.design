@@ -1,6 +1,6 @@
 ---
 name: review-animations
-description: Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy. Default to flagging; approval is earned.
+description: "Use when animation and motion code must be reviewed against a high craft bar; flags by default, approval is earned."
 disable-model-invocation: true
 ---
 

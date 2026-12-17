@@ -1,6 +1,6 @@
 ---
 name: webgl-experience
-description: Decide whether an approved website concept genuinely benefits from WebGL and specify a bounded Three.js experience with performance, lifecycle, accessibility, mobile, loading, and static fallbacks. Use only for selected concepts with a concrete 3D communication purpose.
+description: "Use when an approved concept may need WebGL: decides whether 3D earns its place and specifies a bounded Three.js experience with fallbacks."
 ---
 
 # WebGL Experience

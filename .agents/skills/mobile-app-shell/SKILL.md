@@ -1,6 +1,6 @@
 ---
 name: mobile-app-shell
-description: Rebuild a site's phone experience when mobile pages are too long, unoptimized or below current standards. Owns per-page screen budgets, the 2026 standards floor (fluid type, container queries, svh/dvh, touch targets, INP), phone-sized scroll-scrub runways and frame sets, a thumb-zone tab bar, safe areas on all four sides, cheap phone motion, and the verification rules that catch what emulated tests miss. Use when asked to rebuild or optimize a site's mobile resolution, when a site must work as the primary phone experience (360–430 px wide), when scroll-driven video is soft or stutters on phones, or before sharing a concept most visitors will open on a phone.
+description: "Use when an already built site's phone experience must be rebuilt: screen budgets, touch targets, phone scroll-scrub, tab bar, safe areas."
 ---
 
 # Mobile app shell

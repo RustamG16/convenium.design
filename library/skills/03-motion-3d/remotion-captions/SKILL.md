@@ -1,6 +1,6 @@
 ---
 name: remotion-captions
-description: Transcribing, displaying and animating captions
+description: "Use when captions must be transcribed, displayed or animated in a Remotion video."
 version: 4.0.506
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: remotion-studio
-description: Preview a Remotion video
+description: "Use when a Remotion video must be previewed in Remotion Studio."
 version: 4.0.506
 ---
 

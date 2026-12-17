@@ -1,6 +1,6 @@
 ---
 name: remotion-saas
-description: Build an app with Remotion
+description: "Use when an app must be built on top of Remotion."
 version: 4.0.506
 ---
 

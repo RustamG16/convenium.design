@@ -1,6 +1,6 @@
 ---
 name: taste-skill
-description: Anti-slop frontend skill (tasteskill 2.5.1). Builds professional company websites with plain copy, one system, one section per screen, real photographs and product UI, and a dealt hero entrance plus one or two moments. Use when building, redesigning, restyling, polishing or reviewing a landing page or company, product, shop, SaaS or game site, or when a page looks generic or AI-made.
+description: "Use when a company, product, shop or SaaS site must avoid a generic AI look: plain copy, one system, one section per screen, real photos."
 ---
 
 # tasteskill 2.5

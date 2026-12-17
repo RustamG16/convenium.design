@@ -1,6 +1,6 @@
 ---
 name: remotion-create
-description: Create a new Remotion video
+description: "Use when a new Remotion video project must be created."
 version: 4.0.506
 ---
 

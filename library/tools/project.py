@@ -202,58 +202,80 @@ def codex_agent(name):
 
 
 # ------------------------------------------------- Claude projection policy
-# Claude Code loads EVERY .claude/skills/*/SKILL.md frontmatter into the system
-# prompt on EVERY turn. Projecting the whole library cost ~7,310 tok/turn, of
-# which ~5,208 was unrouted capability skills no pipeline phase ever routes to.
-#
-# Policy: project the pipeline-routed skills, plus the short allowlist below of
-# capabilities that are genuinely invoked by hand. Everything else stays in
-# library/skills/ and is reached the way AGENTS.md already prescribes — route
-# from registry/ROUTING-DIGEST.md or registry/UNROUTED.md, then load one body.
-# Nothing is deleted from the library; only the host projection is narrowed.
-#
-# To re-project a dropped skill, add its id here and rerun:
-#   python library/tools/project.py claude
-MANUAL_CLAUDE_SKILLS = {
-    "image",                        # generic image generation
-    "animate",                      # build motion from scratch
-    "prototype",                    # multiple UI variants behind a picker
-    "pick-ui-library",              # choose the right frontend library
-    "garden-web-design-engineer",   # polished HTML/CSS/JS artifacts
-    "grill-me",                     # user-invoked requirements interview
-    "grill-with-docs",              # user-invoked interview with domain records
-    "grilling",                     # shared interview used by both wrappers
-    "domain-modeling",              # glossary and ADR workflow for grill-with-docs
+# Claude Code loads every SKILL.md description of an enabled plugin into every turn.
+# Lean workflow, Phase 1 (17 Dec 2026): two Claude plugins from one library.
+#   core      (.claude/skills, .claude/agents)      the default, at most 25 skills, one skill per job
+#   extended  (extended/skills, extended/agents)    installed only when needed
+# Skills that are also installed on the owner's machine as their own plugins are projected to neither:
+# that plugin is their one source (PLUGIN_SOURCED). They stay in library/ for the Codex host.
+CORE_SKILLS = {
+    "olympus-design-director",          # orchestration
+    "reference-deconstruction",         # reference study
+    "ux-evidence-audit",                # audit of an existing page
+    "cinematic-copy-handoff",           # visitor story
+    "concept-studio",                   # the one direction
+    "asset-director",                   # asset manifest
+    "higgsfield-generate",              # assets: the one Higgsfield skill
+    "scroll-scrubbed-visual-sequence",  # scroll film on the page
+    "blender-scroll-scenes",            # film scenes
+    "mobile-web-app",                   # phone first
+    "visual-qa",                        # browser QA
 }
+CORE_SKILL_LIMIT = 25
+PLUGIN_SOURCED = {
+    "gsap-core", "gsap-frameworks", "gsap-performance", "gsap-plugins", "gsap-react",
+    "gsap-scrolltrigger", "gsap-timeline", "gsap-utils", "impeccable", "emil-design-eng",
+    "grill-me", "grilling", "grill-with-docs", "domain-modeling",
+} | {r["id"] for r in REG if r["id"].startswith("superpowers-")}
+# planner, builder, reviewer. site-critic is a verbatim Claude agent file (library/agents/verbatim/).
+CORE_AGENTS = {"design-director", "design-engineer"}
+VERBATIM_AGENTS_DIR = os.path.join(AGENTS_DIR, "verbatim")
+CORE_VERBATIM_AGENTS = {"site-critic"}
+EXTENDED_ROOT = os.path.join(ROOT, "extended")
 
 
-def project_to_claude(r):
-    """True when this registry record belongs in .claude/skills."""
-    if "claude" not in r["hosts"] or r["status"] == "stub":
-        return False
-    if r.get("phase") != "unrouted":
-        return True                      # pipeline-routed: always projected
-    return r["id"] in MANUAL_CLAUDE_SKILLS
+def claude_tier(r):
+    """'core', 'extended' or None (not projected to Claude)."""
+    if "claude" not in r["hosts"] or r["status"] == "stub" or r["id"] in PLUGIN_SOURCED:
+        return None
+    return "core" if r["id"] in CORE_SKILLS else "extended"
+
+
+def verbatim_agents():
+    if not os.path.isdir(VERBATIM_AGENTS_DIR):
+        return {}
+    return {f[:-3]: open(os.path.join(VERBATIM_AGENTS_DIR, f), encoding="utf-8").read()
+            for f in sorted(os.listdir(VERBATIM_AGENTS_DIR)) if f.endswith(".md")}
 
 
 # ---------------------------------------------------------------- targets
 def build_claude(dry):
     ok = True
-    ps = Plan(os.path.join(ROOT, ".claude", "skills"),
-              "library/skills (routed + MANUAL_CLAUDE_SKILLS; see project_to_claude)",
-              "python library/tools/project.py claude")
-    for r in REG:
-        if not project_to_claude(r):
-            continue
-        for rel, c in copy_skill_body(r["id"]).items():
-            ps.add(f"{r['id']}/{rel}", c)
-    ok &= ps.apply(lambda rel: True, dry)
+    core = [r for r in REG if claude_tier(r) == "core"]
+    if len(core) > CORE_SKILL_LIMIT:
+        print(f"  HALT: core plugin has {len(core)} skills (limit {CORE_SKILL_LIMIT})")
+        return False
+    vb = verbatim_agents()
+    for tier, root in (("core", os.path.join(ROOT, ".claude")), ("extended", EXTENDED_ROOT)):
+        ps = Plan(os.path.join(root, "skills"),
+                  f"library/skills ({tier} tier; see claude_tier in project.py)",
+                  "python library/tools/project.py claude")
+        for r in REG:
+            if claude_tier(r) != tier:
+                continue
+            for rel, c in copy_skill_body(r["id"]).items():
+                ps.add(f"{r['id']}/{rel}", c)
+        ok &= ps.apply(lambda rel: True, dry)
 
-    pa = Plan(os.path.join(ROOT, ".claude", "agents"),
-              "library/agents", "python library/tools/project.py claude")
-    for name in AGENTS:
-        pa.add(f"{name}.md", claude_agent(name))
-    ok &= pa.apply(lambda rel: rel.endswith(".md"), dry)
+        pa = Plan(os.path.join(root, "agents"),
+                  f"library/agents ({tier} tier)", "python library/tools/project.py claude")
+        for name in AGENTS:
+            if (name in CORE_AGENTS) == (tier == "core"):
+                pa.add(f"{name}.md", claude_agent(name))
+        for name, txt in vb.items():
+            if (name in CORE_VERBATIM_AGENTS) == (tier == "core"):
+                pa.add(f"{name}.md", txt)
+        ok &= pa.apply(lambda rel: rel.endswith(".md"), dry)
     return ok
 
 
@@ -559,25 +581,45 @@ def build_plugin(dry):
     plugin = {
         "name": "convenium-design",
         "version": PLUGIN_VERSION,
-        "description": ("Gated design agency: a Brand DNA strategist, one Design Director and six "
-                        "specialists that take a business from intake to a verified, built design."),
+        "description": ("Convenium.Design core: a planner (design-director), a builder (design-engineer) and a "
+                        "blind reviewer (site-critic), with one skill per job for a cinematic website."),
         "author": {"name": "Rustam Gurbanov"},
         "repository": "https://github.com/RustamG16/convenium.design",
         "license": "SEE LICENSE IN third-party/VERSIONS.md",
         "keywords": ["design", "website", "brand", "agents"],
         "skills": "./.claude/skills/",
-        "agents": [f"./.claude/agents/{n}.md" for n in AGENTS],
+        "agents": sorted(f"./.claude/agents/{n}.md" for n in CORE_AGENTS | (CORE_VERBATIM_AGENTS & set(verbatim_agents()))),
+    }
+    ext_agents = sorted([n for n in AGENTS if n not in CORE_AGENTS] +
+                        [n for n in verbatim_agents() if n not in CORE_VERBATIM_AGENTS])
+    extended = {
+        "name": "convenium-design-extended",
+        "version": PLUGIN_VERSION,
+        "description": ("Convenium.Design extended set: every library skill and agent outside the core plugin. "
+                        "Install only when a run needs one of them."),
+        "author": {"name": "Rustam Gurbanov"},
+        "repository": "https://github.com/RustamG16/convenium.design",
+        "license": "SEE LICENSE IN third-party/VERSIONS.md",
+        "keywords": ["design", "extended"],
+        "skills": "./skills/",
+        "agents": [f"./agents/{n}.md" for n in ext_agents],
     }
     market = {
         "name": "convenium-design",
         "owner": {"name": "Rustam Gurbanov"},
-        "description": "Convenium.Design design system — one plugin, rooted at this repository.",
-        "plugins": [{"name": "convenium-design", "source": "./", "description": plugin["description"]}],
+        "description": "Convenium.Design design system: the core plugin and the extended plugin, from this repository.",
+        "plugins": [{"name": "convenium-design", "source": "./", "description": plugin["description"]},
+                    {"name": "convenium-design-extended", "source": "./extended",
+                     "description": extended["description"]}],
     }
     d = os.path.join(ROOT, ".claude-plugin")
+    de = os.path.join(EXTENDED_ROOT, ".claude-plugin")
     if not dry:
         os.makedirs(d, exist_ok=True)
+        os.makedirs(de, exist_ok=True)
     write_if_changed(os.path.join(d, "plugin.json"), json.dumps(plugin, indent=2) + "\n", dry, "plugin manifest")
+    write_if_changed(os.path.join(de, "plugin.json"), json.dumps(extended, indent=2) + "\n", dry,
+                     "extended plugin manifest")
     write_if_changed(os.path.join(d, "marketplace.json"), json.dumps(market, indent=2) + "\n", dry, "marketplace")
     return True
 

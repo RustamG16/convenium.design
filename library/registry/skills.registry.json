@@ -5,7 +5,7 @@
     "phase": "direct",
     "group": "Content",
     "defaultOn": false,
-    "description": "Define visitor questions, offer and service demonstrations before art direction. Carry localized copy and cues through to the rendered review.",
+    "description": "Use when a cinematic site with scroll-scrubbed video, WebGL or parallax needs its visitor story written before concepts and carried into the render and the build.",
     "runtimePrompt": "Before visual concepts, connect each question to visible proof and a next step in 02-story.json. Carry these same beats through build and review.",
     "category": "05-content-copy",
     "hosts": ["claude", "codex", "studio"],
@@ -18,7 +18,7 @@
     "phase": "build",
     "group": "Production",
     "defaultOn": false,
-    "description": "Implement an approved Three.js scene with phone GPU budgets and fallbacks. Covers the GLB pipeline with meshopt or Draco and KTX2, renderer and lighting, raycast hover, DOM-projected controls, pixel-ratio tiers, render-loop pauses, full disposal, and reduced-motion, no-WebGL and context-loss fallbacks. Runs only after webgl-experience returned a go verdict.",
+    "description": "Use when an approved Three.js scene must be built after webgl-experience said go: GLB pipeline, renderer, picking, quality tiers, disposal and no-WebGL fallbacks.",
     "runtimePrompt": "Build only the WebGL contract in 06-build-plan.md. Cap the pixel ratio by tier, keep every action as a DOM control, ship the poster fallback first, pause off screen, and dispose everything on unmount.",
     "category": "03-motion-3d",
     "hosts": [
@@ -36,7 +36,7 @@
     "phase": "build",
     "group": "Web Build",
     "defaultOn": false,
-    "description": "Compose a page phone-first at 390 px and build it as a home-screen web app. Covers the 390 px first viewport, a primary action in thumb reach, one navigation pattern, manifest and Apple meta tags, separate storage and sign-in, safe areas, dvh units, 16 px inputs, touch-only interaction, standalone navigation, service worker scope and updates, and what only a real device can prove. To repair a site that is already built use mobile-app-shell.",
+    "description": "Use when a page must be composed phone-first at 390 px or behave as a home-screen web app: first viewport, thumb reach, manifest, safe areas, viewport units, service worker.",
     "runtimePrompt": "Compose the phone layout first at 390x844 and widen from there. Mark the primary action with data-primary-action, set data-nav-pattern on html, keep every tap target at 44 px or more and every input at 16 px, handle safe areas on four sides, and list every check that was not run on a real device. Gate M must exit 0 before the finish review.",
     "category": "02-web-build",
     "hosts": [
@@ -54,7 +54,7 @@
     "phase": "build",
     "group": "Motion",
     "defaultOn": false,
-    "description": "Build an animation from scratch, making the decisions in the order that determines whether it feels right — should it animate at all, what purpose, which tool, which properties, which curve and duration, how it interrupts, how it exits. Writes the implementation. Use when asked to animate something, add motion, make a component feel alive, or build a transition. For critiquing existing motion use review-animations; for auditing a whole codebase use improve-animations.",
+    "description": "Use when something must be animated from scratch: decides whether to animate, why, with which tool, properties, curve and duration, then writes the code.",
     "runtimePrompt": "Build motion from scratch in this order: whether to animate at all, its purpose, the tool, the properties, the curve and duration, interruption, the exit. Honor prefers-reduced-motion; content stays visible without the animation.",
     "category": "03-motion-3d",
     "hosts": [
@@ -72,7 +72,7 @@
     "phase": "unrouted",
     "group": "Motion",
     "defaultOn": false,
-    "description": "Reverse-lookup glossary that turns a vague description of a web animation or motion effect into its exact term (\"the bouncy thing when a popover opens\" → Pop in; \"the iOS rubber-band scroll\" → Rubber-banding). Use when the user asks \"what's it called when…\", or describes a motion effect without knowing its name and wants the right word to prompt an AI or designer with. For naming an effect, not designing or building one.",
+    "description": "Use when a vague description of a motion effect needs its exact name (for example the bouncy popover open is a pop-in).",
     "runtimePrompt": "",
     "category": "03-motion-3d",
     "hosts": [
@@ -89,7 +89,7 @@
     "phase": "direct",
     "group": "Taste",
     "defaultOn": false,
-    "description": "Path B of the taste-profile system. Presents the built-in design doctrines, pre-fills a taste profile from the chosen one, then runs a short residual interview only for fields the doctrine can't answer (audience, avoid-list additions, project constraints). Trigger phrases - \"pick a style for me\", \"show me the design options\", \"which style should I use\". Do NOT use for building a fully bespoke profile from scratch - use convenium-design-taste-interview instead.",
+    "description": "Use when the owner wants to pick one of the built-in design doctrines as a style and fill the rest of the taste profile with a short interview.",
     "runtimePrompt": "Present the built-in design doctrines, let the user pick one, pre-fill the taste profile from it, then resolve the few remaining fields with short residual questions. Write the profile to `library/design-dna/`.",
     "category": "01-design-direction",
     "hosts": [
@@ -106,7 +106,7 @@
     "phase": "direct",
     "group": "Taste",
     "defaultOn": false,
-    "description": "Path A of the taste-profile system. Runs a structured interview that is a 1:1 walk through taste-profile.schema.json's fields, producing a complete saved profile. Trigger phrases - \"build my taste profile\", \"interview me about design preferences\", \"let's figure out my style\". Do NOT use when a style is already picked - use convenium-design-style-picker instead, which runs a shorter residual version of this same question set.",
+    "description": "Use when the owner wants a bespoke taste profile built from a full interview over every field of the taste-profile schema.",
     "runtimePrompt": "Walk the user field by field through `taste-profile.schema.json`, producing a complete saved profile in `library/design-dna/`. Capture provenance and uncertainty; never infer a preference the user did not state.",
     "category": "01-design-direction",
     "hosts": [
@@ -123,7 +123,7 @@
     "phase": "direct",
     "group": "Craft",
     "defaultOn": true,
-    "description": "Applies Apple-inspired purpose, agency, familiarity, simplicity, typography, material restraint, and fluid interaction principles to the cross-platform desktop experience.",
+    "description": "Use when building or reviewing Apple-style gesture UI on the web: springs, drag, swipe and sheets, momentum, interruptible transitions, materials, optical type.",
     "runtimePrompt": "Treat Convenium.Design as Apple-inspired rather than HIG-compliant. Prioritize purpose, agency, familiarity, simplicity, legible hierarchy, system typography, restrained materials, immediate feedback, spatial consistency, interruptible motion, reduced-motion and reduced-transparency alternatives, and platform-appropriate desktop behavior. Do not imitate proprietary Apple screens or assets.",
     "category": "01-design-direction",
     "hosts": [
@@ -140,7 +140,7 @@
     "phase": "prepare",
     "group": "Production",
     "defaultOn": false,
-    "description": "Plans required media, provenance, rights, and fallbacks.",
+    "description": "Use when an approved concept needs photos, video, renders, textures or icons: writes the asset manifest and asks for approval before any generation or purchase.",
     "runtimePrompt": "Define an explicit asset manifest. State what the user should provide, provenance and rights needs, generation cost, and fallback before proposing external production.",
     "category": "04-media-generation",
     "hosts": [
@@ -158,7 +158,7 @@
     "phase": "direct",
     "group": "Direction",
     "defaultOn": false,
-    "description": "Independently critique and score the single frozen website direction against an approved brief using design, usability, creativity, content, and delivery-risk evidence. Use once a direction is frozen or for a bounded final review; it may reject the direction but must not author or merge a replacement.",
+    "description": "Use when a frozen direction or a finished build needs an independent score against the approved brief; it may reject but never authors a replacement.",
     "runtimePrompt": "Critique the single frozen direction independently. Score design, usability, creativity, content, and delivery risk; return accept / accept with fixes / reject. It may reject the direction; it may not author a replacement.",
     "category": "08-qa-review",
     "hosts": [
@@ -175,7 +175,7 @@
     "phase": "build",
     "group": "Craft",
     "defaultOn": false,
-    "description": "Adds premium editorial craft after hierarchy is stable.",
+    "description": "Use when a high-end marketing or portfolio site should reach award level from reference analysis, GSAP motion and editorial typography.",
     "runtimePrompt": "Raise visual craft after hierarchy is accepted. Protect clarity, accessibility, responsive behavior, and performance while creating a distinctive editorial experience.",
     "category": "01-design-direction",
     "hosts": [
@@ -192,7 +192,7 @@
     "phase": "direct",
     "group": "Direction",
     "defaultOn": true,
-    "description": "Produce the one website redesign direction the approved brief specifies — in full: layout, typography, media, motion, mobile behavior, asset needs, and risk. Alternatives only on explicit request. Use after the design problem is approved and before implementation or asset generation.",
+    "description": "Use when the approved brief needs its one design direction written in full (layout, type, media, motion, mobile, assets, risk) before any build.",
     "runtimePrompt": "Detail the one direction the brief specifies — structure, hierarchy, media, motion, mobile behavior, assets, and risk, not only color. Produce alternatives only when the user asks, stating how many and why.",
     "category": "01-design-direction",
     "hosts": [
@@ -209,7 +209,7 @@
     "phase": "verify",
     "group": "Content",
     "defaultOn": false,
-    "description": "Edit implemented interface copy in focused passes (clarity, concision, consistency, voice) without changing the approved message. Routed to the verify phase.",
+    "description": "Use when existing marketing copy must be edited, proofread, tightened or refreshed rather than rewritten from scratch.",
     "runtimePrompt": "Edit the implemented interface copy in focused passes - clarity, concision, consistency, voice - without changing the approved message. Flag copy that fights the visual hierarchy or the primary action.",
     "category": "05-content-copy",
     "hosts": [
@@ -226,7 +226,7 @@
     "phase": "build",
     "group": "Content",
     "defaultOn": false,
-    "description": "Write the interface's copy against the approved direction and primary action - headline, subheads, body, CTAs, and empty/error/loading-state text. Routed to the build phase.",
+    "description": "Use when marketing copy for a page must be written or rewritten: headlines, value proposition, hero, calls to action, feature and pricing text.",
     "runtimePrompt": "Write the interface's copy against the approved direction and the page's primary action: headline, subheads, body, CTAs, and empty/error/loading-state text. Keep it concrete and specific to this product; no placeholder or marketing filler.",
     "category": "05-content-copy",
     "hosts": [
@@ -243,7 +243,7 @@
     "phase": "diagnose",
     "group": "Research",
     "defaultOn": false,
-    "description": "Synthesise existing customer evidence (interviews, tickets, reviews, surveys) into the user, their primary task, and their language, to ground the brief. Routed to the diagnose phase.",
+    "description": "Use when customer research must be run or synthesized: interviews, surveys, reviews, support tickets, forums, personas and jobs to be done.",
     "runtimePrompt": "Synthesise existing customer evidence - interviews, tickets, reviews, surveys - into the user, their primary task, and their own language, to ground the brief. Do not invent findings; report confidence and gaps.",
     "category": "07-research-intel",
     "hosts": [
@@ -260,7 +260,7 @@
     "phase": "verify",
     "group": "Measurement",
     "defaultOn": false,
-    "description": "Connects design hypotheses to a minimal event contract.",
+    "description": "Use when a redesign with a business goal must be tied to measured behaviour: baseline, hypothesis, event contract, guardrails and readout plan.",
     "runtimePrompt": "Translate the business goal into a baseline, falsifiable hypothesis, minimal event-property contract, guardrails, and readout plan. Never invent analytics.",
     "category": "07-research-intel",
     "hosts": [
@@ -295,7 +295,7 @@
     "phase": "build",
     "group": "Craft",
     "defaultOn": false,
-    "description": "Anti-slop frontend build for company, product, shop, SaaS and game sites: plain copy, one system, one section per screen, real photographs and product UI, a dealt hero entrance and one or two moments. Use when building, redesigning, restyling or reviewing a landing page, or when a page looks generic or AI-made.",
+    "description": "Use when a company, product, shop or SaaS site must avoid a generic AI look: plain copy, one system, one section per screen, real photos.",
     "runtimePrompt": "Apply after hierarchy and flows are stable: write the copy first, plan the page as screens, deal palette, hero and moments rather than choosing by taste, and keep one system of buttons, cards, radius and heading scale. Its checker scripts and the assets/ library (backgrounds, effects, motion, ui, diagrams, objects, photos, scenes) are bundled; scripts run only on request, never as an auto hook; finish with visual-qa.",
     "category": "01-design-direction",
     "hosts": [
@@ -313,7 +313,7 @@
     "phase": "unrouted",
     "group": "Motion",
     "defaultOn": false,
-    "description": "Search a codebase or UI for places that don't animate but should, and reject everything that shouldn't. Read-only; it proposes motion with exact values, it does not implement it. Use when the user asks \"what could be animated here?\" or wants to \"make this feel more alive\". For fixing existing animations, use improve-animations or review-animations instead.",
+    "description": "Use when a codebase or UI should be searched for places that ought to animate; read-only, proposes motion with exact values.",
     "runtimePrompt": "",
     "category": "03-motion-3d",
     "hosts": [
@@ -330,7 +330,7 @@
     "phase": "unrouted",
     "group": "Docs",
     "defaultOn": false,
-    "description": "把用户提供的素材（网页 URL / PDF / DOCX / Markdown / 纯文本 / 截图 / 粘贴材料）编辑、设计成一篇美丽的、可离线打开和分享的**单文件 HTML 网页文章**。基于 reacticle 组件协议：不手写裸 HTML/CSS，而用语义组件 + 受主题约束的 Raw 自由层；按 source→规划→双确认→生成→终审→修复的小型 harness 流程推进，默认 100% 信息保留的长文。触发场景：把 URL/PDF/DOCX/文章做成网页文章 / 长文 / briefing / 解释文 / 视觉文章 / 教程 / 审阅复盘 / 方案分析，'render this as a beautiful web article / 把这篇做成网页文章 / 生成一篇可分享的 HTML 长文 / reacticle 文章'。只生成文章，不生成后台、表单、dashboard、产品原型或通用 Web App。",
+    "description": "Use when a URL, PDF, DOCX, Markdown or pasted text must become a designed single-file HTML article that works offline.",
     "runtimePrompt": "",
     "category": "10-docs-deliverables",
     "hosts": [
@@ -347,7 +347,7 @@
     "phase": "unrouted",
     "group": "Media",
     "defaultOn": false,
-    "description": "面向 GPT Image 2 的图像生成 / 编辑技能。可在 3 种环境下使用：(A) Garden 本地模式，通过 OpenAI 兼容接口直接出图并落盘；(B) Host-Native 模式，把本 Skill 当作提示词工程指引，把渲染好的 prompt 交给宿主 Agent 自带的图像工具出图；(C) Advisor 模式，宿主无任何图像工具时退化为高质量 prompt 顾问。涵盖 18 大类、80+ 个结构化模板，覆盖海报 / UI / 产品 / 信息图 / 学术图 / 技术架构图 / 漫画 / 头像 / 流程板 / 电影分镜 / IP 周边 / 编辑工作流等场景。",
+    "description": "Use when an image must be generated or edited with GPT Image 2 from structured prompt templates (posters, UI, products, infographics).",
     "runtimePrompt": "",
     "category": "04-media-generation",
     "hosts": [
@@ -364,7 +364,7 @@
     "phase": "unrouted",
     "group": "Web Build",
     "defaultOn": false,
-    "description": "Build or redesign polished browser-rendered visual artifacts with HTML/CSS/JavaScript/React: pages, dashboards, prototypes, slide decks, animations, UI mockups, and data visualizations. Use for visual front-end creation, design-system exploration, design critique, or explicit browser acceptance / QA of a web artifact. Not for back-end, CLI, non-visual coding, source-to-longform article conversion, or narration-driven click-through video presentations.",
+    "description": "Use when a polished browser artifact must be built in HTML, CSS, JavaScript or React: page, dashboard, prototype, slide deck, animation or mockup.",
     "runtimePrompt": "",
     "category": "02-web-build",
     "hosts": [
@@ -381,7 +381,7 @@
     "phase": "unrouted",
     "group": "Docs",
     "defaultOn": false,
-    "description": "把一篇文章或口播稿，做成\"看起来像视频\"的点击驱动 16:9 网页演示，可选合成口播音频。流程：原始文章 → **一次产出**口播稿 + outline 开发计划 → 用户**一次对齐** 5 件事（稿子 / outline / 主题 / 素材 / 开发模式）→ 网页开发（逐章 / 顺序 / 并行）→ 可选音频合成（provider-agnostic：内置 MiniMax mmx-cli + OpenAI TTS，可换 ElevenLabs / edge-tts / Azure / 自带 TTS）。**outline 只规划节奏与信息密度，不规划动画** —— 动画由章节开发时按 PRINCIPLES + ANTI-AI 法则即时设计。每次点击推进口播稿的一个节拍，每一步独占整屏，进度条平时隐藏只在悬浮时出现。适用场景：用网页做视频（动态 PPT 但不像 PPT）、把口播稿 / 文章变成可交互的解说、为 B 站 / YouTube / 视频号录屏教程、做有电影感的产品 / talk demo。本 Skill 沉淀的是设计方法论 + 协作流程 —— 不绑定任何特定样式 / 字体 / 颜色 —— 因此能复用到任意主题与美学。",
+    "description": "Use when an article or script must become a click-driven 16:9 web presentation that looks like a video, with optional voice-over audio.",
     "runtimePrompt": "",
     "category": "10-docs-deliverables",
     "hosts": [
@@ -542,7 +542,7 @@
     "phase": "prepare",
     "group": "Media",
     "defaultOn": false,
-    "description": "Brand-kit mockups through Higgsfield: logo, packaging, signage, merch, social graphics. Paid.",
+    "description": "Use when a full brand kit must be made or extended with Higgsfield: palette, logo marks, type, mockups, packaging, signage and brandbook.",
     "runtimePrompt": "Paid/metered: Gate S approval before any generation. Use for brand mockup stills; supplied official assets stay unaltered; all content is the project's own.",
     "category": "04-media-generation",
     "hosts": [
@@ -560,7 +560,7 @@
     "phase": "unrouted",
     "group": "Media",
     "defaultOn": false,
-    "description": "Generate images/videos/3D assets/audio via Higgsfield AI. Defaults: GPT Image 2 for image/design/text, Seedance 2.0 for video, Nano Banana 2/Lite/Pro for character/reference images, Marketing Studio for ads, Seed Audio 1.0 for audio. Use when: \"generate an image\", \"make a video\", \"animate this photo\", \"image-to-video\", \"edit/stylize/remix this image\", \"reframe this video\", \"edit this video from a sketch\", \"create a 3D model/GLB\", \"create a sound effect\", \"make music\", \"text-to-audio\", \"create an ad\", \"make a UGC video\", \"unboxing\", \"presenter video\", \"import product from URL\", or \"analyze video virality\". Supports generic generation, workflows, Marketing Studio, and Virality Predictor. Chain with higgsfield-soul-id for face/identity consistency. NOT for: Soul training, brand systems/brandbooks (use higgsfield-brandkit), photoshoots, cards, YouTube thumbnails (use higgsfield-youtube-thumbnail), explainers (use higgsfield-video-explainer), playable games/assets (use higgsfield-game-generation), or TTS.",
+    "description": "Use when an image, video, 3D asset or audio clip must be generated with Higgsfield (GPT Image 2, Seedance, Nano Banana, Marketing Studio, Seed Audio).",
     "runtimePrompt": "",
     "category": "04-media-generation",
     "hosts": [
@@ -577,7 +577,7 @@
     "phase": "unrouted",
     "group": "Media",
     "defaultOn": false,
-    "description": "Generate marketplace product image cards through Higgsfield: compliant main image, secondary product images, and A+ style content modules. Use when the user asks for marketplace listing images, product detail cards, secondary product images, product infographics, lifestyle listing shots, A+ style content, marketplace image sets, or sales-ready product visuals. Backend owns marketplace compliance references and prompt templates; this skill only routes user intent to the CLI. NOT for generic brand product photography without marketplace/listing context (use higgsfield-product-photoshoot), video generation or UGC ads (use higgsfield-generate), or Soul Character training (use higgsfield-soul-id).",
+    "description": "Use when marketplace listing images must be made with Higgsfield: compliant main image, secondary images and A+ content modules.",
     "runtimePrompt": "",
     "category": "04-media-generation",
     "hosts": [
@@ -594,7 +594,7 @@
     "phase": "prepare",
     "group": "Media",
     "defaultOn": false,
-    "description": "Product and brand stills through Higgsfield (GPT Image 2). Paid.",
+    "description": "Use when brand-quality product images must be made with Higgsfield: studio, lifestyle, hero banner, carousel, ad creative or try-on.",
     "runtimePrompt": "Paid/metered: Gate S approval before any generation. Use for product or mockup stills; record provenance in 05-asset-manifest.md.",
     "category": "04-media-generation",
     "hosts": [
@@ -612,7 +612,7 @@
     "phase": "unrouted",
     "group": "Media",
     "defaultOn": false,
-    "description": "Train a Soul Character — a personalized model on a person's face that Higgsfield uses for identity-faithful image and video generation. Use when: \"create my Soul\", \"train my face\", \"make my digital twin\", \"build me an avatar\", \"learn my appearance\", \"create a character of me\", \"set up identity for video\", \"I want my face in generated images\". Chain: train Soul (one-time, returns reference_id) → use in higgsfield-generate via `--soul-id <id>` with models like `text2image_soul_v2` or `soul_cinema_studio`. NOT for: one-shot face swaps (use higgsfield-generate with --image), named-character / non-photo avatars (use higgsfield-generate with prompt).",
+    "description": "Use when a Soul Character (a face-trained identity model) must be trained in Higgsfield for identity-faithful images and video.",
     "runtimePrompt": "",
     "category": "04-media-generation",
     "hosts": [
@@ -629,7 +629,7 @@
     "phase": "unrouted",
     "group": "Media",
     "defaultOn": false,
-    "description": "Build a complete non-photoreal narrated explainer or story video from ordered 10-second blocks: one narrator, one universal style key, one Seed Audio take and one Gemini Omni clip per block, then server-side assembly with explainer_video. Use when: \"make an explainer video\", \"explain this in a video\", \"turn this topic or document into a narrated video\", \"tell this story as an animated video\", \"make a faceless narrated video\", or \"show me explainer styles\". Supports live CMS presets, custom style references, mascot/faceless modes, two aspects, and optional burned subtitles. NOT for: photoreal films, ads/UGC, talking heads, podcasts, motion typography reels, one-off clips without narration, or editing a finished video.",
+    "description": "Use when a narrated non-photoreal explainer or story video must be built in Higgsfield from ordered ten-second blocks.",
     "runtimePrompt": "",
     "category": "04-media-generation",
     "hosts": [
@@ -646,7 +646,7 @@
     "phase": "unrouted",
     "group": "Media",
     "defaultOn": false,
-    "description": "Build, edit, and deploy full-stack websites, apps and games via the Higgsfield CLI (`higgsfield website …`). Each is a React 19 + TanStack Start SSR app in one Cloudflare Worker (D1/R2/KV/DO/Containers). THREE product types, picked via `--type` on create: `website` (standalone, no Higgsfield integration — references/website-flow.md), `app` (Sign in with Higgsfield + fnf SDK, Quanta — references/app-flow.md), `game` (realtime multiplayer rooms — references/game-flow.md). Routes to the right flow; each carries its own rules and deploy/publish gates. Use when: \"build me a website\", \"make a landing page\", \"create a web app\", \"build a SaaS dashboard / portfolio\", \"make me a game\", \"deploy this site\", \"publish\". Also owns GAME ART: \"make a spritesheet\", \"tileable texture\", \"animate a 3D character\", game music/SFX — see the game-* references. NOT for: single image/video/audio generation (higgsfield-generate), product photos (higgsfield-product-photoshoot), marketplace cards (higgsfield-marketplace-cards).",
+    "description": "Use when a full-stack website, app or game must be built, edited or deployed through the Higgsfield CLI.",
     "runtimePrompt": "",
     "category": "04-media-generation",
     "hosts": [
@@ -663,7 +663,7 @@
     "phase": "unrouted",
     "group": "Media",
     "defaultOn": false,
-    "description": "Create high-click-through YouTube thumbnails and vertical video covers through the Higgsfield CLI. Builds a truthful information-gap concept, preserves up to three referenced identities, supports logos and controlled variants, renders the main image with Nano Banana Pro, and applies focused Seedream edits. Use when: \"make a YouTube thumbnail\", \"thumbnail for this video\", \"MrBeast-style cover\", \"Shorts cover\", or \"Instagram video cover\". Chain after any video workflow once its truthful topic and visual direction are known. NOT for producing the video itself (use higgsfield-generate), product catalog photos (use higgsfield-product-photoshoot), or marketplace cards (use higgsfield-marketplace-cards).",
+    "description": "Use when a YouTube thumbnail or vertical video cover must be made through the Higgsfield CLI.",
     "runtimePrompt": "",
     "category": "04-media-generation",
     "hosts": [
@@ -680,7 +680,7 @@
     "phase": "unrouted",
     "group": "Media",
     "defaultOn": false,
-    "description": "When the user wants to create, generate, edit, or optimize images for marketing — blog heroes, social graphics, product mockups, profile banners, listing visuals, or brand assets. Also use when the user mentions 'AI image generation,' 'generate an image,' 'create a graphic,' 'product mockup,' 'hero image,' 'social media graphic,' 'banner image,' 'cover photo,' 'profile banner,' 'listing screenshot,' 'Flux,' 'Flux Kontext,' 'Midjourney,' 'DALL-E,' 'GPT Image,' 'ChatGPT Images,' 'Ideogram,' 'Gemini image,' 'Nano Banana,' 'Recraft,' 'Stable Diffusion,' 'Canva,' 'Figma,' 'image optimization,' 'compress images,' 'WebP,' or 'OG image.' Use this for general-purpose marketing image creation and optimization. For paid ad image creative and platform-specific ad specs, see ad-creative. For video production, see video.",
+    "description": "Use when marketing images must be created, edited or optimized: blog heroes, social graphics, mockups, banners, OG images, compression.",
     "runtimePrompt": "",
     "category": "04-media-generation",
     "hosts": [
@@ -715,7 +715,7 @@
     "phase": "unrouted",
     "group": "Motion",
     "defaultOn": false,
-    "description": "Survey a codebase's animation and motion code as a senior motion advisor, then produce a prioritized audit and self-contained implementation plans for other agents (or cheaper models) to execute. Read-only on source code — it plans improvements, it does not apply them. Use when the user asks to \"improve the animations\", \"audit the motion\", \"make this app feel better\", or wants a roadmap of animation fixes rather than a review of a single diff.",
+    "description": "Use when a codebase's motion code needs a senior audit and prioritized implementation plans for other agents; read-only on source code.",
     "runtimePrompt": "",
     "category": "03-motion-3d",
     "hosts": [
@@ -732,7 +732,7 @@
     "phase": "always",
     "group": "Orchestration",
     "defaultOn": true,
-    "description": "Orchestrate an evidence-based redesign through intake, audit, one direction resolved at intake, human approval, asset planning, implementation, analytics, and browser QA. Use when a user asks to improve, repair, redesign, or elevate a page and needs coherent routing rather than every design capability at once.",
+    "description": "Use when a page or site must be designed, redesigned or built end to end: routes intake, audit, one direction, owner approval, assets, build and browser QA in order.",
     "runtimePrompt": "Act as the single design director. Maintain one interpretation of the brief, activate only relevant capabilities, and make dependencies and approval boundaries explicit.",
     "category": "01-design-direction",
     "hosts": [
@@ -749,7 +749,7 @@
     "phase": "unrouted",
     "group": "Web Build",
     "defaultOn": false,
-    "description": "Pick the right library for a given frontend task from a curated, opinionated list — numbers, OTP inputs, charts, command menus, virtualization, drag and drop, toasts, state, styling, and more. Only runs when explicitly invoked; it does not trigger on its own.",
+    "description": "Use when the owner explicitly asks which frontend library to use for a task such as charts, command menus, drag and drop or toasts.",
     "runtimePrompt": "",
     "category": "02-web-build",
     "hosts": [
@@ -767,7 +767,7 @@
     "phase": "unrouted",
     "group": "Engineering",
     "defaultOn": false,
-    "description": "Use at the start of any new project or major feature, before writing implementation code. Creates the context files an AI agent needs — PRD, architecture, an essentials digest, agent instructions — then scaffolds the structure before any feature work. Trigger on \"new project\", \"start a project\", \"set up this repo\", \"before we build\", \"scaffold this\", \"greenfield\", or any first request to build something that does not yet exist.",
+    "description": "Use when a new project or major feature starts, before code: writes the context files an agent needs and scaffolds the project.",
     "runtimePrompt": "",
     "category": "09-engineering-workflow",
     "hosts": [
@@ -784,7 +784,7 @@
     "phase": "unrouted",
     "group": "Web Build",
     "defaultOn": false,
-    "description": "Build multiple genuinely different versions of a UI piece you describe, rendered behind a visual picker so you can flip through them live and promote the one that feels right. Only runs when explicitly invoked; it does not trigger on its own.",
+    "description": "Use when the owner explicitly asks for several genuinely different versions of a UI piece behind a live picker.",
     "runtimePrompt": "",
     "category": "02-web-build",
     "hosts": [
@@ -802,7 +802,7 @@
     "phase": "diagnose",
     "group": "Evidence",
     "defaultOn": true,
-    "description": "Extracts transferable visual logic without copying expression.",
+    "description": "Use when a named reference site, moodboard, screenshot or reel should shape the direction: extracts its transferable visual logic without copying it.",
     "runtimePrompt": "Analyze references as systems: composition, type, material, interaction, responsive behavior, risks, and transferable principles. Do not copy distinctive expression.",
     "category": "01-design-direction",
     "hosts": [
@@ -819,7 +819,7 @@
     "phase": "build",
     "group": "Motion",
     "defaultOn": false,
-    "description": "Router for Remotion skills: pick create, markup or render.",
+    "description": "Use when any Remotion video work starts: routes to the right Remotion skill.",
     "runtimePrompt": "Runtime is mediastudio's pinned Remotion template at ../convenium-mediastudio/templates/remotion (remotion and @remotion/cli 4.0.409); build and render the screen film there, never install Remotion in this repo. Output feeds studio-edit.",
     "category": "03-motion-3d",
     "hosts": [
@@ -837,7 +837,7 @@
     "phase": "unrouted",
     "group": "Motion",
     "defaultOn": false,
-    "description": "Transcribing, displaying and animating captions",
+    "description": "Use when captions must be transcribed, displayed or animated in a Remotion video.",
     "runtimePrompt": "",
     "category": "03-motion-3d",
     "hosts": [
@@ -854,7 +854,7 @@
     "phase": "build",
     "group": "Motion",
     "defaultOn": false,
-    "description": "Create a new Remotion video project.",
+    "description": "Use when a new Remotion video project must be created.",
     "runtimePrompt": "Runtime is mediastudio's pinned Remotion template at ../convenium-mediastudio/templates/remotion (remotion and @remotion/cli 4.0.409); build and render the screen film there, never install Remotion in this repo. Output feeds studio-edit.",
     "category": "03-motion-3d",
     "hosts": [
@@ -872,7 +872,7 @@
     "phase": "unrouted",
     "group": "Motion",
     "defaultOn": false,
-    "description": "Search Remotion documentation",
+    "description": "Use when the Remotion documentation must be searched.",
     "runtimePrompt": "",
     "category": "03-motion-3d",
     "hosts": [
@@ -889,7 +889,7 @@
     "phase": "unrouted",
     "group": "Motion",
     "defaultOn": false,
-    "description": "Structure Remotion markup for interactivity",
+    "description": "Use when Remotion markup must be structured for interactivity.",
     "runtimePrompt": "",
     "category": "03-motion-3d",
     "hosts": [
@@ -906,7 +906,7 @@
     "phase": "unrouted",
     "group": "Motion",
     "defaultOn": false,
-    "description": "Remotion Map animation knowledge",
+    "description": "Use when a map animation must be made in Remotion.",
     "runtimePrompt": "",
     "category": "03-motion-3d",
     "hosts": [
@@ -923,7 +923,7 @@
     "phase": "build",
     "group": "Motion",
     "defaultOn": false,
-    "description": "Remotion content, animation and effects practices.",
+    "description": "Use when Remotion content, animation or effects are being written.",
     "runtimePrompt": "Runtime is mediastudio's pinned Remotion template at ../convenium-mediastudio/templates/remotion (remotion and @remotion/cli 4.0.409); build and render the screen film there, never install Remotion in this repo. Output feeds studio-edit.",
     "category": "03-motion-3d",
     "hosts": [
@@ -941,7 +941,7 @@
     "phase": "unrouted",
     "group": "Motion",
     "defaultOn": false,
-    "description": "Interacting with Mediabunny",
+    "description": "Use when a Remotion project must read or process media with Mediabunny.",
     "runtimePrompt": "",
     "category": "03-motion-3d",
     "hosts": [
@@ -958,7 +958,7 @@
     "phase": "build",
     "group": "Motion",
     "defaultOn": false,
-    "description": "Render and export a Remotion video.",
+    "description": "Use when a Remotion video must be rendered and exported.",
     "runtimePrompt": "Runtime is mediastudio's pinned Remotion template at ../convenium-mediastudio/templates/remotion (remotion and @remotion/cli 4.0.409); build and render the screen film there, never install Remotion in this repo. Output feeds studio-edit.",
     "category": "03-motion-3d",
     "hosts": [
@@ -976,7 +976,7 @@
     "phase": "unrouted",
     "group": "Motion",
     "defaultOn": false,
-    "description": "Build an app with Remotion",
+    "description": "Use when an app must be built on top of Remotion.",
     "runtimePrompt": "",
     "category": "03-motion-3d",
     "hosts": [
@@ -993,7 +993,7 @@
     "phase": "unrouted",
     "group": "Motion",
     "defaultOn": false,
-    "description": "Preview a Remotion video",
+    "description": "Use when a Remotion video must be previewed in Remotion Studio.",
     "runtimePrompt": "",
     "category": "03-motion-3d",
     "hosts": [
@@ -1010,7 +1010,7 @@
     "phase": "unrouted",
     "group": "Motion",
     "defaultOn": false,
-    "description": "Upgrade Remotion, and related packages",
+    "description": "Use when Remotion and its related packages must be upgraded.",
     "runtimePrompt": "",
     "category": "03-motion-3d",
     "hosts": [
@@ -1027,7 +1027,7 @@
     "phase": "unrouted",
     "group": "Motion",
     "defaultOn": false,
-    "description": "Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy. Default to flagging; approval is earned.",
+    "description": "Use when animation and motion code must be reviewed against a high craft bar; flags by default, approval is earned.",
     "runtimePrompt": "",
     "category": "03-motion-3d",
     "hosts": [
@@ -1045,7 +1045,7 @@
     "phase": "diagnose",
     "group": "Web Build",
     "defaultOn": false,
-    "description": "Plan the page/route hierarchy, navigation model, URL structure, and internal linking so the redesign has a defensible information architecture before layout. Routed to the diagnose phase.",
+    "description": "Use when a site's pages, navigation, URL structure or internal links must be planned or restructured.",
     "runtimePrompt": "Map the page/route hierarchy, navigation model, URL structure, and internal linking so the redesign has a defensible information architecture before layout begins. Work from the primary task and audience, not from the current menu.",
     "category": "02-web-build",
     "hosts": [
@@ -1300,7 +1300,7 @@
     "phase": "diagnose",
     "group": "Craft",
     "defaultOn": true,
-    "description": "Establishes product cognition, task journeys, progressive disclosure, recovery states, mobile priorities, and frontend governance.",
+    "description": "Use when frontend work changes a product surface and needs a UI/UX quality gate: critique, states, accessibility, layout and governance docs.",
     "runtimePrompt": "Act as the product-cognition and UI/UX quality gate. Establish the user, business objects, surface type, primary task, first decision, success and recovery paths, mobile priority, vocabulary, and verification plan before visual execution. Prevent card walls, business-object soup, raw technical copy, missing states, and mechanical mobile stacking.",
     "category": "01-design-direction",
     "hosts": [
@@ -1318,7 +1318,7 @@
     "phase": "diagnose",
     "group": "Evidence",
     "defaultOn": true,
-    "description": "Diagnoses source, browser, responsive, accessibility, and content evidence.",
+    "description": "Use when an existing page must be diagnosed before design work: collects browser, source, content, accessibility and analytics evidence and ranks the causes.",
     "runtimePrompt": "Diagnose before prescribing. Separate observations from inferences, prioritize the five highest-leverage issues, and identify affected users.",
     "category": "07-research-intel",
     "hosts": [
@@ -1335,7 +1335,7 @@
     "phase": "prepare",
     "group": "Motion",
     "defaultOn": false,
-    "description": "Entry point for any video, reel or brand-film request; routes production to ../convenium-mediastudio.",
+    "description": "Use when video content must be produced with AI tools or code: generation, avatars, programmatic video, or matching a reference edit.",
     "runtimePrompt": "Open when the brief asks for a video, reel or brand film. Hand production to ../convenium-mediastudio (studio-commercial, studio-edit, studio-audio-captions, studio-qa). AI generation is paid: Gate S first.",
     "category": "03-motion-3d",
     "hosts": [
@@ -1353,7 +1353,7 @@
     "phase": "verify",
     "group": "Verification",
     "defaultOn": true,
-    "description": "Verify an implemented website redesign against the approved direction using browser screenshots, responsive and interaction states, accessibility basics, reduced motion, runtime health, content, assets, and performance evidence. Use after a working implementation exists; the QA repair loop is bounded by AGENTS.md.",
+    "description": "Use when a built page must be checked against the approved direction in a real browser: screenshots, responsive and interaction states, accessibility, reduced motion, performance.",
     "runtimePrompt": "Verify the implementation against the approved direction at desktop and mobile, including interaction states, reduced motion, console health, accessibility basics, assets, and performance risks. The QA repair loop is bounded by AGENTS.md.",
     "category": "08-qa-review",
     "hosts": [
@@ -1371,7 +1371,7 @@
     "phase": "prepare",
     "group": "Production",
     "defaultOn": false,
-    "description": "Tests whether 3D has communication value and specifies a bounded fallback.",
+    "description": "Use when an approved concept may need WebGL: decides whether 3D earns its place and specifies a bounded Three.js experience with fallbacks.",
     "runtimePrompt": "Use WebGL only when it communicates something that 2D cannot. Bound performance, lifecycle, mobile, loading, accessibility, reduced motion, and static fallback.",
     "category": "03-motion-3d",
     "hosts": [
@@ -1397,7 +1397,7 @@
     "enabled": true,
     "id": "product-marketing",
     "name": "product-marketing",
-    "description": "Structure a business's offer, audience, ICP and positioning into a reusable context the Brand DNA is built on. Routed to the diagnose phase via brand-strategist.",
+    "description": "Use when the product marketing context (product, audience, positioning) must be written or updated before other marketing work.",
     "runtimePrompt": "Structure the offer, the audience (primary first, with their jobs and objections), the positioning against the nearest alternative and the voice. Fold the result into .olympus/brand-dna.json -> business rather than a separate context file. Mark anything inferred as inferred."
   },
   {
@@ -1414,13 +1414,13 @@
     "enabled": true,
     "id": "competitor-profiling",
     "name": "competitor-profiling",
-    "description": "Profile a business's competitors from their URLs — offer, positioning, pricing, and how they present themselves visually — so the brand can stand apart. Routed to the diagnose phase via brand-strategist.",
+    "description": "Use when competitors must be researched from their URLs into structured competitor profiles.",
     "runtimePrompt": "Profile two to four competitors from URLs you actually fetch: offer, positioning, price signals, and look-and-feel. Cite each URL. Write profiles to .olympus/research/ and summarise each in brand-dna.json -> business.competitors. Never describe a site you did not load."
   },
   {
     "id": "open-sourcing",
     "name": "open-sourcing",
-    "description": "Trail of Bits release-readiness workflow: full-history secret scanning before anything else, licensing, docs, and GitHub Actions hardening (SHA-pinned actions, least-privilege permissions, zizmor/actionlint). Use before publishing a repo or wiring a deploy pipeline. Vendored; see APOLLO-NOTES.md.",
+    "description": "Use when a repository is being prepared for public release: licence, readiness checks and what must not be published.",
     "phase": "unrouted",
     "group": "Engineering",
     "defaultOn": false,
@@ -1437,7 +1437,7 @@
   {
     "id": "implementing-secret-scanning-with-gitleaks",
     "name": "implementing-secret-scanning-with-gitleaks",
-    "description": "Gitleaks secret scanning: full-history scans, pre-commit hooks, CI integration, custom rules, baselines and the rotate-then-clean remediation flow. Read APOLLO-NOTES.md first — it corrects deprecated commands and unsafe defaults in the vendored body.",
+    "description": "Use when Gitleaks must be set up to find and block hardcoded secrets in git: pre-commit hook, CI, custom rules and baseline.",
     "phase": "unrouted",
     "group": "Engineering",
     "defaultOn": false,
@@ -1457,7 +1457,7 @@
     "phase": "unrouted",
     "group": "Engineering",
     "defaultOn": false,
-    "description": "Deploy a static site to Apache/cPanel (GoDaddy): security audit, root-served build, .htaccess (redirects, HTTPS gate, headers, Report-Only CSP, caching, compression), SHA-pinned rsync-over-SSH GitHub Actions pipeline, and an email-safe DNS cutover with AutoSSL. Authored from the Convenium Studio deploy, 2026-10-09.",
+    "description": "Use when a static site must be deployed to Apache shared hosting such as cPanel: security audit, .htaccess, headers, caching, deploy workflow.",
     "runtimePrompt": "",
     "category": "06-ops-security",
     "hosts": [
@@ -1474,7 +1474,7 @@
     "phase": "unrouted",
     "group": "Engineering",
     "defaultOn": false,
-    "description": "Check and secure a domain through the GoDaddy connector (availability, cart guidance, owner-only purchase) and size hosting - static shell, backend, database, object storage, egress - from the measured footprint times a growth factor, then hand off DNS records. Authored for the ArkhEthos domain request, 2026-10-19.",
+    "description": "Use when a domain must be checked or secured and hosting sized for a project's current footprint and expected growth.",
     "runtimePrompt": "",
     "category": "06-ops-security",
     "hosts": [
@@ -1491,7 +1491,7 @@
     "phase": "unrouted",
     "group": "Direction",
     "defaultOn": false,
-    "description": "Analyse or design motivation with Yu-kai Chou's Octalysis Framework: 8 core drives, white vs black hat, player lifecycle and player types (levels 1-3). The audit and strategy layer under gamified-ui. Vendored from eykd/vance-ts (ISC).",
+    "description": "Use when a product, app or website must be analyzed through the Octalysis gamification framework.",
     "runtimePrompt": "",
     "category": "01-design-direction",
     "hosts": [
@@ -1508,7 +1508,7 @@
     "phase": "unrouted",
     "group": "Direction",
     "defaultOn": false,
-    "description": "Design non-coercive gamification: mission loops, mastery-based progress, utility rewards, bounded token/credit spend, truthful status labels (verified, user-reported, simulated, estimated, unavailable) and a dark-pattern rejection checklist. The ethics gate for octalysis-gamification and gamified-ui. Authored by the owner (EXTERNAL_KNOWLEDGEBASE), replaces the retired stub.",
+    "description": "Use when missions, progression, rewards, streaks or retention loops must be designed with safeguards against manipulation.",
     "runtimePrompt": "",
     "category": "01-design-direction",
     "hosts": [
@@ -1525,7 +1525,7 @@
     "phase": "unrouted",
     "group": "Motion",
     "defaultOn": false,
-    "description": "Add juice: layered, transient feedback (pop, shake, flash, number pop) scaled by small/medium/large importance tiers. Engine examples upstream; APOLLO-NOTES.md maps them to GSAP/CSS and adds reduced-motion and a11y rules. Vendored from gamedev-skills/awesome-gamedev-agent-skills (Apache-2.0).",
+    "description": "Use when actions must feel satisfying: screen shake, hit-stop, eased motion, squash and stretch, layered audio-visual feedback.",
     "runtimePrompt": "",
     "category": "03-motion-3d",
     "hosts": [
@@ -1542,7 +1542,7 @@
     "phase": "unrouted",
     "group": "Web Build",
     "defaultOn": false,
-    "description": "Design and build gamified web/app UI - XP and levels, streaks, achievements, progress, quests, leaderboards, celebration tiers - with every number committed to DESIGN.md before code, all states designed, and an ethics gate. Original Convenium.Design skill, 2026-10-14.",
+    "description": "Use when a gamified interface must be designed and built (XP, levels, streaks, achievements, quests, leaderboards) with numbers fixed before code.",
     "runtimePrompt": "",
     "category": "02-web-build",
     "hosts": [
@@ -1559,7 +1559,7 @@
     "phase": "build",
     "group": "Web Build",
     "defaultOn": false,
-    "description": "Rebuild a site's phone experience when mobile pages are too long, unoptimized or below current standards. Owns per-page screen budgets, the 2026 standards floor (fluid type, container queries, svh/dvh, touch targets, INP), phone-sized scroll-scrub runways and frame sets, a thumb-zone tab bar, safe areas on all four sides, cheap phone motion, and the verification rules that catch what emulated tests miss. Use when asked to rebuild or optimize a site's mobile resolution, when a site must work as the primary phone experience (360–430 px wide), when scroll-driven video is soft or stutters on phones, or before sharing a concept most visitors will open on a phone.",
+    "description": "Use when an already built site's phone experience must be rebuilt: screen budgets, touch targets, phone scroll-scrub, tab bar, safe areas.",
     "runtimePrompt": "Treat the 360–430 px phone band as the primary layout: measure first (screens per route, overflow, tap targets at 390×844), hold each route to its screen budget (home ≤ 16, others ≤ 12), hold the 2026 standards floor — clamp() type between the committed ramp numbers, container queries for components, 100svh heroes and 100dvh sticky stages, ≥ 44 px primary targets with a 24 px hard floor, 16 px inputs, INP ≤ 200 ms, no overflow from 320 px — size scrub runways and frame sets for phones, and verify reduced motion by computed opacity, live-scroll lag on 4G and production cache headers.",
     "category": "02-web-build",
     "hosts": [
@@ -1576,7 +1576,7 @@
     "phase": "build",
     "group": "Motion",
     "defaultOn": false,
-    "description": "Build reversible scroll-controlled visual transformations with a pinned or sticky stage, normalized progress, and video, image-sequence, canvas, SVG, or DOM renderers. Use for hero transformations, product assembly, interface state walkthroughs, object rotation, diagrams, or photo sequences that must move forward and backward with native scrolling.",
+    "description": "Use when a visual must transform forward and backward with native scrolling: a pinned stage driven by one progress value with video, image-sequence, canvas, SVG or DOM renderers.",
     "runtimePrompt": "Build scroll-scrubbed media as a sticky stage driven by one normalized progress value, with a poster, a reduced-motion frame, copy kept in HTML, and phone runway and frame-set sizing from mobile-app-shell. Verify forward and reverse scrolling and fast flicks.",
     "category": "03-motion-3d",
     "hosts": [
@@ -1594,7 +1594,7 @@
     "phase": "verify",
     "group": "Verification",
     "defaultOn": false,
-    "description": "Combines all of the `better-*` skills into a single review across accessibility, layout, writing, typography, color and UI polish.",
+    "description": "Use when one combined interface review is wanted across accessibility, layout, writing, typography, colour and UI polish.",
     "runtimePrompt": "Run one evidence-based review across accessibility, layout, writing, typography, colour and UI polish through the six better-* skills. Cite file:line, measure rendered states, treat the committed design system as convention, and report at most 15 findings with a Block or Approve verdict.",
     "category": "01-design-direction",
     "hosts": [
@@ -1611,7 +1611,7 @@
     "phase": "build",
     "group": "Motion",
     "defaultOn": false,
-    "description": "Create cinematic scroll-driven landing pages with Lenis smooth scrolling, GSAP ScrollTrigger, scroll-linked progression, staggered text reveals, sticky card stacks, parallax backgrounds, scroll-scrubbed transitions, footer reveals, and immersive preloaders. Use when analyzing or building premium editorial scroll experiences, sticky project stacks, kinetic typography, or section-by-section storytelling.",
+    "description": "Use when a cinematic scroll-driven landing page must be analyzed or built with Lenis and ScrollTrigger: reveals, sticky stacks, parallax.",
     "runtimePrompt": "Map approved beats to reversible scroll states with visible cause and effect. Omit any motion that obscures a service or repeats a takeaway.",
     "category": "03-motion-3d",
     "hosts": [
@@ -1628,7 +1628,7 @@
     "phase": "build",
     "group": "Motion",
     "defaultOn": false,
-    "description": "Create premium cinematic web motion with GSAP, ScrollTrigger and Lenis smooth scroll. Use for luxury editorial websites, studio portfolios, Awwwards-style interactions, smooth scroll reveals, staggered text, parallax, pinned sections, magnetic hover states, custom cursors, and mouse-reactive layered movement.",
+    "description": "Use when a premium editorial motion system must be built with GSAP, ScrollTrigger and Lenis: reveals, parallax, pinned sections, cursors.",
     "runtimePrompt": "Add Lenis smooth scroll driving GSAP ScrollTrigger only where the approved direction wants a cinematic scroll. One Lenis instance, one ticker; disable it and keep native scroll under prefers-reduced-motion and on touch where the plan says so; content stays visible without it.",
     "category": "03-motion-3d",
     "hosts": [
@@ -1646,7 +1646,7 @@
     "phase": "unrouted",
     "group": "Web Build",
     "defaultOn": false,
-    "description": "Master iOS Human Interface Guidelines and SwiftUI patterns for building native iOS apps. Use when designing iOS interfaces, implementing SwiftUI views, or ensuring apps follow Apple's design principles.",
+    "description": "Use when a native iOS app is designed or built in SwiftUI and must follow Apple's Human Interface Guidelines.",
     "runtimePrompt": "",
     "category": "02-web-build",
     "hosts": [
@@ -1663,7 +1663,7 @@
     "phase": "unrouted",
     "group": "Web Build",
     "defaultOn": false,
-    "description": "Implement modern responsive layouts using container queries, fluid typography, CSS Grid, and mobile-first breakpoint strategies. Use when building adaptive interfaces, implementing fluid layouts, or creating component-level responsive behavior.",
+    "description": "Use when a layout must adapt with container queries, fluid type, CSS Grid and mobile-first breakpoints.",
     "runtimePrompt": "",
     "category": "02-web-build",
     "hosts": [
@@ -1680,7 +1680,7 @@
     "phase": "unrouted",
     "group": "Web Build",
     "defaultOn": false,
-    "description": "Design gesture interactions for touch and pointer — swipe, drag, long-press, and their discoverability. Use when input is gestural. For OS-standard gestures on iOS and Android, use `platform-conventions` (ui-design).",
+    "description": "Use when touch or pointer gestures (swipe, drag, long-press) must be designed and made discoverable.",
     "runtimePrompt": "",
     "category": "02-web-build",
     "hosts": [
@@ -1697,7 +1697,7 @@
     "phase": "unrouted",
     "group": "Craft",
     "defaultOn": false,
-    "description": "Helps with grouping, alignment, reading order, responsive structure and room for translated text, so a layout holds up when it is resized, translated or mirrored.",
+    "description": "Use when a layout's grouping, alignment, reading order and room for translated text must hold up when resized, translated or mirrored.",
     "runtimePrompt": "",
     "category": "01-design-direction",
     "hosts": [
@@ -1714,7 +1714,7 @@
     "phase": "build",
     "group": "Craft",
     "defaultOn": false,
-    "description": "Set and review type: scale, spacing, wrapping, features.",
+    "description": "Use when the type scale, spacing, font features, wrapping, truncation or punctuation of a product must be set or reviewed.",
     "runtimePrompt": "Use for the type scale and specimen: scale, spacing, wrapping.",
     "category": "01-design-direction",
     "hosts": [
@@ -1732,7 +1732,7 @@
     "phase": "build",
     "group": "Craft",
     "defaultOn": false,
-    "description": "Build and check a colour system: palettes, tokens, contrast.",
+    "description": "Use when a colour system must be built or checked: palettes, semantic tokens, format conversion and contrast.",
     "runtimePrompt": "Use for the palette: named colours, semantic tokens, contrast check.",
     "category": "01-design-direction",
     "hosts": [
@@ -1750,7 +1750,7 @@
     "phase": "unrouted",
     "group": "Craft",
     "defaultOn": false,
-    "description": "Polishes the surfaces, icons and motion in your project with exact values for border radius, optical alignment, shadows, icon states and animation.",
+    "description": "Use when surfaces, icons and motion need exact polish values: radius, optical alignment, shadows, icon states, animation.",
     "runtimePrompt": "",
     "category": "01-design-direction",
     "hosts": [
@@ -1767,7 +1767,7 @@
     "phase": "unrouted",
     "group": "Content",
     "defaultOn": false,
-    "description": "Writes and reviews your interface copy, from labels and errors to empty states and confirmations, so it matches your product's voice and tells people what to do next.",
+    "description": "Use when interface copy (labels, errors, empty states, confirmations) must be written or reviewed in the product's voice.",
     "runtimePrompt": "",
     "category": "05-content-copy",
     "hosts": [
@@ -1784,7 +1784,7 @@
     "phase": "unrouted",
     "group": "Verification",
     "defaultOn": false,
-    "description": "Reviews a branch, pull request or uncommitted change for the interface problems it introduced or regressed, across accessibility, layout, writing, typography, color and UI.",
+    "description": "Use when a branch, pull request or uncommitted change must be reviewed for interface problems it introduced or regressed.",
     "runtimePrompt": "",
     "category": "08-qa-review",
     "hosts": [
@@ -1801,7 +1801,7 @@
     "phase": "unrouted",
     "group": "Verification",
     "defaultOn": false,
-    "description": "Reviews and fixes keyboard and focus behavior, ARIA, accessible names, forms, screen-reader announcements, motion and zoom in your project against WCAG 2.2.",
+    "description": "Use when keyboard and focus, ARIA, names, forms, announcements, motion and zoom must be reviewed and fixed against WCAG 2.2.",
     "runtimePrompt": "",
     "category": "08-qa-review",
     "hosts": [
@@ -1818,7 +1818,7 @@
     "phase": "prepare",
     "group": "Media",
     "defaultOn": false,
-    "description": "Produce a professional brand identity and logo with AI image generation plus an open-source vector pipeline: brief, moodboard, 20+ rendered options from a vector-native model, shortlist, refinement, vectorise, construct and clean up, lockups, quality bar, clearance, export set. Logo options are rendered images from the exploration pipeline, never hand-coded SVG sketches.",
+    "description": "Use when a client needs a logo or identity system: rendered options from an image model, shortlist, vectorise, lockups, export set.",
     "runtimePrompt": "Run the phases in order and stop at each stop condition. Gate S before paid generation. Show logo options only as rendered images from 20+ explored marks, never hand-coded SVG sketches; no text inside generated marks; assets from open or free licences with the source recorded; finish with the quality-bar checklist and a distinctiveness search.",
     "category": "04-media-generation",
     "hosts": [
@@ -1882,6 +1882,21 @@
     "defaultOn": false,
     "description": "Align terms with the codebase and record settled vocabulary and architectural decisions when writes are permitted.",
     "category": "09-engineering-workflow",
+    "hosts": [
+      "claude",
+      "codex"
+    ],
+    "status": "active",
+    "enabled": false
+  },
+  {
+    "id": "blender-scroll-scenes",
+    "name": "Blender Scroll Scenes",
+    "phase": "unrouted",
+    "group": "Production",
+    "defaultOn": false,
+    "description": "Use when building a cinematic scroll scene for the web from storyboard stills with Blender, meaning layered renders (colour, depth, alpha), a camera path mapped to scroll progress, depth-map parallax in WebGL, idle motion that keeps the background alive when scrolling stops, or a headless Blender CPU render run in the background.",
+    "category": "03-motion-3d",
     "hosts": [
       "claude",
       "codex"

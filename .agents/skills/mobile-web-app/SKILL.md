@@ -1,6 +1,6 @@
 ---
 name: mobile-web-app
-description: Compose a page phone-first at 390 px and, when it is installed, make it behave as a home-screen web app. Owns the 390 px first viewport (what the first screen holds, the primary action in thumb reach, one declared navigation pattern), the manifest and Apple meta tags, the separate storage and sign-in state of an installed web app, safe areas, dynamic viewport units, the 16 px input rule, touch-only interaction, navigation without browser chrome, service worker scope and update flow, and the list of things only a real device can prove. Use for a new build or a redesign that must hold at phone resolutions, when a site will be opened from a home-screen icon, and before Gate M; to repair an already built site use mobile-app-shell.
+description: "Use when a page must be composed phone-first at 390 px or behave as a home-screen web app: first viewport, thumb reach, manifest, safe areas, viewport units, service worker."
 ---
 
 # Mobile web app

@@ -12,8 +12,8 @@ capability at once" — that failure mode is described at the end of `ARCHITECTU
 
 ## Read order
 
-Always read `CLAUDE.md` and this file. Nothing else up front. When a step in the run below
-starts, open only the heading it names. `ARCHITECTURE.md` (full routing table), a
+`CLAUDE.md` is the only file read up front. This file is opened by section. When a step in the run
+below starts, open only the heading it names. `ARCHITECTURE.md` (full routing table), a
 `library/doctrines/<name>/design.md` and a `library/agents/<name>.md` are opened only when the
 current decision needs them.
 
@@ -57,7 +57,7 @@ current decision needs them.
 - **Never invent** analytics, research, asset rights or browser verification; no secrets in
   this repo; respect reduced motion. `AGENTS.md` § Safety and quality.
 - **This repo is read-only during project work.** Project evidence goes in
-  `<website-project>/.olympus/`. Do not hand-edit generated trees: `.claude/`, `.agents/skills/`,
+  `<website-project>/.olympus/`. Do not hand-edit generated trees: `.claude/`, `extended/`, `.agents/skills/`,
   `.codex/agents/`, `.claude-plugin/`, `ship/data/`. Edit `library/`, then
   `python library/tools/project.py all` and `python library/tools/verify.py`.
 - **Keep the console true.** A change to agents, skills, routing, doctrines or workflows also
@@ -114,7 +114,7 @@ precedes the finish review.)
 | Reference library (studied sites, techniques, gaps) | `library/references/` — `references.json`, `entries/`, `shots/` (local only), `techniques.md` |
 | Default stack starter (cinematic and marketing sites) | `library/starters/cinematic-site/` |
 | Catalogues (assets, UI, 3D) · gates · knowledge inbox | `library/catalog/` · `library/gates/` · `knowledge/inbox/README.md` |
-| **Generated, disposable** | `.claude/` · `.agents/skills/` · `.codex/agents/` · `.claude-plugin/` · `ship/data/` |
+| **Generated, disposable** | `.claude/` · `extended/` · `.agents/skills/` · `.codex/agents/` · `.claude-plugin/` · `ship/data/` |
 | The ship console (crew = agents, ships = workflows) | `ship/index.html` — open in a browser, no build; see `ship/README.md` |
 | Many sites at once | `templates/prompts/mobile-fleet-pass.md` (`ss-mobile-fleet`) |
 | Rebuild the generated trees | `python library/tools/project.py all` |

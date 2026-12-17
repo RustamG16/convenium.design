@@ -1,6 +1,6 @@
 ---
 name: reference-deconstruction
-description: Analyze approved website, graphic design, motion, or brand references and extract transferable visual logic without copying distinctive expression. Use when references, moodboards, Figma frames, screenshots, reels, or Awwwards examples should inform a redesign direction.
+description: "Use when a named reference site, moodboard, screenshot or reel should shape the direction: extracts its transferable visual logic without copying it."
 ---
 
 # Reference Deconstruction

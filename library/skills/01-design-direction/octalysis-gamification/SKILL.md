@@ -1,6 +1,6 @@
 ---
 name: octalysis-gamification
-description: Perform comprehensive gamification analysis using the Octalysis Framework. Use this skill when users ask to analyze products, apps, websites, learning systems, or any experience through a gamification lens. Also use when users request analysis of user engagement, motivation design, game mechanics, or want to understand what drives user behavior. Supports Level 1 (core drive identification), Level 2 (player lifecycle analysis), and Level 3 (player type analysis). Use for analyzing existing systems or designing new gamification strategies.
+description: "Use when a product, app or website must be analyzed through the Octalysis gamification framework."
 license: ISC
 ---
 

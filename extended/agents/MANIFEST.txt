@@ -1,0 +1,8 @@
+GENERATED.md
+MANIFEST.txt
+analytics-specialist.md
+asset-producer.md
+brand-strategist.md
+fleet-measurer.md
+independent-critic.md
+visual-analyst.md

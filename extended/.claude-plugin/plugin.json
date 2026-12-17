@@ -1,0 +1,23 @@
+{
+  "name": "convenium-design-extended",
+  "version": "0.4.0",
+  "description": "Convenium.Design extended set: every library skill and agent outside the core plugin. Install only when a run needs one of them.",
+  "author": {
+    "name": "Rustam Gurbanov"
+  },
+  "repository": "https://github.com/RustamG16/convenium.design",
+  "license": "SEE LICENSE IN third-party/VERSIONS.md",
+  "keywords": [
+    "design",
+    "extended"
+  ],
+  "skills": "./skills/",
+  "agents": [
+    "./agents/analytics-specialist.md",
+    "./agents/asset-producer.md",
+    "./agents/brand-strategist.md",
+    "./agents/fleet-measurer.md",
+    "./agents/independent-critic.md",
+    "./agents/visual-analyst.md"
+  ]
+}

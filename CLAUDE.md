@@ -1,48 +1,27 @@
 # CLAUDE.md
 
-Entry point for Claude Code when this folder is attached for a website redesign. This file
-carries **only** the read order and the host-specific mechanics. All doctrine is in
-`AGENTS.md` — it is not duplicated here.
+Convenium.Design: the design system that takes a business from its brand to a verified, built website.
+Pointers only. Nothing else is read up front.
 
-## Read order
+## State
 
-Always read two files: this one and `ARCHITECTURE-ESSENTIALS.md` (the run, step by step, with
-one pointer per step). Nothing else is read up front.
+A website project keeps its state in `<project>/.olympus/`: `00-run-plan.md` (the plan), `00-owner-words.md` (the
+brief, verbatim). Never in this repository.
 
-When a step starts, open only the section of `AGENTS.md` or `START-HERE.md` that the
-essentials name for it. Open `ARCHITECTURE.md` for the full routing table, a
-`library/doctrines/<name>/design.md` for a chosen doctrine, or a specific
-`library/agents/<name>.md` before delegating, only when the current decision needs it.
+## Lane
 
-Route skills from `library/registry/ROUTING-DIGEST.md`. Load a `SKILL.md` body only after the
-routing decision, one per phase.
+Follow `ARCHITECTURE-ESSENTIALS.md` § The run, step by step. Open one row's pointer when that step starts.
+`AGENTS.md` and `START-HERE.md` are opened by section, never whole.
 
-## Host mechanics — Claude Code
+## Plugins
 
-- **Skills** load from `.claude/skills/<id>/`. Invoke a skill with the **Skill tool**, not a
-  `$name` token. Where `AGENTS.md` or an agent file writes `$reference-deconstruction`, that
-  means "use the `reference-deconstruction` skill".
-- **Agents** are in `.claude/agents/<name>.md` (8: `design-director`, `brand-strategist` + 6 specialists). A
-  read-only specialist has no Write/Edit in its `tools:` list — respect that boundary.
-- **Every skill the pipeline needs is bundled.** Use the `.claude/skills/` copy (or
-  `convenium-design:<id>` when Convenium.Design is installed as a plugin), never a same-named
-  personal or plugin skill: those differ between machines.
-- **Tooling is stdlib Python and cross-platform.** `python library/tools/verify.py` is the one
-  health check (`--project <path>` checks a project's six context files);
-  `python library/tools/apollo.py attach <project>` connects a project, `doctor` checks this
-  machine. The `scripts/*.ps1` files are thin wrappers kept for habit.
-- **Rebuild the generated trees** after any `library/` change:
-  `python library/tools/project.py all` then `python library/tools/verify.py`.
-- **More host detail** (impeccable, agent frontmatter, ship console, mobile prompts):
-  `AGENTS.md` § Claude Code host mechanics (detail).
+- Core (`.claude-plugin/`): planner `design-director`, builder `design-engineer`, reviewer `site-critic`,
+  and the skills in `.claude/skills/`. Installed by default.
+- Extended (`extended/`): every other skill and agent. Install only when a run needs one.
+- GSAP, Impeccable, Emil and Superpowers skills come from their own installed plugins.
 
-## Do not
+## Editing this repository
 
-- Edit anything under `.claude/`, `.agents/skills/`, `.codex/agents/`, `ship/data/` — they are generated from `library/` and overwritten.
-- Write project evidence into this repo. It goes in `<website-project>/.olympus/`.
-- Touch `evidence/`, `handoffs/`, `public/media/`, or any `.olympus/`.
-
-## For humans
-
-See `USAGE.md` for the runbook — what the system does, the gates, the kickoff prompt, and how
-to rebuild the projections.
+Edit `library/` only, then `python library/tools/project.py all` and `python library/tools/verify.py`.
+`.claude/`, `extended/`, `.agents/skills/`, `.codex/agents/` and `ship/data/` are generated.
+Humans: `USAGE.md`.

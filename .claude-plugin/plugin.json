@@ -1,7 +1,7 @@
 {
   "name": "convenium-design",
   "version": "0.4.0",
-  "description": "Gated design agency: a Brand DNA strategist, one Design Director and six specialists that take a business from intake to a verified, built design.",
+  "description": "Convenium.Design core: a planner (design-director), a builder (design-engineer) and a blind reviewer (site-critic), with one skill per job for a cinematic website.",
   "author": {
     "name": "Rustam Gurbanov"
   },
@@ -15,13 +15,8 @@
   ],
   "skills": "./.claude/skills/",
   "agents": [
-    "./.claude/agents/analytics-specialist.md",
-    "./.claude/agents/asset-producer.md",
-    "./.claude/agents/brand-strategist.md",
     "./.claude/agents/design-director.md",
     "./.claude/agents/design-engineer.md",
-    "./.claude/agents/fleet-measurer.md",
-    "./.claude/agents/independent-critic.md",
-    "./.claude/agents/visual-analyst.md"
+    "./.claude/agents/site-critic.md"
   ]
 }

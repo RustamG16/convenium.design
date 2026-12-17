@@ -50,7 +50,7 @@ Library checks:
 System checks (formerly scripts/validate-system.ps1):
  11. required files exist; templates/run.json parses
  12. every generated skill folder has SKILL.md with a matching name and a description
- 13. registry <-> .claude/skills and .agents/skills parity; every agent in both host formats
+ 13. registry <-> .claude/skills + extended/skills and .agents/skills parity; every agent in both host formats
  14. generated trees match a fresh projection (project.py all --dry-run plans 0 writes)
  15. line caps; CLAUDE.md shares no 16-word run with AGENTS.md; no TODO markers in
      system-authored files
@@ -297,11 +297,14 @@ def check_system(reg):
     except Exception as e:  # noqa: BLE001 - report any parse failure
         bad.append(f"templates/run.json is invalid JSON: {e}")
 
+    import project  # the Claude tiers (core / extended / plugin-sourced) are defined once, in project.py
     have = {}
-    for host, rel in (("claude", ".claude/skills"), ("codex", ".agents/skills")):
+    trees = (("claude", ".claude/skills"), ("claude", "extended/skills"), ("codex", ".agents/skills"))
+    for host, rel in trees:
         d = os.path.join(ROOT, rel)
-        have[host] = {n for n in os.listdir(d) if os.path.isdir(os.path.join(d, n))} if os.path.isdir(d) else set()
-        for n in sorted(have[host]):
+        found = {n for n in os.listdir(d) if os.path.isdir(os.path.join(d, n))} if os.path.isdir(d) else set()
+        have[host] = have.get(host, set()) | found
+        for n in sorted(found):
             p = os.path.join(d, n, "SKILL.md")
             if not os.path.isfile(p):
                 bad.append(f"{rel}/{n}: no SKILL.md")
@@ -311,23 +314,31 @@ def check_system(reg):
                 bad.append(f"{rel}/{n}: frontmatter missing or name mismatch")
             elif not re.search(r"^description:\s*\S", fm, re.M):
                 bad.append(f"{rel}/{n}: missing description")
+            elif host == "claude" and not re.search(r"^description:\s*[\"']?Use when ", fm, re.M):
+                bad.append(f"{rel}/{n}: description does not start with 'Use when'")
     ids = {r["id"] for r in reg}
     for r in reg:
         if r["status"] == "stub" or not r["enabled"]:
             continue
-        for host, rel in (("claude", ".claude/skills"), ("codex", ".agents/skills")):
+        for host, rel in (("claude", ".claude/skills or extended/skills"), ("codex", ".agents/skills")):
+            if host == "claude" and r["id"] in project.PLUGIN_SOURCED:
+                continue  # its one source is the installed plugin of the same name
             if host in r["hosts"] and r["id"] not in have[host]:
                 bad.append(f"registry id {r['id']} ({host} host) has no {rel} folder")
-    for host, rel in (("claude", ".claude/skills"), ("codex", ".agents/skills")):
+    for host, rel in (("claude", ".claude/skills or extended/skills"), ("codex", ".agents/skills")):
         for n in sorted(have[host] - ids):
             bad.append(f"{rel}/{n} has no registry record")
+    core = [n for n in os.listdir(os.path.join(ROOT, ".claude", "skills"))
+            if os.path.isdir(os.path.join(ROOT, ".claude", "skills", n))]
+    if len(core) > project.CORE_SKILL_LIMIT:
+        bad.append(f"core plugin has {len(core)} skills (limit {project.CORE_SKILL_LIMIT})")
 
     for f in os.listdir(os.path.join(LIB, "agents")):
         if not f.endswith(".md") or f == "README.md":
             continue
         n = f[:-3]
-        if not os.path.isfile(os.path.join(ROOT, ".claude", "agents", f)):
-            bad.append(f"agent {n} missing .claude/agents/{f}")
+        if not any(os.path.isfile(os.path.join(ROOT, t, "agents", f)) for t in (".claude", "extended")):
+            bad.append(f"agent {n} missing .claude/agents/{f} and extended/agents/{f}")
         toml = os.path.join(ROOT, ".codex", "agents", f"{n}.toml")
         if not os.path.isfile(toml):
             bad.append(f"agent {n} missing .codex/agents/{n}.toml")
@@ -351,15 +362,16 @@ def check_system(reg):
 
     # plugin manifest: every component path exists inside the repo (claude plugin validate
     # is the authoritative check; this catches the drift project.py cannot see)
-    pj = os.path.join(ROOT, ".claude-plugin", "plugin.json")
-    if not os.path.isfile(pj):
-        bad.append("missing .claude-plugin/plugin.json (run `python library/tools/project.py plugin`)")
-    else:
+    for proot in (ROOT, os.path.join(ROOT, "extended")):
+        pj = os.path.join(proot, ".claude-plugin", "plugin.json")
+        if not os.path.isfile(pj):
+            bad.append(f"missing {os.path.relpath(pj, ROOT)} (run `python library/tools/project.py plugin`)")
+            continue
         manifest = json.load(open(pj, encoding="utf-8"))
         paths = [manifest.get("skills", "")] + list(manifest.get("agents", []))
         for rel in filter(None, paths):
-            if not rel.startswith("./") or not os.path.exists(os.path.join(ROOT, rel)):
-                bad.append(f"plugin.json path {rel!r} must start with ./ and exist")
+            if not rel.startswith("./") or not os.path.exists(os.path.join(proot, rel)):
+                bad.append(f"{os.path.relpath(pj, ROOT)} path {rel!r} must start with ./ and exist")
 
     for rel, cap in LINE_CAPS.items():
         p = os.path.join(ROOT, rel)

@@ -1,6 +1,6 @@
 ---
 name: convenium-design-taste-interview
-description: Path A of the taste-profile system. Runs a structured interview that is a 1:1 walk through taste-profile.schema.json's fields, producing a complete saved profile. Trigger phrases - "build my taste profile", "interview me about design preferences", "let's figure out my style". Do NOT use when a style is already picked - use convenium-design-style-picker instead, which runs a shorter residual version of this same question set.
+description: "Use when the owner wants a bespoke taste profile built from a full interview over every field of the taste-profile schema."
 ---
 
 # Convenium.Design Taste Interview

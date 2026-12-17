@@ -1,6 +1,6 @@
 ---
 name: brand-identity-studio
-description: Produce a professional brand identity and logo with AI image generation plus an open-source vector pipeline - brief, moodboard, 20+ rendered options from a vector-native model, shortlist, refinement, vectorise, construct and clean up, lockups, quality bar, clearance, export set. Use when a client needs a logo, mark, mascot or identity system, or when a logo sketch was rejected. Logo options are rendered images from the exploration pipeline, never hand-coded SVG sketches.
+description: "Use when a client needs a logo or identity system: rendered options from an image model, shortlist, vectorise, lockups, export set."
 ---
 
 # Brand Identity Studio

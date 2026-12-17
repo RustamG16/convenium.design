@@ -1,6 +1,6 @@
 ---
 name: scroll-scrubbed-visual-sequence
-description: Build reversible scroll-controlled visual transformations with a pinned or sticky stage, normalized progress, and video, image-sequence, canvas, SVG, or DOM renderers. Use for hero transformations, product assembly, interface state walkthroughs, object rotation, diagrams, or photo sequences that must move forward and backward with native scrolling.
+description: "Use when a visual must transform forward and backward with native scrolling: a pinned stage driven by one progress value with video, image-sequence, canvas, SVG or DOM renderers."
 license: MIT
 ---
 

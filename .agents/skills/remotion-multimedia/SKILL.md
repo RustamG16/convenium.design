@@ -1,6 +1,6 @@
 ---
 name: remotion-multimedia
-description: Interacting with Mediabunny
+description: "Use when a Remotion project must read or process media with Mediabunny."
 version: 4.0.506
 ---
 

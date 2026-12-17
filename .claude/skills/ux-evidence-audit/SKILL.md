@@ -1,6 +1,6 @@
 ---
 name: ux-evidence-audit
-description: Diagnose an existing website page with browser, source, content, accessibility, responsive, and available analytics evidence before design work begins. Use for redesigns, weak-performing pages, visual-quality reviews, conversion problems, or unclear interfaces where causes must be prioritized before concepts.
+description: "Use when an existing page must be diagnosed before design work: collects browser, source, content, accessibility and analytics evidence and ranks the causes."
 ---
 
 # UX Evidence Audit

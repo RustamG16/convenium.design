@@ -1,6 +1,6 @@
 ---
 name: olympus-design-director
-description: Orchestrate an evidence-based redesign through intake, audit, one direction resolved at intake, human approval, asset planning, implementation, analytics, and browser QA. Use when a user asks to improve, repair, redesign, or elevate a page and needs coherent routing rather than every design capability at once.
+description: "Use when a page or site must be designed, redesigned or built end to end: routes intake, audit, one direction, owner approval, assets, build and browser QA in order."
 ---
 
 # Olympus Design Director

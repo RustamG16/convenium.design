@@ -1,6 +1,6 @@
 ---
 name: cinematic-copy-handoff
-description: Design the visitor story before cinematic concepts, then carry it into the render and build. Use for bilingual marketing sites with scroll-scrubbed video, WebGL or parallax.
+description: "Use when a cinematic site with scroll-scrubbed video, WebGL or parallax needs its visitor story written before concepts and carried into the render and the build."
 ---
 
 # Cinematic copy handoff

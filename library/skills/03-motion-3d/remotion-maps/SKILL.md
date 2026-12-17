@@ -1,6 +1,6 @@
 ---
 name: remotion-maps
-description: Remotion Map animation knowledge
+description: "Use when a map animation must be made in Remotion."
 version: 4.0.506
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: visual-qa
-description: Verify an implemented website redesign against the approved direction using browser screenshots, responsive and interaction states, accessibility basics, reduced motion, runtime health, content, assets, and performance evidence. Use after a working implementation exists; the QA repair loop is bounded by AGENTS.md.
+description: "Use when a built page must be checked against the approved direction in a real browser: screenshots, responsive and interaction states, accessibility, reduced motion, performance."
 ---
 
 # Visual QA

@@ -1,6 +1,6 @@
 ---
 name: asset-director
-description: Define, source, generate, and govern the visual media required by an approved website concept through an explicit asset manifest. Use after concept selection when photography, illustration, video, renders, textures, icons, or transformations are missing; require approval before external generation or purchase.
+description: "Use when an approved concept needs photos, video, renders, textures or icons: writes the asset manifest and asks for approval before any generation or purchase."
 ---
 
 # Asset Director

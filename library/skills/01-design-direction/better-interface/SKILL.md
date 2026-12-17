@@ -1,6 +1,6 @@
 ---
 name: better-interface
-description: Combines all of the `better-*` skills into a single review across accessibility, layout, writing, typography, color and UI polish.
+description: "Use when one combined interface review is wanted across accessibility, layout, writing, typography, colour and UI polish."
 license: MIT
 ---
 

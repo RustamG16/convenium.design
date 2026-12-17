@@ -1699,6 +1699,19 @@
    "agents": [
     "design-engineer"
    ]
+  },
+  {
+   "skill": "blender-scroll-scenes",
+   "source": "library",
+   "category": "03-motion-3d",
+   "phase": "unrouted",
+   "produces": "layered Blender renders (colour, depth, alpha), a camera path mapped to scroll progress, depth-map parallax and idle motion",
+   "good_for": [
+    "cinematic-site",
+    "motion"
+   ],
+   "not_for": "pages without a filmed or rendered scroll scene",
+   "agents": []
   }
  ]
 }

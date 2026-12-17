@@ -3,12 +3,17 @@
   "owner": {
     "name": "Rustam Gurbanov"
   },
-  "description": "Convenium.Design design system \u2014 one plugin, rooted at this repository.",
+  "description": "Convenium.Design design system: the core plugin and the extended plugin, from this repository.",
   "plugins": [
     {
       "name": "convenium-design",
       "source": "./",
-      "description": "Gated design agency: a Brand DNA strategist, one Design Director and six specialists that take a business from intake to a verified, built design."
+      "description": "Convenium.Design core: a planner (design-director), a builder (design-engineer) and a blind reviewer (site-critic), with one skill per job for a cinematic website."
+    },
+    {
+      "name": "convenium-design-extended",
+      "source": "./extended",
+      "description": "Convenium.Design extended set: every library skill and agent outside the core plugin. Install only when a run needs one of them."
     }
   ]
 }

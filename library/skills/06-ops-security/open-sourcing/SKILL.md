@@ -1,6 +1,6 @@
 ---
 name: open-sourcing
-description: This skill should be used when the user asks to "open source this project", "prepare this repository for public release", "make this repo public", "check open-source readiness", "choose a license for this project", or "set up release automation" ahead of a public launch. Provides a release-readiness workflow covering secrets hygiene, licensing, documentation, CI, and language-specific packaging.
+description: "Use when a repository is being prepared for public release: licence, readiness checks and what must not be published."
 ---
 
 # Open-Sourcing a Repository

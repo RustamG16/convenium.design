@@ -1,6 +1,6 @@
 ---
 name: domain-and-hosting-plan
-description: Check and secure a domain through the GoDaddy connector, then size the hosting (static shell, backend, database, object storage, bandwidth) for a project's current footprint and a stated growth factor. Use for "buy a domain", "is example.com available", "which server do we need", "how much storage", "plan hosting for 5x growth", "point the domain at Vercel/Supabase/cPanel".
+description: "Use when a domain must be checked or secured and hosting sized for a project's current footprint and expected growth."
 ---
 
 # Domain + hosting plan

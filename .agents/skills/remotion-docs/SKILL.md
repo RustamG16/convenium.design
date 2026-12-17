@@ -1,6 +1,6 @@
 ---
 name: remotion-docs
-description: Search Remotion documentation
+description: "Use when the Remotion documentation must be searched."
 version: 4.0.506
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: gesture-patterns
-description: Design gesture interactions for touch and pointer — swipe, drag, long-press, and their discoverability. Use when input is gestural. For OS-standard gestures on iOS and Android, use `platform-conventions` (ui-design).
+description: "Use when touch or pointer gestures (swipe, drag, long-press) must be designed and made discoverable."
 license: MIT
 ---
 

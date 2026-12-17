@@ -1,6 +1,6 @@
 ---
 name: remotion-render
-description: Export a Remotion video
+description: "Use when a Remotion video must be rendered and exported."
 version: 4.0.506
 ---
 

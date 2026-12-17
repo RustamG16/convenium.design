@@ -1,6 +1,6 @@
 ---
 name: gamified-ui
-description: Design and build gamified web and app interfaces (XP and levels, streaks, achievements, progress, quests, leaderboards, celebration feedback), committing every number before code and passing an ethics gate. Use when a product, tool, dashboard or learning surface should reward progress, when the user says gamify, XP, level up, streak, badge, achievement, quest, leaderboard, progress bar, reward or celebration, or when an existing gamified UI feels hollow, grindy or manipulative. Use octalysis-gamification to audit motivation and game-feel for feedback intensity. This skill owns the mechanics, the numbers and the UI states.
+description: "Use when a gamified interface must be designed and built (XP, levels, streaks, achievements, quests, leaderboards) with numbers fixed before code."
 ---
 
 # Gamified UI

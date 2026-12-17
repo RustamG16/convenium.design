@@ -1,6 +1,6 @@
 ---
 name: threejs-build
-description: Implement an approved Three.js scene on a website. Owns the GLB pipeline (export, meshopt or Draco compression, KTX2 textures), the renderer and lighting setup, pointer picking with raycast hover, DOM-projected controls that keep the scene accessible, device-pixel-ratio and quality tiers, the render loop and its pauses, full disposal, and the reduced-motion, no-WebGL and context-loss fallbacks with phone GPU budgets. Use only after webgl-experience returned a go verdict and a WebGL contract; it builds that contract and does not decide whether 3D is justified.
+description: "Use when an approved Three.js scene must be built after webgl-experience said go: GLB pipeline, renderer, picking, quality tiers, disposal and no-WebGL fallbacks."
 ---
 
 # Three.js build

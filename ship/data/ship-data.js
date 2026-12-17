@@ -1129,7 +1129,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Content",
       "defaultOn": false,
       "routed": true,
-      "line": "Define visitor questions, offer and service demonstrations before art direction"
+      "line": "Use when a cinematic site with scroll-scrubbed video, WebGL or parallax needs its visitor story written before concepts and carried into the render and the buil"
     },
     {
       "id": "threejs-build",
@@ -1138,7 +1138,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Production",
       "defaultOn": false,
       "routed": true,
-      "line": "Implement an approved Three.js scene with phone GPU budgets and fallbacks"
+      "line": "Use when an approved Three.js scene must be built after webgl-experience said go: GLB pipeline, renderer, picking, quality tiers, disposal and no-WebGL fallback"
     },
     {
       "id": "mobile-web-app",
@@ -1147,7 +1147,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Web Build",
       "defaultOn": false,
       "routed": true,
-      "line": "Compose a page phone-first at 390 px and build it as a home-screen web app"
+      "line": "Use when a page must be composed phone-first at 390 px or behave as a home-screen web app: first viewport, thumb reach, manifest, safe areas, viewport units, se"
     },
     {
       "id": "animate",
@@ -1156,7 +1156,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Motion",
       "defaultOn": false,
       "routed": true,
-      "line": "Build an animation from scratch, making the decisions in the order that determines whether it feels right — should it animate at all, what purpose, which tool, "
+      "line": "Use when something must be animated from scratch: decides whether to animate, why, with which tool, properties, curve and duration, then writes the code."
     },
     {
       "id": "animation-vocabulary",
@@ -1165,7 +1165,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Motion",
       "defaultOn": false,
       "routed": false,
-      "line": "Reverse-lookup glossary that turns a vague description of a web animation or motion effect into its exact term (\"the bouncy thing when a popover opens\" → Pop in"
+      "line": "Use when a vague description of a motion effect needs its exact name (for example the bouncy popover open is a pop-in)."
     },
     {
       "id": "convenium-design-style-picker",
@@ -1174,7 +1174,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Taste",
       "defaultOn": false,
       "routed": true,
-      "line": "Path B of the taste-profile system"
+      "line": "Use when the owner wants to pick one of the built-in design doctrines as a style and fill the rest of the taste profile with a short interview."
     },
     {
       "id": "convenium-design-taste-interview",
@@ -1183,7 +1183,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Taste",
       "defaultOn": false,
       "routed": true,
-      "line": "Path A of the taste-profile system"
+      "line": "Use when the owner wants a bespoke taste profile built from a full interview over every field of the taste-profile schema."
     },
     {
       "id": "apple-design",
@@ -1192,7 +1192,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Craft",
       "defaultOn": true,
       "routed": true,
-      "line": "Applies Apple-inspired purpose, agency, familiarity, simplicity, typography, material restraint, and fluid interaction principles to the cross-platform desktop "
+      "line": "Use when building or reviewing Apple-style gesture UI on the web: springs, drag, swipe and sheets, momentum, interruptible transitions, materials, optical type."
     },
     {
       "id": "asset-director",
@@ -1201,7 +1201,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Production",
       "defaultOn": false,
       "routed": true,
-      "line": "Plans required media, provenance, rights, and fallbacks."
+      "line": "Use when an approved concept needs photos, video, renders, textures or icons: writes the asset manifest and asks for approval before any generation or purchase."
     },
     {
       "id": "award-rubric",
@@ -1210,7 +1210,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Direction",
       "defaultOn": false,
       "routed": true,
-      "line": "Independently critique and score the single frozen website direction against an approved brief using design, usability, creativity, content, and delivery-risk e"
+      "line": "Use when a frozen direction or a finished build needs an independent score against the approved brief; it may reject but never authors a replacement."
     },
     {
       "id": "awwwards-web-design",
@@ -1219,7 +1219,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Craft",
       "defaultOn": false,
       "routed": true,
-      "line": "Adds premium editorial craft after hierarchy is stable."
+      "line": "Use when a high-end marketing or portfolio site should reach award level from reference analysis, GSAP motion and editorial typography."
     },
     {
       "id": "concept-studio",
@@ -1228,7 +1228,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Direction",
       "defaultOn": true,
       "routed": true,
-      "line": "Produce the one website redesign direction the approved brief specifies — in full: layout, typography, media, motion, mobile behavior, asset needs, and risk"
+      "line": "Use when the approved brief needs its one design direction written in full (layout, type, media, motion, mobile, assets, risk) before any build."
     },
     {
       "id": "copy-editing",
@@ -1237,7 +1237,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Content",
       "defaultOn": false,
       "routed": true,
-      "line": "Edit implemented interface copy in focused passes (clarity, concision, consistency, voice) without changing the approved message"
+      "line": "Use when existing marketing copy must be edited, proofread, tightened or refreshed rather than rewritten from scratch."
     },
     {
       "id": "copywriting",
@@ -1246,7 +1246,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Content",
       "defaultOn": false,
       "routed": true,
-      "line": "Write the interface's copy against the approved direction and primary action - headline, subheads, body, CTAs, and empty/error/loading-state text"
+      "line": "Use when marketing copy for a page must be written or rewritten: headlines, value proposition, hero, calls to action, feature and pricing text."
     },
     {
       "id": "customer-research",
@@ -1255,7 +1255,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Research",
       "defaultOn": false,
       "routed": true,
-      "line": "Synthesise existing customer evidence (interviews, tickets, reviews, surveys) into the user, their primary task, and their language, to ground the brief"
+      "line": "Use when customer research must be run or synthesized: interviews, surveys, reviews, support tickets, forums, personas and jobs to be done."
     },
     {
       "id": "design-analytics",
@@ -1264,7 +1264,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Measurement",
       "defaultOn": false,
       "routed": true,
-      "line": "Connects design hypotheses to a minimal event contract."
+      "line": "Use when a redesign with a business goal must be tied to measured behaviour: baseline, hypothesis, event contract, guardrails and readout plan."
     },
     {
       "id": "emil-design-eng",
@@ -1282,7 +1282,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Craft",
       "defaultOn": false,
       "routed": true,
-      "line": "Anti-slop frontend build for company, product, shop, SaaS and game sites: plain copy, one system, one section per screen, real photographs and product UI, a dea"
+      "line": "Use when a company, product, shop or SaaS site must avoid a generic AI look: plain copy, one system, one section per screen, real photos."
     },
     {
       "id": "find-animation-opportunities",
@@ -1291,7 +1291,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Motion",
       "defaultOn": false,
       "routed": false,
-      "line": "Search a codebase or UI for places that don't animate but should, and reject everything that shouldn't"
+      "line": "Use when a codebase or UI should be searched for places that ought to animate; read-only, proposes motion with exact values."
     },
     {
       "id": "garden-beautiful-article",
@@ -1300,7 +1300,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Docs",
       "defaultOn": false,
       "routed": false,
-      "line": "把用户提供的素材（网页 URL / PDF / DOCX / Markdown / 纯文本 / 截图 / 粘贴材料）编辑、设计成一篇美丽的、可离线打开和分享的**单文件 HTML 网页文章**。基于 reacticle 组件协议：不手写裸 HTML/CSS，而用语义组件 + 受主题约束的 Raw 自由层；按 sourc"
+      "line": "Use when a URL, PDF, DOCX, Markdown or pasted text must become a designed single-file HTML article that works offline."
     },
     {
       "id": "garden-gpt-image-2",
@@ -1309,7 +1309,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Media",
       "defaultOn": false,
       "routed": false,
-      "line": "面向 GPT Image 2 的图像生成 / 编辑技能。可在 3 种环境下使用：(A) Garden 本地模式，通过 OpenAI 兼容接口直接出图并落盘；(B) Host-Native 模式，把本 Skill 当作提示词工程指引，把渲染好的 prompt 交给宿主 Agent 自带的图像工具出图；(C) Adviso"
+      "line": "Use when an image must be generated or edited with GPT Image 2 from structured prompt templates (posters, UI, products, infographics)."
     },
     {
       "id": "garden-web-design-engineer",
@@ -1318,7 +1318,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Web Build",
       "defaultOn": false,
       "routed": false,
-      "line": "Build or redesign polished browser-rendered visual artifacts with HTML/CSS/JavaScript/React: pages, dashboards, prototypes, slide decks, animations, UI mockups,"
+      "line": "Use when a polished browser artifact must be built in HTML, CSS, JavaScript or React: page, dashboard, prototype, slide deck, animation or mockup."
     },
     {
       "id": "garden-web-video-presentation",
@@ -1327,7 +1327,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Docs",
       "defaultOn": false,
       "routed": false,
-      "line": "把一篇文章或口播稿，做成\"看起来像视频\"的点击驱动 16:9 网页演示，可选合成口播音频。流程：原始文章 → **一次产出**口播稿 + outline 开发计划 → 用户**一次对齐** 5 件事（稿子 / outline / 主题 / 素材 / 开发模式）→ 网页开发（逐章 / 顺序 / 并行）→ 可选音频合成（p"
+      "line": "Use when an article or script must become a click-driven 16:9 web presentation that looks like a video, with optional voice-over audio."
     },
     {
       "id": "gsap-core",
@@ -1408,7 +1408,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Media",
       "defaultOn": false,
       "routed": true,
-      "line": "Brand-kit mockups through Higgsfield: logo, packaging, signage, merch, social graphics"
+      "line": "Use when a full brand kit must be made or extended with Higgsfield: palette, logo marks, type, mockups, packaging, signage and brandbook."
     },
     {
       "id": "higgsfield-generate",
@@ -1417,7 +1417,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Media",
       "defaultOn": false,
       "routed": false,
-      "line": "Generate images/videos/3D assets/audio via Higgsfield AI"
+      "line": "Use when an image, video, 3D asset or audio clip must be generated with Higgsfield (GPT Image 2, Seedance, Nano Banana, Marketing Studio, Seed Audio)."
     },
     {
       "id": "higgsfield-marketplace-cards",
@@ -1426,7 +1426,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Media",
       "defaultOn": false,
       "routed": false,
-      "line": "Generate marketplace product image cards through Higgsfield: compliant main image, secondary product images, and A+ style content modules"
+      "line": "Use when marketplace listing images must be made with Higgsfield: compliant main image, secondary images and A+ content modules."
     },
     {
       "id": "higgsfield-product-photoshoot",
@@ -1435,7 +1435,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Media",
       "defaultOn": false,
       "routed": true,
-      "line": "Product and brand stills through Higgsfield (GPT Image 2)"
+      "line": "Use when brand-quality product images must be made with Higgsfield: studio, lifestyle, hero banner, carousel, ad creative or try-on."
     },
     {
       "id": "higgsfield-soul-id",
@@ -1444,7 +1444,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Media",
       "defaultOn": false,
       "routed": false,
-      "line": "Train a Soul Character — a personalized model on a person's face that Higgsfield uses for identity-faithful image and video generation"
+      "line": "Use when a Soul Character (a face-trained identity model) must be trained in Higgsfield for identity-faithful images and video."
     },
     {
       "id": "higgsfield-video-explainer",
@@ -1453,7 +1453,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Media",
       "defaultOn": false,
       "routed": false,
-      "line": "Build a complete non-photoreal narrated explainer or story video from ordered 10-second blocks: one narrator, one universal style key, one Seed Audio take and o"
+      "line": "Use when a narrated non-photoreal explainer or story video must be built in Higgsfield from ordered ten-second blocks."
     },
     {
       "id": "higgsfield-websites",
@@ -1462,7 +1462,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Media",
       "defaultOn": false,
       "routed": false,
-      "line": "Build, edit, and deploy full-stack websites, apps and games via the Higgsfield CLI (`higgsfield website …`)"
+      "line": "Use when a full-stack website, app or game must be built, edited or deployed through the Higgsfield CLI."
     },
     {
       "id": "higgsfield-youtube-thumbnail",
@@ -1471,7 +1471,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Media",
       "defaultOn": false,
       "routed": false,
-      "line": "Create high-click-through YouTube thumbnails and vertical video covers through the Higgsfield CLI"
+      "line": "Use when a YouTube thumbnail or vertical video cover must be made through the Higgsfield CLI."
     },
     {
       "id": "image",
@@ -1480,7 +1480,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Media",
       "defaultOn": false,
       "routed": false,
-      "line": "When the user wants to create, generate, edit, or optimize images for marketing — blog heroes, social graphics, product mockups, profile banners, listing visual"
+      "line": "Use when marketing images must be created, edited or optimized: blog heroes, social graphics, mockups, banners, OG images, compression."
     },
     {
       "id": "impeccable",
@@ -1498,7 +1498,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Motion",
       "defaultOn": false,
       "routed": false,
-      "line": "Survey a codebase's animation and motion code as a senior motion advisor, then produce a prioritized audit and self-contained implementation plans for other age"
+      "line": "Use when a codebase's motion code needs a senior audit and prioritized implementation plans for other agents; read-only on source code."
     },
     {
       "id": "olympus-design-director",
@@ -1507,7 +1507,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Orchestration",
       "defaultOn": true,
       "routed": true,
-      "line": "Orchestrate an evidence-based redesign through intake, audit, one direction resolved at intake, human approval, asset planning, implementation, analytics, and b"
+      "line": "Use when a page or site must be designed, redesigned or built end to end: routes intake, audit, one direction, owner approval, assets, build and browser QA in o"
     },
     {
       "id": "pick-ui-library",
@@ -1516,7 +1516,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Web Build",
       "defaultOn": false,
       "routed": false,
-      "line": "Pick the right library for a given frontend task from a curated, opinionated list — numbers, OTP inputs, charts, command menus, virtualization, drag and drop, t"
+      "line": "Use when the owner explicitly asks which frontend library to use for a task such as charts, command menus, drag and drop or toasts."
     },
     {
       "id": "project-scaffold",
@@ -1525,7 +1525,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Engineering",
       "defaultOn": false,
       "routed": false,
-      "line": "Use at the start of any new project or major feature, before writing implementation code"
+      "line": "Use when a new project or major feature starts, before code: writes the context files an agent needs and scaffolds the project."
     },
     {
       "id": "prototype",
@@ -1534,7 +1534,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Web Build",
       "defaultOn": false,
       "routed": false,
-      "line": "Build multiple genuinely different versions of a UI piece you describe, rendered behind a visual picker so you can flip through them live and promote the one th"
+      "line": "Use when the owner explicitly asks for several genuinely different versions of a UI piece behind a live picker."
     },
     {
       "id": "reference-deconstruction",
@@ -1543,7 +1543,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Evidence",
       "defaultOn": true,
       "routed": true,
-      "line": "Extracts transferable visual logic without copying expression."
+      "line": "Use when a named reference site, moodboard, screenshot or reel should shape the direction: extracts its transferable visual logic without copying it."
     },
     {
       "id": "remotion-best-practices",
@@ -1552,7 +1552,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Motion",
       "defaultOn": false,
       "routed": true,
-      "line": "Router for Remotion skills: pick create, markup or render."
+      "line": "Use when any Remotion video work starts: routes to the right Remotion skill."
     },
     {
       "id": "remotion-captions",
@@ -1561,7 +1561,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Motion",
       "defaultOn": false,
       "routed": false,
-      "line": "Transcribing, displaying and animating captions"
+      "line": "Use when captions must be transcribed, displayed or animated in a Remotion video."
     },
     {
       "id": "remotion-create",
@@ -1570,7 +1570,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Motion",
       "defaultOn": false,
       "routed": true,
-      "line": "Create a new Remotion video project."
+      "line": "Use when a new Remotion video project must be created."
     },
     {
       "id": "remotion-docs",
@@ -1579,7 +1579,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Motion",
       "defaultOn": false,
       "routed": false,
-      "line": "Search Remotion documentation"
+      "line": "Use when the Remotion documentation must be searched."
     },
     {
       "id": "remotion-interactivity",
@@ -1588,7 +1588,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Motion",
       "defaultOn": false,
       "routed": false,
-      "line": "Structure Remotion markup for interactivity"
+      "line": "Use when Remotion markup must be structured for interactivity."
     },
     {
       "id": "remotion-maps",
@@ -1597,7 +1597,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Motion",
       "defaultOn": false,
       "routed": false,
-      "line": "Remotion Map animation knowledge"
+      "line": "Use when a map animation must be made in Remotion."
     },
     {
       "id": "remotion-markup",
@@ -1606,7 +1606,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Motion",
       "defaultOn": false,
       "routed": true,
-      "line": "Remotion content, animation and effects practices."
+      "line": "Use when Remotion content, animation or effects are being written."
     },
     {
       "id": "remotion-multimedia",
@@ -1615,7 +1615,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Motion",
       "defaultOn": false,
       "routed": false,
-      "line": "Interacting with Mediabunny"
+      "line": "Use when a Remotion project must read or process media with Mediabunny."
     },
     {
       "id": "remotion-render",
@@ -1624,7 +1624,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Motion",
       "defaultOn": false,
       "routed": true,
-      "line": "Render and export a Remotion video."
+      "line": "Use when a Remotion video must be rendered and exported."
     },
     {
       "id": "remotion-saas",
@@ -1633,7 +1633,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Motion",
       "defaultOn": false,
       "routed": false,
-      "line": "Build an app with Remotion"
+      "line": "Use when an app must be built on top of Remotion."
     },
     {
       "id": "remotion-studio",
@@ -1642,7 +1642,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Motion",
       "defaultOn": false,
       "routed": false,
-      "line": "Preview a Remotion video"
+      "line": "Use when a Remotion video must be previewed in Remotion Studio."
     },
     {
       "id": "remotion-upgrade",
@@ -1651,7 +1651,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Motion",
       "defaultOn": false,
       "routed": false,
-      "line": "Upgrade Remotion, and related packages"
+      "line": "Use when Remotion and its related packages must be upgraded."
     },
     {
       "id": "review-animations",
@@ -1660,7 +1660,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Motion",
       "defaultOn": false,
       "routed": false,
-      "line": "Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy"
+      "line": "Use when animation and motion code must be reviewed against a high craft bar; flags by default, approval is earned."
     },
     {
       "id": "site-architecture",
@@ -1669,7 +1669,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Web Build",
       "defaultOn": false,
       "routed": true,
-      "line": "Plan the page/route hierarchy, navigation model, URL structure, and internal linking so the redesign has a defensible information architecture before layout"
+      "line": "Use when a site's pages, navigation, URL structure or internal links must be planned or restructured."
     },
     {
       "id": "superpowers-brainstorming",
@@ -1804,7 +1804,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Craft",
       "defaultOn": true,
       "routed": true,
-      "line": "Establishes product cognition, task journeys, progressive disclosure, recovery states, mobile priorities, and frontend governance."
+      "line": "Use when frontend work changes a product surface and needs a UI/UX quality gate: critique, states, accessibility, layout and governance docs."
     },
     {
       "id": "ux-evidence-audit",
@@ -1813,7 +1813,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Evidence",
       "defaultOn": true,
       "routed": true,
-      "line": "Diagnoses source, browser, responsive, accessibility, and content evidence."
+      "line": "Use when an existing page must be diagnosed before design work: collects browser, source, content, accessibility and analytics evidence and ranks the causes."
     },
     {
       "id": "video",
@@ -1822,7 +1822,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Motion",
       "defaultOn": false,
       "routed": true,
-      "line": "Entry point for any video, reel or brand-film request; routes production to ../convenium-mediastudio."
+      "line": "Use when video content must be produced with AI tools or code: generation, avatars, programmatic video, or matching a reference edit."
     },
     {
       "id": "visual-qa",
@@ -1831,7 +1831,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Verification",
       "defaultOn": true,
       "routed": true,
-      "line": "Verify an implemented website redesign against the approved direction using browser screenshots, responsive and interaction states, accessibility basics, reduce"
+      "line": "Use when a built page must be checked against the approved direction in a real browser: screenshots, responsive and interaction states, accessibility, reduced m"
     },
     {
       "id": "webgl-experience",
@@ -1840,7 +1840,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Production",
       "defaultOn": false,
       "routed": true,
-      "line": "Tests whether 3D has communication value and specifies a bounded fallback."
+      "line": "Use when an approved concept may need WebGL: decides whether 3D earns its place and specifies a bounded Three.js experience with fallbacks."
     },
     {
       "id": "product-marketing",
@@ -1849,7 +1849,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Research",
       "defaultOn": false,
       "routed": true,
-      "line": "Structure a business's offer, audience, ICP and positioning into a reusable context the Brand DNA is built on"
+      "line": "Use when the product marketing context (product, audience, positioning) must be written or updated before other marketing work."
     },
     {
       "id": "competitor-profiling",
@@ -1858,7 +1858,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Research",
       "defaultOn": false,
       "routed": true,
-      "line": "Profile a business's competitors from their URLs — offer, positioning, pricing, and how they present themselves visually — so the brand can stand apart"
+      "line": "Use when competitors must be researched from their URLs into structured competitor profiles."
     },
     {
       "id": "open-sourcing",
@@ -1867,7 +1867,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Engineering",
       "defaultOn": false,
       "routed": false,
-      "line": "Trail of Bits release-readiness workflow: full-history secret scanning before anything else, licensing, docs, and GitHub Actions hardening (SHA-pinned actions, "
+      "line": "Use when a repository is being prepared for public release: licence, readiness checks and what must not be published."
     },
     {
       "id": "implementing-secret-scanning-with-gitleaks",
@@ -1876,7 +1876,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Engineering",
       "defaultOn": false,
       "routed": false,
-      "line": "Gitleaks secret scanning: full-history scans, pre-commit hooks, CI integration, custom rules, baselines and the rotate-then-clean remediation flow"
+      "line": "Use when Gitleaks must be set up to find and block hardcoded secrets in git: pre-commit hook, CI, custom rules and baseline."
     },
     {
       "id": "static-site-apache-deploy",
@@ -1885,7 +1885,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Engineering",
       "defaultOn": false,
       "routed": false,
-      "line": "Deploy a static site to Apache/cPanel (GoDaddy): security audit, root-served build, .htaccess (redirects, HTTPS gate, headers, Report-Only CSP, caching, compres"
+      "line": "Use when a static site must be deployed to Apache shared hosting such as cPanel: security audit, .htaccess, headers, caching, deploy workflow."
     },
     {
       "id": "domain-and-hosting-plan",
@@ -1894,7 +1894,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Engineering",
       "defaultOn": false,
       "routed": false,
-      "line": "Check and secure a domain through the GoDaddy connector (availability, cart guidance, owner-only purchase) and size hosting - static shell, backend, database, o"
+      "line": "Use when a domain must be checked or secured and hosting sized for a project's current footprint and expected growth."
     },
     {
       "id": "octalysis-gamification",
@@ -1903,7 +1903,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Direction",
       "defaultOn": false,
       "routed": false,
-      "line": "Analyse or design motivation with Yu-kai Chou's Octalysis Framework: 8 core drives, white vs black hat, player lifecycle and player types (levels 1-3)"
+      "line": "Use when a product, app or website must be analyzed through the Octalysis gamification framework."
     },
     {
       "id": "ethical-gamification-systems",
@@ -1912,7 +1912,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Direction",
       "defaultOn": false,
       "routed": false,
-      "line": "Design non-coercive gamification: mission loops, mastery-based progress, utility rewards, bounded token/credit spend, truthful status labels (verified, user-rep"
+      "line": "Use when missions, progression, rewards, streaks or retention loops must be designed with safeguards against manipulation."
     },
     {
       "id": "game-feel",
@@ -1921,7 +1921,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Motion",
       "defaultOn": false,
       "routed": false,
-      "line": "Add juice: layered, transient feedback (pop, shake, flash, number pop) scaled by small/medium/large importance tiers"
+      "line": "Use when actions must feel satisfying: screen shake, hit-stop, eased motion, squash and stretch, layered audio-visual feedback."
     },
     {
       "id": "gamified-ui",
@@ -1930,7 +1930,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Web Build",
       "defaultOn": false,
       "routed": false,
-      "line": "Design and build gamified web/app UI - XP and levels, streaks, achievements, progress, quests, leaderboards, celebration tiers - with every number committed to "
+      "line": "Use when a gamified interface must be designed and built (XP, levels, streaks, achievements, quests, leaderboards) with numbers fixed before code."
     },
     {
       "id": "mobile-app-shell",
@@ -1939,7 +1939,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Web Build",
       "defaultOn": false,
       "routed": true,
-      "line": "Rebuild a site's phone experience when mobile pages are too long, unoptimized or below current standards"
+      "line": "Use when an already built site's phone experience must be rebuilt: screen budgets, touch targets, phone scroll-scrub, tab bar, safe areas."
     },
     {
       "id": "scroll-scrubbed-visual-sequence",
@@ -1948,7 +1948,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Motion",
       "defaultOn": false,
       "routed": true,
-      "line": "Build reversible scroll-controlled visual transformations with a pinned or sticky stage, normalized progress, and video, image-sequence, canvas, SVG, or DOM ren"
+      "line": "Use when a visual must transform forward and backward with native scrolling: a pinned stage driven by one progress value with video, image-sequence, canvas, SVG"
     },
     {
       "id": "better-interface",
@@ -1957,7 +1957,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Verification",
       "defaultOn": false,
       "routed": true,
-      "line": "Combines all of the `better-*` skills into a single review across accessibility, layout, writing, typography, color and UI polish."
+      "line": "Use when one combined interface review is wanted across accessibility, layout, writing, typography, colour and UI polish."
     },
     {
       "id": "cinematic-scroll-storytelling",
@@ -1966,7 +1966,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Motion",
       "defaultOn": false,
       "routed": true,
-      "line": "Create cinematic scroll-driven landing pages with Lenis smooth scrolling, GSAP ScrollTrigger, scroll-linked progression, staggered text reveals, sticky card sta"
+      "line": "Use when a cinematic scroll-driven landing page must be analyzed or built with Lenis and ScrollTrigger: reveals, sticky stacks, parallax."
     },
     {
       "id": "cinematic-gsap-lenis-motion-system",
@@ -1975,7 +1975,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Motion",
       "defaultOn": false,
       "routed": true,
-      "line": "Create premium cinematic web motion with GSAP, ScrollTrigger and Lenis smooth scroll"
+      "line": "Use when a premium editorial motion system must be built with GSAP, ScrollTrigger and Lenis: reveals, parallax, pinned sections, cursors."
     },
     {
       "id": "mobile-ios-design",
@@ -1984,7 +1984,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Web Build",
       "defaultOn": false,
       "routed": false,
-      "line": "Master iOS Human Interface Guidelines and SwiftUI patterns for building native iOS apps"
+      "line": "Use when a native iOS app is designed or built in SwiftUI and must follow Apple's Human Interface Guidelines."
     },
     {
       "id": "responsive-design",
@@ -1993,7 +1993,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Web Build",
       "defaultOn": false,
       "routed": false,
-      "line": "Implement modern responsive layouts using container queries, fluid typography, CSS Grid, and mobile-first breakpoint strategies"
+      "line": "Use when a layout must adapt with container queries, fluid type, CSS Grid and mobile-first breakpoints."
     },
     {
       "id": "gesture-patterns",
@@ -2002,7 +2002,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Web Build",
       "defaultOn": false,
       "routed": false,
-      "line": "Design gesture interactions for touch and pointer — swipe, drag, long-press, and their discoverability"
+      "line": "Use when touch or pointer gestures (swipe, drag, long-press) must be designed and made discoverable."
     },
     {
       "id": "better-layout",
@@ -2011,7 +2011,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Craft",
       "defaultOn": false,
       "routed": false,
-      "line": "Helps with grouping, alignment, reading order, responsive structure and room for translated text, so a layout holds up when it is resized, translated or mirrore"
+      "line": "Use when a layout's grouping, alignment, reading order and room for translated text must hold up when resized, translated or mirrored."
     },
     {
       "id": "better-typography",
@@ -2020,7 +2020,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Craft",
       "defaultOn": false,
       "routed": true,
-      "line": "Set and review type: scale, spacing, wrapping, features."
+      "line": "Use when the type scale, spacing, font features, wrapping, truncation or punctuation of a product must be set or reviewed."
     },
     {
       "id": "better-colors",
@@ -2029,7 +2029,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Craft",
       "defaultOn": false,
       "routed": true,
-      "line": "Build and check a colour system: palettes, tokens, contrast."
+      "line": "Use when a colour system must be built or checked: palettes, semantic tokens, format conversion and contrast."
     },
     {
       "id": "better-ui",
@@ -2038,7 +2038,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Craft",
       "defaultOn": false,
       "routed": false,
-      "line": "Polishes the surfaces, icons and motion in your project with exact values for border radius, optical alignment, shadows, icon states and animation."
+      "line": "Use when surfaces, icons and motion need exact polish values: radius, optical alignment, shadows, icon states, animation."
     },
     {
       "id": "better-writing",
@@ -2047,7 +2047,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Content",
       "defaultOn": false,
       "routed": false,
-      "line": "Writes and reviews your interface copy, from labels and errors to empty states and confirmations, so it matches your product's voice and tells people what to do"
+      "line": "Use when interface copy (labels, errors, empty states, confirmations) must be written or reviewed in the product's voice."
     },
     {
       "id": "interface-review",
@@ -2056,7 +2056,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Verification",
       "defaultOn": false,
       "routed": false,
-      "line": "Reviews a branch, pull request or uncommitted change for the interface problems it introduced or regressed, across accessibility, layout, writing, typography, c"
+      "line": "Use when a branch, pull request or uncommitted change must be reviewed for interface problems it introduced or regressed."
     },
     {
       "id": "better-accessibility",
@@ -2065,7 +2065,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Verification",
       "defaultOn": false,
       "routed": false,
-      "line": "Reviews and fixes keyboard and focus behavior, ARIA, accessible names, forms, screen-reader announcements, motion and zoom in your project against WCAG 2.2."
+      "line": "Use when keyboard and focus, ARIA, names, forms, announcements, motion and zoom must be reviewed and fixed against WCAG 2.2."
     },
     {
       "id": "brand-identity-studio",
@@ -2074,7 +2074,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Media",
       "defaultOn": false,
       "routed": true,
-      "line": "Produce a professional brand identity and logo with AI image generation plus an open-source vector pipeline: brief, moodboard, 20+ rendered options from a vecto"
+      "line": "Use when a client needs a logo or identity system: rendered options from an image model, shortlist, vectorise, lockups, export set."
     },
     {
       "id": "grill-me",
@@ -2111,6 +2111,15 @@ window.CONVENIUM_SHIP_DATA = {
       "defaultOn": false,
       "routed": false,
       "line": "Align terms with the codebase and record settled vocabulary and architectural decisions when writes are permitted."
+    },
+    {
+      "id": "blender-scroll-scenes",
+      "name": "Blender Scroll Scenes",
+      "phase": "unrouted",
+      "group": "Production",
+      "defaultOn": false,
+      "routed": false,
+      "line": "Use when building a cinematic scroll scene for the web from storyboard stills with Blender, meaning layered renders (colour, depth, alpha), a camera path mapped"
     }
   ],
   "doctrines": [

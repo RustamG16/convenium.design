@@ -1,6 +1,6 @@
 ---
 name: remotion-best-practices
-description: Router for all Remotion skills
+description: "Use when any Remotion video work starts: routes to the right Remotion skill."
 version: 4.0.506
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: remotion-markup
-description: Content, animation and effects best practices
+description: "Use when Remotion content, animation or effects are being written."
 version: 4.0.506
 ---
 

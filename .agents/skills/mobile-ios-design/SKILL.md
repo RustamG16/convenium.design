@@ -1,6 +1,6 @@
 ---
 name: mobile-ios-design
-description: Master iOS Human Interface Guidelines and SwiftUI patterns for building native iOS apps. Use when designing iOS interfaces, implementing SwiftUI views, or ensuring apps follow Apple's design principles.
+description: "Use when a native iOS app is designed or built in SwiftUI and must follow Apple's Human Interface Guidelines."
 license: MIT
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: better-typography
-description: Sets and reviews how text renders in your product, from the type scale and spacing to font features, wrapping, truncation and punctuation.
+description: "Use when the type scale, spacing, font features, wrapping, truncation or punctuation of a product must be set or reviewed."
 license: MIT
 ---
 

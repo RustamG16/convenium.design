@@ -60,6 +60,8 @@ better-writing/APOLLO-NOTES.md
 better-writing/SKILL.md
 better-writing/agents/openai.yaml
 better-writing/patterns.md
+blender-scroll-scenes/SKILL.md
+blender-scroll-scenes/templates/layered_scene.py
 brand-identity-studio/SKILL.md
 brand-identity-studio/references/logo-prompt-patterns.md
 brand-identity-studio/references/open-asset-libraries.md

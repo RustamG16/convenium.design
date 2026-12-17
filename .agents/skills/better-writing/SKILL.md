@@ -1,6 +1,6 @@
 ---
 name: better-writing
-description: Writes and reviews your interface copy, from labels and errors to empty states and confirmations, so it matches your product's voice and tells people what to do next.
+description: "Use when interface copy (labels, errors, empty states, confirmations) must be written or reviewed in the product's voice."
 license: MIT
 ---
 

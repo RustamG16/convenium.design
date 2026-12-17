@@ -1,6 +1,6 @@
 ---
 name: better-layout
-description: Helps with grouping, alignment, reading order, responsive structure and room for translated text, so a layout holds up when it is resized, translated or mirrored.
+description: "Use when a layout's grouping, alignment, reading order and room for translated text must hold up when resized, translated or mirrored."
 license: MIT
 ---
 

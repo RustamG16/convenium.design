@@ -1,6 +1,6 @@
 ---
 name: garden-web-design-engineer
-description: "Build or redesign polished browser-rendered visual artifacts with HTML/CSS/JavaScript/React: pages, dashboards, prototypes, slide decks, animations, UI mockups, and data visualizations. Use for visual front-end creation, design-system exploration, design critique, or explicit browser acceptance / QA of a web artifact. Not for back-end, CLI, non-visual coding, source-to-longform article conversion, or narration-driven click-through video presentations."
+description: "Use when a polished browser artifact must be built in HTML, CSS, JavaScript or React: page, dashboard, prototype, slide deck, animation or mockup."
 ---
 
 # Web Design Engineer

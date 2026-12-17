@@ -1,6 +1,6 @@
 ---
 name: remotion-upgrade
-description: Upgrade Remotion, and related packages
+description: "Use when Remotion and its related packages must be upgraded."
 version: 4.0.506
 ---
 
