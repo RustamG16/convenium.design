@@ -58,4 +58,5 @@ connection is said.
 ## Rule for use
 
 Not installed; add at first real use. Anything paid needs the owner's yes before sign-up.
+The free parts are now listed in the Reference study step (`START-HERE.md` § 0.5).
 Use references to learn the interaction, not to copy a site's expression.

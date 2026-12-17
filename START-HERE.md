@@ -111,6 +111,20 @@ back to the library. Then: screenshots at 390
 and 1440 px, stack, dependencies, components, motion, 3D and data displays, and the stack decision with the
 comparison. An owner's own earlier project is reused by default. Rule: `AGENTS.md` § Reference first.
 
+Free reference sites to open in the browser (study interactions, layout and colour, then make an own variation for this
+customer's Design DNA; never copy a site). Checked 2026-12-17:
+
+| Site | Free part |
+|---|---|
+| Awwwards (awwwards.com) | award-winning sites gallery; no paywall seen, "free" not stated: unverified |
+| Godly (godly.website) | curated gallery; now redirects to recent.design, no paywall seen, "free" not stated: unverified |
+| Details (details.so) | free account sees part of 3,700+ real sites and sections; full library and MCP are paid, do not use |
+| Annnimate (annnimate.com) | free starter pack of 22 GSAP components, free for any project; rest paid |
+| Osmo Supply (osmo.supply) | free demo vault of 20 resources; rest paid |
+| Maxibestof (maxibestof.one) | website and colour-palette gallery; unverified (site blocks automated fetches) |
+
+Paid tiers need the owner's yes before sign-up.
+
 ### 1. Diagnose
 
 Use `$ux-evidence-audit` on the existing page. Use `$reference-deconstruction` only for references actually supplied or approved. Inspect the live page at representative desktop and mobile widths. Separate observations from inferences.
