@@ -12,7 +12,8 @@ capability at once" — that failure mode is described at the end of `ARCHITECTU
 
 ## Read order
 
-`CLAUDE.md` is the only file read up front. This file is opened by section. When a step in the run
+`CLAUDE.md` is the only file read up front; it carries the run in short. This file is a reference, opened by
+section only when a task needs it. When a step in the run
 below starts, open only the heading it names. `ARCHITECTURE.md` (full routing table), a
 `library/doctrines/<name>/design.md` and a `library/agents/<name>.md` are opened only when the
 current decision needs them.
