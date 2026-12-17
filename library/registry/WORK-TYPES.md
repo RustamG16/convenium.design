@@ -9,7 +9,7 @@ What every skill makes and which kind of design it suits: [SKILL-MAP.md](SKILL-M
 | Request | work_type | Ambition | Trail / ship | Role files (`library/agents/`) | Skills, one per phase | References (`library/references/`) | Coverage | Skill map |
 |---|---|---|---|---|---|---|---|---|
 | Cinematic marketing site, new (pinned scroll, 3D, film) | `new-site` | high | full / `ss-full-run` | brand-strategist, visual-analyst, asset-producer, design-engineer, independent-critic | `product-marketing`, `cinematic-copy-handoff`, `reference-deconstruction`, `concept-studio`, `asset-director`, `impeccable`, `mobile-web-app`, `cinematic-scroll-storytelling`, `scroll-scrubbed-visual-sequence`, `cinematic-gsap-lenis-motion-system`, `webgl-experience`, `threejs-build`, `visual-qa`, `brand-identity-studio`, `video` | cinematic-site | **end-to-end** | [map](SKILL-MAP.md#by-kind-of-design) |
-| cinematic site, lean | `new-site` | high | full / `ss-full-run` | design-director, design-engineer, independent-critic | `cinematic-copy-handoff`, `cinematic-scroll-storytelling`, `visual-qa` | cinematic-site | **partial** | [map](SKILL-MAP.md#by-kind-of-design) |
+| cinematic site, lean | `new-site` | high | full / `ss-full-run` | design-director, design-engineer, site-critic | `cinematic-copy-handoff`, `cinematic-scroll-storytelling`, `visual-qa` | cinematic-site | **partial** | [map](SKILL-MAP.md#by-kind-of-design) |
 | Company or product marketing site, new | `new-site` | standard | full / `ss-full-run` | brand-strategist, visual-analyst, asset-producer, design-engineer, independent-critic | `product-marketing`, `reference-deconstruction`, `site-architecture`, `concept-studio`, `impeccable`, `taste-skill`, `mobile-web-app`, `gsap-scrolltrigger`, `visual-qa`, `brand-identity-studio`, `video` | marketing-site | **end-to-end** | [map](SKILL-MAP.md#by-kind-of-design) |
 | Offer or pitch page (pricing, deal calculator, proposal) | `new-page` | high | full / `ss-full-run` | visual-analyst, design-engineer, independent-critic | `reference-deconstruction`, `copywriting`, `ui-ux`, `impeccable`, `mobile-web-app`, `visual-qa` | offer-page | **partial** | [map](SKILL-MAP.md#by-kind-of-design) |
 | Redesign of an existing site or page | `redesign` | standard | full / `ss-full-run` | brand-strategist, visual-analyst, design-engineer, independent-critic | `ux-evidence-audit`, `reference-deconstruction`, `concept-studio`, `impeccable`, `mobile-web-app`, `visual-qa` | marketing-site, cinematic-site | **end-to-end** | [map](SKILL-MAP.md#by-kind-of-design) |
@@ -32,7 +32,7 @@ Set `work_type_row: "cinematic-site-lean"` in 00-run-plan.md. Three gates; the o
 | SHIP | Rustam said go | his words, verbatim |
 
 - Gate S stays a hard limit: a credit cap per batch, checked before every paid job.
-- Three at most: planner (design-director), builder (design-engineer), reviewer (independent-critic, site-critic); one builder at a time on one page file.
+- Three at most: planner (design-director), builder (design-engineer), reviewer (site-critic); one builder at a time on one page file.
 - one page; brief 40 lines; .olympus/00-owner-words.md verbatim and the only long file; plan lists chapters in order.
 - No structure-first grey-box build; nothing is built before LOOK. The builder names the chapter in .olympus/current-chapter.json before each chapter write.
 - The other gates stay for the full trail (cinematic-site).

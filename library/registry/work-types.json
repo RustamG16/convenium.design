@@ -106,7 +106,7 @@
    "agents": [
     "design-director",
     "design-engineer",
-    "independent-critic"
+    "site-critic"
    ],
    "skills": [
     "cinematic-copy-handoff",
@@ -137,7 +137,7 @@
      }
     ],
     "spend": "Gate S stays a hard limit: a credit cap per batch, checked before every paid job.",
-    "agents": "Three at most: planner (design-director), builder (design-engineer), reviewer (independent-critic, site-critic); one builder at a time on one page file.",
+    "agents": "Three at most: planner (design-director), builder (design-engineer), reviewer (site-critic); one builder at a time on one page file.",
     "run_plan": "one page; brief 40 lines; .olympus/00-owner-words.md verbatim and the only long file; plan lists chapters in order.",
     "build_order": "No structure-first grey-box build; nothing is built before LOOK. The builder names the chapter in .olympus/current-chapter.json before each chapter write.",
     "other_gates": "The other gates stay for the full trail (cinematic-site)."

@@ -519,7 +519,7 @@ def check_work_types(reg, ref_types):
         if r.get("ship") not in ships:
             bad.append(f"work-types.json {rid}: ship {r.get('ship')!r} is not in workflows.json")
         for a in r.get("agents") or []:
-            if a not in agents:
+            if a not in agents and not os.path.isfile(os.path.join(LIB, "agents", "verbatim", a + ".md")):
                 bad.append(f"work-types.json {rid}: agent {a} has no library/agents file")
         for sk in r.get("skills") or []:
             if sk not in ids:
