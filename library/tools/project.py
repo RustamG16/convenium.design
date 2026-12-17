@@ -209,6 +209,7 @@ def codex_agent(name):
 # Skills that are also installed on the owner's machine as their own plugins are projected to neither:
 # that plugin is their one source (PLUGIN_SOURCED). They stay in library/ for the Codex host.
 CORE_SKILLS = {
+    "lead",                             # the Design lead: the playbook Caelum opens (Step 3)
     "olympus-design-director",          # orchestration
     "reference-deconstruction",         # reference study
     "ux-evidence-audit",                # audit of an existing page

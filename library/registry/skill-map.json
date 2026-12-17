@@ -247,6 +247,22 @@
    "agents": []
   },
   {
+   "skill": "lead",
+   "source": "library",
+   "category": "01-design-direction",
+   "phase": "unrouted",
+   "produces": "Points Caelum or a lone session to the run, the rules, the team and the skills of Convenium.Design",
+   "good_for": [
+    "cinematic-site",
+    "offer-page",
+    "app-ui",
+    "dashboard",
+    "brand"
+   ],
+   "not_for": "doing the design work itself; it only routes into the run",
+   "agents": []
+  },
+  {
    "skill": "olympus-design-director",
    "source": "library",
    "category": "01-design-direction",

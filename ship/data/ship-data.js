@@ -1501,6 +1501,15 @@ window.CONVENIUM_SHIP_DATA = {
       "line": "Use when a codebase's motion code needs a senior audit and prioritized implementation plans for other agents; read-only on source code."
     },
     {
+      "id": "lead",
+      "name": "Design lead",
+      "phase": "unrouted",
+      "group": "Orchestration",
+      "defaultOn": false,
+      "routed": false,
+      "line": "Use when a task needs a website, page, brand identity or other design work from Convenium.Design; the playbook Caelum (or a session on its own) opens before any"
+    },
+    {
       "id": "olympus-design-director",
       "name": "Olympus Design Director",
       "phase": "always",

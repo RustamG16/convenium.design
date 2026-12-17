@@ -22,6 +22,7 @@ higgsfield-generate/references/model-catalog.md
 higgsfield-generate/references/prompt-engineering.md
 higgsfield-generate/references/troubleshooting.md
 higgsfield-generate/references/workflows.md
+lead/SKILL.md
 mobile-web-app/SKILL.md
 mobile-web-app/agents/openai.yaml
 mobile-web-app/reference/impeccable-4.9.2/NOTICE.md

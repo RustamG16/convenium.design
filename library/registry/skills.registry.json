@@ -727,6 +727,19 @@
     "enabled": false
   },
   {
+    "id": "lead",
+    "name": "Design lead",
+    "phase": "unrouted",
+    "group": "Orchestration",
+    "defaultOn": false,
+    "description": "Use when a task needs a website, page, brand identity or other design work from Convenium.Design; the playbook Caelum (or a session on its own) opens before any design work.",
+    "runtimePrompt": "",
+    "category": "01-design-direction",
+    "hosts": ["claude"],
+    "status": "active",
+    "enabled": false
+  },
+  {
     "id": "olympus-design-director",
     "name": "Olympus Design Director",
     "phase": "always",
