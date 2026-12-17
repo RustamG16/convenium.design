@@ -97,6 +97,53 @@
    "interface_default": "visapanda-hero-preview"
   },
   {
+   "id": "cinematic-site-lean",
+   "label": "cinematic site, lean",
+   "work_type": "new-site",
+   "ambition": "high",
+   "trail": "full",
+   "ship": "ss-full-run",
+   "agents": [
+    "design-director",
+    "design-engineer",
+    "independent-critic"
+   ],
+   "skills": [
+    "cinematic-copy-handoff",
+    "cinematic-scroll-storytelling",
+    "visual-qa"
+   ],
+   "reference_types": [
+    "cinematic-site"
+   ],
+   "coverage": "partial",
+   "gaps": "New lane (Phase 2 of the lean workflow), not yet proven on a real run. The run plan must name this row in work_type_row; it is never inferred.",
+   "lean": {
+    "gates": [
+     {
+      "id": "LOOK",
+      "passes_when": "Rustam approved rendered frames of the scenes",
+      "proof": ".olympus/look-approved.json naming the image files"
+     },
+     {
+      "id": "PROOF",
+      "passes_when": "the outside reviewer (site-critic) passed the chapter",
+      "proof": ".olympus/review/<chapter>.json with verdict pass"
+     },
+     {
+      "id": "SHIP",
+      "passes_when": "Rustam said go",
+      "proof": "his words, verbatim"
+     }
+    ],
+    "spend": "Gate S stays a hard limit: a credit cap per batch, checked before every paid job.",
+    "agents": "Three at most: planner (design-director), builder (design-engineer), reviewer (independent-critic, site-critic); one builder at a time on one page file.",
+    "run_plan": "one page; brief 40 lines; .olympus/00-owner-words.md verbatim and the only long file; plan lists chapters in order.",
+    "build_order": "No structure-first grey-box build; nothing is built before LOOK. The builder names the chapter in .olympus/current-chapter.json before each chapter write.",
+    "other_gates": "The other gates stay for the full trail (cinematic-site)."
+   }
+  },
+  {
    "id": "marketing-site",
    "label": "Company or product marketing site, new",
    "work_type": "new-site",

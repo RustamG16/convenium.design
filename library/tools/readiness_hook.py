@@ -14,6 +14,10 @@ the last change to `.olympus/00-run-plan.md`, and its latest check lists, for de
 independent-critic, the identity (model, memory_file) and every default skill of the run's work-types row with an
 accepted mechanism (plugin skills only by the Skill tool), and names an approved style in ui_reference.style. The full
 record (tools, interface direction, owner acknowledgement) is checked by `verify.py --project`.
+Lean lane: when 00-run-plan.md names `work_type_row: "cinematic-site-lean"`, Gate R's skill checks are replaced by
+artifact checks for that project only: a build write or build subagent needs `.olympus/look-approved.json` (names
+existing image files), and a write for chapter N (named in `.olympus/current-chapter.json`, order = plan `chapters`)
+needs `.olympus/review/<previous chapter>.json` with verdict `pass`. Every other lane is unchanged.
 `python readiness_hook.py --selftest` pipes sample events through the hook (pass, block and fail-open cases). Never blocks reads, research subagents, the readiness file or any `.olympus/` write. If the hook itself
 fails, it prints a warning and allows (fail open, exit 0).
 
@@ -60,7 +64,53 @@ def plan_json(path):
         return {}
 
 
+def lean_problems(root, plan):
+    """Lean cinematic lane (work_type_row cinematic-site-lean): check LOOK and PROOF artifacts, not skill hashes."""
+    ol, out = os.path.join(root, ".olympus"), []
+    lp = os.path.join(ol, "look-approved.json")
+    try:
+        look = json.load(open(lp, encoding="utf-8-sig")) if os.path.isfile(lp) else None
+    except ValueError:
+        look = None
+    imgs = (look.get("images") or look.get("files")) if isinstance(look, dict) else None
+    if not isinstance(imgs, list) or not imgs:
+        out.append("LOOK: .olympus/look-approved.json is missing or does not name the approved image files "
+                   '({"images": ["..."]}); nothing is built before the owner approves rendered frames')
+    else:
+        gone = [i for i in imgs if not os.path.isfile(os.path.join(root, str(i)))]
+        if gone:
+            out.append("LOOK: look-approved.json names image files that do not exist: " + ", ".join(map(str, gone)))
+    chapters = [str(c) for c in (plan.get("chapters") or [])]
+    cp = os.path.join(ol, "current-chapter.json")
+    try:
+        cur = str((json.load(open(cp, encoding="utf-8-sig")) or {}).get("chapter") or "") if os.path.isfile(cp) else ""
+    except (ValueError, AttributeError):
+        cur = ""
+    if cur and cur in chapters and chapters.index(cur) > 0:
+        prev = chapters[chapters.index(cur) - 1]
+        rp = os.path.join(ol, "review", prev + ".json")
+        try:
+            verdict = json.load(open(rp, encoding="utf-8-sig")).get("verdict") if os.path.isfile(rp) else None
+        except (ValueError, AttributeError):
+            verdict = None
+        if verdict != "pass":
+            out.append(f"PROOF: chapter {cur} cannot be written: .olympus/review/{prev}.json is missing or its "
+                       "verdict is not pass (the outside reviewer must pass the previous chapter)")
+    elif chapters and cur not in chapters:
+        out.append("PROOF: name the chapter being built in .olympus/current-chapter.json "
+                   f'({{"chapter": "<id>"}}, one of: {", ".join(chapters)})')
+    return out
+
+
+def is_lean(root):
+    plan = plan_json(os.path.join(root, ".olympus", "00-run-plan.md"))
+    return plan if isinstance(plan, dict) and plan.get("work_type_row") == "cinematic-site-lean" else None
+
+
 def problems(root):
+    lean = is_lean(root)
+    if lean:
+        return lean_problems(root, lean)
     sys.path.insert(0, HERE)
     import verify                                     # shared rules: rows, plugin detection
     ol = os.path.join(root, ".olympus")
@@ -141,6 +191,13 @@ def main():
             if root and BUILD_DIRS.match(os.path.relpath(fp, root).replace("\\", "/")):
                 roots.add(root)
         for root in sorted(roots):
+            lean = is_lean(root)
+            if lean:
+                found = lean_problems(root, lean)
+                if found:
+                    sys.stderr.write("Gate R blocked the project edit (lean lane). " + "; ".join(found) + "\n")
+                    return 2
+                continue
             import subprocess
             run = subprocess.run([sys.executable, "-B", "-X", "utf8", os.path.join(HERE, "verify.py"),
                                   "--before-build", root], capture_output=True, encoding="utf-8", errors="replace")
@@ -171,7 +228,8 @@ def main():
     found = problems(root)
     if not found:
         return 0
-    sys.stderr.write(f"Gate R blocked {what} in {root}:\n" + "\n".join(f"- {p}" for p in found) + "\n" + HOW_TO + "\n")
+    how = ("How to fix (lean lane): see the lane section of library/registry/WORK-TYPES.md." if is_lean(root) else HOW_TO)
+    sys.stderr.write(f"Gate R blocked {what} in {root}:\n" + "\n".join(f"- {p}" for p in found) + "\n" + how + "\n")
     return 2
 
 

@@ -504,6 +504,14 @@ def build_digest(dry):
         lines.append(f"| {r['label']} | `{r['work_type']}` | {r['ambition']} | {r['trail']} / `{r['ship']}` | "
                      f"{', '.join(r['agents'])} | {', '.join('`' + s + '`' for s in r['skills'])} | {refs} | "
                      f"**{r['coverage']}** | [map](SKILL-MAP.md#by-kind-of-design) |")
+    for r in wt.get("requests", []):
+        ln = r.get("lean")
+        if ln:
+            lines += ["", f"## Lane: {r['label']}", "", f"Set `work_type_row: \"{r['id']}\"` in 00-run-plan.md. "
+                      "Three gates; the other gates stay for the full trail.", "", "| Gate | Passes when | Proof |",
+                      "|---|---|---|"]
+            lines += [f"| {g['id']} | {g['passes_when']} | {g['proof']} |" for g in ln["gates"]]
+            lines += [""] + [f"- {ln[k]}" for k in ("spend", "agents", "run_plan", "build_order", "other_gates")]
     lines += ["", "## Defaults: stack and skills that apply without being named", "", wt.get("defaults_rule", ""), ""]
     ext = json.load(open(os.path.join(LIB, "registry", "external-skills.json"), encoding="utf-8"))
     plug = set(ext.get("plugin", [])) | set(ext.get("builtin", []))
