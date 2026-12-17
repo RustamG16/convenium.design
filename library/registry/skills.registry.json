@@ -732,7 +732,7 @@
     "phase": "unrouted",
     "group": "Orchestration",
     "defaultOn": false,
-    "description": "Use when a task needs a website, page, brand identity or other design work from Convenium.Design; the playbook Caelum (or a session on its own) opens before any design work.",
+    "description": "Use when the user asks for a website, landing page, brand identity or other design work: the Convenium.Design playbook that runs the job, with or without Caelum. Open it first, before brainstorming or any other skill.",
     "runtimePrompt": "",
     "category": "01-design-direction",
     "hosts": ["claude"],

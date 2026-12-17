@@ -568,7 +568,7 @@ def write_if_changed(target, content, dry, note):
         write_text(target, content)
 
 
-PLUGIN_VERSION = "0.4.0"
+PLUGIN_VERSION = "0.4.1"
 
 
 def build_plugin(dry):

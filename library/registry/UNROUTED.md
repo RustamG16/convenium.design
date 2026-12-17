@@ -9,7 +9,7 @@ Count: 62
 - `better-layout` - Use when a layout's grouping, alignment, reading order and room for translated text must hold up when resized, translated or mirrored.
 - `better-ui` - Use when surfaces, icons and motion need exact polish values: radius, optical alignment, shadows, icon states, animation.
 - `ethical-gamification-systems` - Use when missions, progression, rewards, streaks or retention loops must be designed with safeguards against manipulation.
-- `lead` - Use when a task needs a website, page, brand identity or other design work from Convenium.Design; the playbook Caelum (or a session on its o
+- `lead` - Use when the user asks for a website, landing page, brand identity or other design work: the Convenium.Design playbook that runs the job, wi
 - `octalysis-gamification` - Use when a product, app or website must be analyzed through the Octalysis gamification framework.
 
 ## 02-web-build

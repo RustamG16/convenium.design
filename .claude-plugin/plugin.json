@@ -1,6 +1,6 @@
 {
   "name": "convenium-design",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Convenium.Design core: a planner (design-director), a builder (design-engineer) and a blind reviewer (site-critic), with one skill per job for a cinematic website.",
   "author": {
     "name": "Rustam Gurbanov"

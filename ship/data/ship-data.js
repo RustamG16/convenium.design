@@ -1507,7 +1507,7 @@ window.CONVENIUM_SHIP_DATA = {
       "group": "Orchestration",
       "defaultOn": false,
       "routed": false,
-      "line": "Use when a task needs a website, page, brand identity or other design work from Convenium.Design; the playbook Caelum (or a session on its own) opens before any"
+      "line": "Use when the user asks for a website, landing page, brand identity or other design work: the Convenium.Design playbook that runs the job, with or without Caelum"
     },
     {
       "id": "olympus-design-director",
