@@ -27,6 +27,8 @@ moved to `unused/library/knowledge/` on 2026-10-08.
 |---|---|
 | Know whether your installed skills are healthy | [06-health/installed-skills-check.md](06-health/installed-skills-check.md) |
 | Build the map of your own system | [04-ui-references/system-map-ui.md](04-ui-references/system-map-ui.md) |
+| Find interaction references, sliders, ready GSAP parts and real-site palettes (Details, Smooothy, Osmo, Annnimate, Maxibestof; not installed) | [04-ui-references/premium-site-resource-libraries.md](04-ui-references/premium-site-resource-libraries.md) |
+| Make AI-made motion feel less AI (motion principles, real UI capture, a sound library; not installed) | [04-ui-references/ai-motion-edits-feel-real.md](04-ui-references/ai-motion-edits-feel-real.md) |
 | Pick a design doctrine | [`library/doctrines/`](../doctrines/) |
 | Find a stock photo, illustration, icon set or font | [`library/catalog/assets.md`](../catalog/assets.md) |
 | Find a UI component library or registry | [`library/catalog/ui.md`](../catalog/ui.md) |
